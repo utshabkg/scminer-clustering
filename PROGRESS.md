@@ -30,7 +30,7 @@ Next three things (Nov 27): Laraib's proofread (L-8) by Nov 28, applied and uplo
 
 - Rhea sent two abstracts (one of about 460 words, one of 250 for IEEE's 150 to 250 guideline) and four
   introduction edits. The abstract was 400 rendered words.
-- New abstract, built from her 250-word version: 271 rendered words (`scratchpad/wordcount.py`, macros
+- New abstract, built from her 250-word version: 271 rendered words (`scripts/tools/abstract_words.py`, macros
   filled in). Kept from hers: PCA defined, a framing sentence before the results, "within 0.02" for
   level, Buettner's caveat next to the matched lead, 106 of 190, checks split, the Allen sample. Added
   back so no claim overreaches: which effects met criteria ("Both leads met criteria fixed in
