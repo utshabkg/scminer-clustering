@@ -8,20 +8,21 @@ because the number of cell types is usually what the experiment is trying to est
 
 Benchmarks rarely face that choice. scMINER \cite{pan2025scminer} reports that its mutual information
 clustering module, MICA, beats Seurat and Scanpy on average over ten labelled datasets, but MICA is run
-at the true number of clusters and the graph methods are swept until they reproduce that count. Tuning
+at the true number of clusters while the graph methods are run over a whole grid of resolutions, and of the runs that give that count, the
+one that best matches the labels is kept. Tuning
 against the labels can make a method look better than it would to a user who does not have them
 \cite{ullmann2023overoptimistic}. In single-cell benchmarks the way settings are chosen can reorder the
 methods \cite{raimundo2020tuning}, and the cluster count a setting gives can matter more than the method
 itself \cite{germain2020pipecomp}. A fair comparison therefore lets each method choose its own setting
-without labels. That opens a second problem, and it is the subject of this paper: the label-free rule,
-and the candidates it is shown, can decide the ranking too.
+without labels. Yet this raises another problem, which is the subject of this paper: the label-free rule,
+and the candidates it is shown, can decide the ranking, just as label tuning can.
 
 \textbf{Main question.} How do the candidate settings and the label-free rule that chooses among them
-affect the reliability of a comparison of clustering methods? We study it on MICA against two pipelines on
-the same genes: principal component analysis (PCA) followed by Leiden, the usual single-cell route, and
-PCA followed by $k$-means, the textbook baseline. Three questions follow. Why does offering every method
-the same cluster counts change the ranking? Which details of the rule, its reading, its number of
-subsamples and its interval, move the ranking? And what can a user check, with or without labels, before
+affect the reliability of a comparison of clustering methods? We study it by comparing MICA with the usual single-cell
+pipeline, principal component analysis (PCA) followed by Leiden, and with a textbook baseline, PCA
+followed by $k$-means, giving each method the same genes on the benchmark datasets. Three questions follow. Why does offering every method
+the same cluster counts change the ranking? Which details of the rule move the ranking: its reading, its number
+of subsamples or its interval? And what can a user check, with or without labels, before
 trusting a ranking?
 
 The rule is subsampling stability in the style of chooseR \cite{pattersoncross2021chooser}. It reruns

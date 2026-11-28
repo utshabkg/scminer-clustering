@@ -26,6 +26,30 @@ Next three things (Nov 27): Laraib's proofread (L-8) by Nov 28, applied and uplo
 
 ---
 
+## 2026-11-28, Utshab (Rhea's abstract and introduction edits)
+
+- Rhea sent two abstracts (one of about 460 words, one of 250 for IEEE's 150 to 250 guideline) and four
+  introduction edits. The abstract was 400 rendered words.
+- New abstract, built from her 250-word version: 271 rendered words (`scratchpad/wordcount.py`, macros
+  filled in). Kept from hers: PCA defined, a framing sentence before the results, "within 0.02" for
+  level, Buettner's caveat next to the matched lead, 106 of 190, checks split, the Allen sample. Added
+  back so no claim overreaches: which effects met criteria ("Both leads met criteria fixed in
+  advance"), that the number of subsamples had no criterion, "with the files cached" for the 19
+  minutes, which Pollen pick scores 0.906 and which 0.087 (with labels, kept apart from the label-free
+  signs), and that 3.2 TB is what MICA would need for all cells. Dropping the chooseR no-choice clause
+  would bring it to about 258.
+- Introduction: her list question and her rewording of the methods sentence applied, with "the same
+  genes on the benchmark datasets" (on the Allen atlas the PCA pipelines use 2,000 genes). Two of her
+  edits changed after a check. scMINER runs the graph methods over a whole grid of resolutions and keeps,
+  of the runs with the true count, the one that best matches the labels, so "until one reproduces that
+  count" became that description, here and in Related Work. "Just as the labels did" claimed the labels
+  decided scMINER's ranking, which the paper does not show, so it reads "just as label tuning can".
+- A review (two reviewers, one skeptic per finding) confirmed 12 problems in the first rewrite, all
+  fixed. Times build 23 pages, no ?? and no undefined references, prose lint clean.
+- Overleaf needs `sections/00_abstract.tex`, `02_introduction.tex` and `03_related.tex`.
+
+---
+
 ## 2026-11-27, Utshab (Rhea's R-7 flags applied)
 
 - Utshab uploaded the Nov 23 files to Overleaf. Rhea's R-7 check of the paper at `a8d2e64` is on her

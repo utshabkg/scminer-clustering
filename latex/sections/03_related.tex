@@ -7,8 +7,8 @@ show how settings decide scores on cells.
 0.84 across ten labelled datasets, against 0.73 for Seurat and 0.68 for Scanpy. MICA measures cell-cell
 similarity with binned mutual information. Below about 5,000 cells it uses multidimensional scaling
 followed by $k$-means, and larger inputs use a mutual information neighbour graph, node2vec and Louvain.
-Its headline scores use the true number of cell types, and the graph-based comparisons sweep settings
-until the cluster count matches the truth. The benchmark therefore leaves open how MICA fares when the
+Its headline scores use the true number of cell types, and the graph-based comparisons run a whole grid of
+settings and keep, of the runs with the true count, the one that best matches the labels. The benchmark therefore leaves open how MICA fares when the
 setting must be chosen without labels, which makes it a useful test case for our question.
 
 \textbf{Choosing the cluster count without labels.} chooseR \cite{pattersoncross2021chooser} repeatedly
