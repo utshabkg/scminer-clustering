@@ -5,7 +5,7 @@ Utshab adds an entry at the end of each working session. Laraib and Rhea add a l
 
 ## Where we stand
 
-Updated: 2026-11-28 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
+Updated: 2026-11-29 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
 
 | Milestone | Due | Tasks done | Percent | State |
 |-----------|-----|------------|---------|-------|
@@ -24,7 +24,82 @@ Overall: 47 of 65 tasks finished, not counting the three that repeat every week 
 
 Overleaf holds `latex/` as of `312b081` (uploaded by Utshab on Nov 28, 11 files, compiled by Overleaf to 21 pages with no ??). After each upload, put the commit uploaded here.
 
-Next three things (Nov 28): Rhea's third round of notes applied and checked, then uploaded from `latex/` with `overleaf_package.py --since 312b081`. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+Next three things (Nov 29): upload from `latex/` with `overleaf_package.py --since 312b081`, which now covers all of Rhea's notes, and record the commit here. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+
+---
+
+## 2026-11-29, Utshab (last check of Rhea's notes, with Results and Discussion)
+
+- Rhea's full notes file (`Notes - Contributions _ related work _ Problem and method _ experimental
+  design .docx`, kept outside the repo) has 49 notes. The 39 on the introduction, Related Work, Method,
+  Table I and Design were applied in the two entries below. The other ten, on Results and Discussion,
+  are new. Every note was checked against the current source and the data, and a suggestion went in only
+  where it fixed an error, an unsupported claim or a real ambiguity. Two review rounds
+  (`wf_03bc2180-3f5`, `wf_18ce3021-f46`), each finding tried by a separate skeptic.
+- Results and Discussion, as applied:
+  - Kolodziejczyk is split in two. The notebook's main MICA run scores 0.727, but on 13,923 genes
+    against the release's 13,698, so the text does not say "on their released input". A clause now
+    adds that the authors' parameter sweep, which reads an input file not in the release, scores 1.0
+    (the notebook's sweep summary has 460 of 460 settings at 1.0). This keeps the account fair to
+    the authors (Kolodziejczyk note under "Reproduction" below).
+  - R0 now says "with 0 mismatches in any column except run time (the protocol's reproduction check,
+    R0)", because R0 is not in Table II.
+  - "The three ways our scorer differs from chooseR's code" are in parentheses. Rhea's "on the original
+    grids they can change which method leads" was not used, because the original-grid finest-stable
+    comparison is level at 25 subsamples (0.647 against 0.662). It reads "they decide whether either
+    method leads".
+  - "The plain maximum is more sensitive" was removed as unsupported. MICA minus Leiden from 25 to 100
+    subsamples (`results/v1/picks`, scorer ours, seeds 3 to 9): finest matched +0.056 to +0.151, finest
+    original -0.015 to +0.022, plain matched -0.002 to +0.058, plain original -0.198 to -0.137. Each
+    reading has one comparison that changes status. The plain maximum uses no interval, so the bootstrap
+    and resampling unit cannot change it (chooseR's scores give the same plain-maximum pick in 360 of 360
+    runs). The text now says only the number of subsamples can change its choice. "At 5 of 7 new seeds"
+    stays, since the lead is not at every seed.
+  - The draw-range sentence now says that the 0.55 is Leiden's, on Pollen (MICA's largest is 0.48 on
+    Buettner).
+  - The 5-cluster sentence was split once, keeping "But".
+  - Mode against size: "2 of 3 pools in small-data mode and 1 of 3 in graph mode". Rhea's added
+    "where the readings tend to split" was not used, because Appendix E does not show it.
+  - Discussion: "with any one dataset left out and with either 25 or 100 subsamples". Checked: Leiden
+    leads under the plain maximum on its own grid at every seed 0 to 9 at both, and the leave-one-out
+    gap stays negative (largest -0.139 and -0.071, both without Pollen). "Which shows that the
+    candidates produce it" was not used.
+  - The fourth mechanism is its own paragraph: "widened" MICA's matched lead, and the original-grid lead
+    "is narrow and rests on Buettner". The narrow qualifier was restored. Added: "We measured this effect
+    but did not test why it arises." Not used: "moved every close comparison toward MICA" (four related
+    comparisons on one benchmark, not tested) and "large enough to stay in place" (a cause not tested).
+  - "A reasonable ARI can come with a count far from the number of annotated cell types", as in Design.
+- Errors found by the reviews in text already applied:
+  - Design said "120 cores ... with no GPU". The machine has 60 cores (120 threads) and two GPUs that no
+    job used (`lscpu`, `nvidia-smi`, `CUDA_VISIBLE_DEVICES=""` in `scripts/large_scale/run.sh`). Now
+    "one shared workstation with 60 CPU cores (120 threads) and 754 GB of memory, and no job used a
+    GPU". Appendix I's "the 120-core machine" is now "the shared workstation".
+  - "No resolution grid reaches every count" was too strong. The 300-point grid reaches all 19 counts
+    in 4 of 30 probe runs (`results/grid_coverage_fine`), so it is now "is sure to reach".
+  - The pre-tag tests "printed or saved each method's choices and their ARI" (they showed ARI too, so
+    the disclosure now says so).
+  - Design now says how seeds are counted: a seed counts whenever a method's per-seed mean is higher, by
+    any margin, as in C1. Three counts include seeds under the 0.02 level margin (S1 original finest 7 of
+    7 with +0.012 and +0.006, S1 matched plain 5 of 7 with +0.005 and +0.009, S3G matched 7 of 7 with
+    +0.010).
+  - Introduction: the Pollen sentence names which reading scores 0.906 and which 0.087. "Counted from
+    listing the cells" became "preprocessing included".
+  - Related Work: "against a fitted null and with a classifier, respectively". The gap sentence now says
+    "when their settings can reach different sets of cluster counts". Read as "end at different counts",
+    Yu et al. (scCCESS on k-means and SIMLR) and sc-SHC (clustree on Louvain and Leiden) would make it
+    false. Szmigiel et al. no longer "show that the software defaults ... can be weak or arbitrary". The
+    full v1 text has no such experiment and never says arbitrary. The new sentence follows their abstract
+    and their stated argument against defaults (check note added to `docs/reading_list_a4.md`).
+  - Conclusion: the measured effects now include the setting per count, as in the introduction and
+    Table VIII.
+  - `scripts/a4_protocol_v1.py` rounded the draw ranges twice (to 3 places, then 2), so MICA's
+    finest-stable range printed 0.07 for 0.0649. It now keeps 4 places. Regenerating changed only
+    `range.F.mica.mean` in `latex/numbers_a4.tex` (0.07 to 0.06), and every table and figure came out
+    byte-identical.
+- Checks at 13:28: Times build 23 pages, no ?? or undefined references, the two known overfull boxes
+  and a new 17 pt overfull vbox at appendix page 18, where three floats now stack (local layout only,
+  Overleaf breaks pages differently). Lint clean, abstract 273 words, 23 tests pass,
+  `code_matches_tag` True.
 
 ---
 

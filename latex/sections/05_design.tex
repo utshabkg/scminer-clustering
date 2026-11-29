@@ -23,7 +23,7 @@ MICA's graph-mode grid of 0.1 to 4.0 on PBMC14K, which never gives fewer than 5 
 20 that all of them reach on the full data, with one setting per count: where several settings give the
 same count, the middle one in grid order. One per count matters because the threshold is the highest lower bound among
 the candidates, and a dense grid would give Leiden several chances at it for every one of MICA's.
-Label-free probes on the full data showed that no resolution grid reaches every count: 300 log-spaced
+Label-free probes on the full data showed that no resolution grid is sure to reach every count: 300 log-spaced
 Leiden resolutions from 0.001 to 50 still miss up to 5 of the 19 counts in a run, and MICA's graph mode
 never gives fewer than 4 clusters on PBMC14K, even at a resolution of 30. To test whether the setting
 that stands for a count matters, Leiden is also offered the first (\emph{low}) or last (\emph{high})
@@ -37,7 +37,7 @@ Appendix~\ref{app:provenance} gives this record for every design in the paper. E
 (\texttt{docs/protocol\_matched\_v1.md}). It fixes the methods, designs, scorers, seeds and the criteria
 for confirming each exploratory finding, and it was tagged \texttt{matched-protocol-v1}
 (commit \texttt{620f940}, November 12) before any confirmatory run. Before the tag we tested the code at exploratory seeds, Yan at seed 0 and Kolodziejczyk at seed 1,
-and ran chooseR's code on the Yan partitions. These tests printed each method's choices. A first
+and ran chooseR's code on the Yan partitions. These tests printed or saved each method's choices and their ARI. A first
 PBMC14K test at seed 0 was stopped before it reached any choice. Its rerun, with 3 subsamples at seed
 90, which no confirmatory run uses, started six minutes before the tag and finished after it. From the
 tag on, every run under the protocol refuses to start unless the code it executes is the tagged code,
@@ -67,12 +67,13 @@ $k$-means' 50 restarts are restarts within a run, not repeats. We report per-dat
 with the full range of chosen counts, and a range is the observed minimum and maximum, not a confidence
 interval. In the text two methods are level when their mean, median or single-run scores differ by less than 0.02, the
 margin the protocol set for a tie between MICA and Leiden on PBMC14K. This use of \emph{level} is only descriptive. The verdicts on the
-criteria follow the protocol's own rules. Four secondary results keep the seeds they had: the mode-against-size test (three), the shipped defaults (three), the transfer comparison (three) and the silhouette rule (one, so it shows no variation). They are not the
+criteria follow the protocol's own rules. When we count the seeds at which a method leads, as criterion C1
+(Table~\ref{tab:criteria}) does, a seed counts whenever that method's per-seed mean is higher, by any margin. Four secondary results keep the seeds they had: the mode-against-size test (three), the shipped defaults (three), the transfer comparison (three) and the silhouette rule (one, so it shows no variation). They are not the
 comparisons our conclusions rest on, so we spent our computing time on the main comparison and the
 chooseR check instead. Agreement with the labels is measured by the ARI, with the adjusted mutual information (AMI) as a
 second measure. We also report the number of clusters chosen, because a rule can reach a reasonable
 ARI with a count far from the number of annotated cell types. Cost is measured as wall-clock time on
-one workstation with 120 cores and 754 GB of memory, with no GPU. The runs of the stability rule used 8
+one shared workstation with 60 CPU cores (120 threads) and 754 GB of memory, and no job used a GPU. The runs of the stability rule used 8
 threads per job. On the Allen atlas, described below, the full-data runs and the assignment used 16
 threads per process, and MICA's run on the sample used 8 workers. The cost of selection includes the candidate
 partitions, the subsample reruns and the scoring, and is reported apart from the cost of clustering

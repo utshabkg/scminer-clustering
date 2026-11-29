@@ -20,7 +20,7 @@ that stays above a stability threshold. MultiK \cite{liu2021multik} also uses su
 but returns several plausible values of $k$. Yu et al. \cite{yu2022benchmarking} benchmarked 14 ways of
 estimating the number of cell types and found that good agreement with the labels does not necessarily
 imply a correct count. sc-SHC \cite{grabski2023significance} and CHOIR \cite{sant2025choir} instead test whether
-a split is real, against a fitted null or with a classifier, respectively. Stability-based choice of $k$ is older than single-cell
+a split is real, against a fitted null and with a classifier, respectively. Stability-based choice of $k$ is older than single-cell
 data \cite{BenHur2002Stability,Lange2004Stability}, and from the start it broke ties at the top by
 taking the largest stable $k$ \cite{BenHur2002Stability,Tibshirani2005Prediction}, as chooseR does. Its
 limits are also well known. A clustering can be perfectly stable without being right \cite{BenDavid2006Sober},
@@ -28,8 +28,8 @@ stability becomes trivial when the perturbation is too small to change the resul
 \cite{vonLuxburg2010Stability}, and consensus clustering finds stable clusters in data that have none
 \cite{Senbabaoglu2014Critical}. Haslbeck and Wulff \cite{Haslbeck2020Corrected} show that instability
 depends on the number of clusters itself, so what a stability rule picks depends on which values of $k$
-it is allowed to see. None of these studies compares methods whose settings reach different cluster
-counts, as Leiden's resolution and MICA's $k$ do in this paper.
+it is allowed to see. None of these studies ranks clustering methods under one selection rule when
+their settings can reach different sets of cluster counts, as Leiden's resolution and MICA's $k$ do in this paper.
 
 \textbf{How tuning changes rankings.} Outside clustering, benchmark rankings of machine learning
 methods are known to depend on how each method is tuned. Melis et al. \cite{melis2018state} found that
@@ -55,8 +55,9 @@ with a silhouette heuristic reorders dimensionality reduction methods, though th
 given the true $k$. Freytag et al. \cite{freytag2018comparison} ran every tool at its defaults, so most chose $k$ by their own rule,
 which mixes the algorithm with its selection rule, and Visser and Datta \cite{visser2025integrating}
 found that stability and internal measures disagree on the best count and on the winning pipeline.
-Szmigiel et al. \cite{szmigiel2025benchmarking} show that the software defaults of Leiden and Louvain
-can be weak or arbitrary. Changing how settings are chosen does not always change the ranking,
+Szmigiel et al. \cite{szmigiel2025benchmarking} show that a benchmark can over- or underestimate the
+performance of Leiden and Louvain depending on how their settings are explored, and they argue that
+benchmarks should not rely on software defaults. Changing how settings are chosen does not always change the ranking,
 however: Du{\`o} et al. \cite{duo2018systematic} found SC3 among the best methods at the true $k$ and
 still the best at its own estimate of $k$. Whether a change reverses a ranking therefore has to be shown
 case by case, and that is what we do. We hold one label-free rule fixed across methods, change its

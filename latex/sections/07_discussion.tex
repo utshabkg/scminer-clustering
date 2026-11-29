@@ -5,9 +5,9 @@
 evidence behind them. The effects of the candidates and of the reading, and where MICA's flat scores sit,
 held at seven new seeds against criteria fixed in advance. The effects of the number of subsamples, the
 interval and the setting per count were measured on the same runs but not fixed in advance. Leiden's lead
-on its own grid under the plain maximum is our sturdiest result: on the nine small datasets it holds at
-every seed, without any one dataset and at either number of subsamples, and matching the counts removes
-it. On
+on its own grid under the plain maximum is our sturdiest result. On the nine small datasets it holds at
+every seed, with any one dataset left out and with either 25 or 100 subsamples, yet matching the counts
+removes it. On
 PBMC14K the original grids favor MICA instead, \V{pbmc.S0.original.M.mica} against
 \V{pbmc.S0.original.M.leiden}, because there it is MICA's own grid that cannot reach 4 clusters. The
 reading moved MICA more than the baselines, and MICA's flat scores stayed in the smallest datasets. The
@@ -46,10 +46,12 @@ only a finer setting that also reproduces perfectly clears it. Leiden on Klein h
 code it gets no interval at all, and a single such candidate leaves the threshold undefined, so the code
 as written makes no choice in most MICA runs. Resampling clusters also gives wide intervals when there
 are only a few clusters, and on PBMC14K that alone moved MICA's choice on its original grid from
-\V{pbmc.S2.original.F.mica.k} clusters to \V{pbmc.S3G.original.F.mica.k}. The fourth mechanism is the
-number of subsamples, which left the matched finest-stable comparison unchanged in direction but turned
-the matched plain-maximum comparison from level into a MICA lead, and the original-grid finest-stable
-comparison from level into a narrow MICA lead that rests on Buettner.
+\V{pbmc.S2.original.F.mica.k} clusters to \V{pbmc.S3G.original.F.mica.k}.
+
+The fourth is the number of subsamples. Going from 25 to 100 widened MICA's lead on matched candidates under
+chooseR's reading, and it turned two level comparisons into MICA leads: on matched candidates under the
+plain maximum, and on the original grids under chooseR's reading, where the lead is narrow and rests on
+Buettner. We measured this effect but did not test why it arises.
 
 \input{tables/checks}
 
@@ -67,8 +69,8 @@ It fails check 2 on the five smallest datasets and check 6, since chooseR's code
 in \V{S3.nochoice.midconf.mica} MICA runs and the chosen count moves with the number of subsamples in \V{L.moved.leiden} Leiden and
 \V{L.moved.mica} MICA runs. Its lead also disappears under the plain maximum with 25 subsamples (check 7). We therefore read it as a lead for MICA under chooseR's reading on
 these datasets, not as evidence that mutual information clusters better in general. A benchmark should also
-report the chosen number of clusters beside any score, because a respectable ARI can come with a badly
-wrong count.
+report the chosen number of clusters beside any score, because a reasonable ARI can come with a count
+far from the number of annotated cell types.
 
 \textbf{Spotting an unreliable choice without labels.} Take MICA on Pollen in the confirmatory runs on
 matched candidates and suppose the labels were unknown. Two signs are visible before any comparison with labels. The stability

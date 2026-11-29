@@ -824,7 +824,8 @@ def main(argv):
         out["ami_means"] = {f"{r}/{m}": float(g.groupby("ds").ami.median().mean())
                             for (r, m), g in sm.groupby(["reading", "method"])}
         rng_ = sm.groupby(["reading", "method", "ds"]).ari.agg(lambda x: x.max() - x.min())
-        out["seed_range"] = {f"{r}/{m}": {"mean": round(float(g.mean()), 3), "max": round(float(g.max()), 3),
+        # 4 places, so the 2-place macros are not rounded twice (0.0649 would print as 0.07)
+        out["seed_range"] = {f"{r}/{m}": {"mean": round(float(g.mean()), 4), "max": round(float(g.max()), 4),
                                           "max_dataset": g.idxmax()[2]} for (r, m), g in rng_.groupby(level=[0, 1])}
     if "--tables" in opts:
         write_tables2(p, out, conf)

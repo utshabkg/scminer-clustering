@@ -170,7 +170,7 @@ ARI and AMI come from the graph it built in our first graph builds, in early Oct
 node2vec and Louvain run unchanged on either graph. We did not measure whole-run memory for the shortlist. Our build is faster than the 2.4 minutes of those builds because rescoring
 now uses an exact distance that skips genes where a cell sits in its lowest bin. We checked it by building the
 PBMC14K graph both ways: the neighbor lists are identical for every cell, and the dense path takes 87 s for the
-search alone. The build times were measured on the same day on the 120-core machine, with at most two builds
+search alone. The build times were measured on the same day on the shared workstation, with at most two builds
 running at once, always one MICA search beside one shortlist build, while the node2vec and Louvain times inside
 the Total column come from those builds. Counting the search alone, every build ran faster in these runs
 than in those builds: MICA's 2.1 times on PBMC14K and 1.4 times on Allen, our dense path 1.7 times and our Allen

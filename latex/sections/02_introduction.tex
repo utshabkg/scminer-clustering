@@ -83,12 +83,12 @@ setting stands for each count were only measured.
 no labels, so a user can run them on new data. They ask whether every method is offered the same
 cluster counts and whether the data determine the rule's choice. Five need labels and judge a
 benchmark's ranking (Table~\ref{tab:checks}). On the Pollen dataset, flat scores and disagreeing
-readings warn without labels that the data do not determine MICA's cluster count. With labels, the two
-readings' picks score \V{L.pollen.mica.ariF} and \V{L.pollen.mica.ariM} in median ARI.
+readings warn without labels that the data do not determine MICA's cluster count. With labels, the
+finest-stable pick scores \V{L.pollen.mica.ariF} in median ARI and the plain-maximum pick \V{L.pollen.mica.ariM}.
 \item \emph{We measure what atlas scale costs.} On the Allen atlas we report the data's size after
 preprocessing and the ARI, time and memory of both PCA pipelines. Both pipelines together, with
 \V{large.kmeans.n_seeds} $k$-means seeds and \V{large.leiden.n_runs} Leiden runs, took
-\V{large.full.minutes_cached} minutes on every cell, counted from listing the cells, with the raw
+\V{large.full.minutes_cached} minutes on every cell, preprocessing included, with the raw
 files cached. We keep MICA's result on the 100,000-cell sample apart from the full-data results, because a
 result on a sample need not hold on every cell.
 \end{itemize}

@@ -5262,33 +5262,33 @@
  },
  "seed_range": {
   "stability_finest/kmeans_pca": {
-   "mean": 0.121,
-   "max": 0.616,
+   "mean": 0.1212,
+   "max": 0.6157,
    "max_dataset": "pollen"
   },
   "stability_finest/leiden_pca": {
-   "mean": 0.229,
-   "max": 0.504,
+   "mean": 0.2293,
+   "max": 0.5042,
    "max_dataset": "zeisel"
   },
   "stability_finest/mica": {
-   "mean": 0.065,
-   "max": 0.155,
+   "mean": 0.0649,
+   "max": 0.1548,
    "max_dataset": "goolam"
   },
   "stability_most/kmeans_pca": {
-   "mean": 0.142,
-   "max": 0.586,
+   "mean": 0.1416,
+   "max": 0.5859,
    "max_dataset": "pollen"
   },
   "stability_most/leiden_pca": {
-   "mean": 0.171,
-   "max": 0.553,
+   "mean": 0.1707,
+   "max": 0.5531,
    "max_dataset": "pollen"
   },
   "stability_most/mica": {
-   "mean": 0.182,
-   "max": 0.476,
+   "mean": 0.1821,
+   "max": 0.4757,
    "max_dataset": "buettner"
   }
  },
@@ -6014,7 +6014,7 @@
   "range.F.leiden.mean": "0.23",
   "range.F.leiden.max": "0.50",
   "range.F.leiden.maxds": "Zeisel",
-  "range.F.mica.mean": "0.07",
+  "range.F.mica.mean": "0.06",
   "range.F.mica.max": "0.15",
   "range.F.mica.maxds": "Goolam",
   "range.M.kmeans.mean": "0.14",
