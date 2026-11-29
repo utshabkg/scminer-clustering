@@ -15,11 +15,13 @@ datasets that represent ordinary, high-dimensional and large-scale data.
 
 \input{tables/datasets}
 
-\textbf{Candidate designs.} In the \emph{original} design, as first specified, each method chooses among
-its own grid's settings whose full-data partition has 2 to 20 clusters. That caps the range without
-matching it: the $k$ of MICA and of $k$-means covers all of it, but Leiden's resolution grid of 0.05 to 2.0 never does, and neither does MICA's graph-mode grid of 0.1 to 4.0 on PBMC14K, which gives no fewer than 5 clusters. In the \emph{matched} design every method is offered the counts from 2 to
-20 that all of them reach on the full data, with one setting per count, the middle of the settings in
-grid order that give it. One per count matters because the threshold is the highest lower bound among
+\textbf{Candidate designs.} In the \emph{original} design, as first specified, each method chooses from
+the settings on its own grid that partition the full data into 2 to 20 clusters. The cap sets the same
+limit for every method without giving them the same counts: the $k$ of MICA and of $k$-means covers
+every count from 2 to 20, but Leiden's resolution grid of 0.05 to 2.0 never does, and neither does
+MICA's graph-mode grid of 0.1 to 4.0 on PBMC14K, which never gives fewer than 5 clusters. In the \emph{matched} design every method is offered the counts from 2 to
+20 that all of them reach on the full data, with one setting per count: where several settings give the
+same count, the middle one in grid order. One per count matters because the threshold is the highest lower bound among
 the candidates, and a dense grid would give Leiden several chances at it for every one of MICA's.
 Label-free probes on the full data showed that no resolution grid reaches every count: 300 log-spaced
 Leiden resolutions from 0.001 to 50 still miss up to 5 of the 19 counts in a run, and MICA's graph mode
@@ -34,8 +36,12 @@ at seeds 0 to 2. Each design reached our repository in the same commit as its fi
 Appendix~\ref{app:provenance} gives this record for every design in the paper. Everything after that follows protocol v1
 (\texttt{docs/protocol\_matched\_v1.md}). It fixes the methods, designs, scorers, seeds and the criteria
 for confirming each exploratory finding, and it was tagged \texttt{matched-protocol-v1}
-(commit \texttt{620f940}, November 12) before any run at a new seed. Before the tag we tested the code on Yan at seed 0, Kolodziejczyk at seed 1 and PBMC14K at seed 0 with 3 subsamples, and ran chooseR's code on the Yan partitions, as the protocol records. Each run refuses to start unless
-the code it executes is the tagged code, and records that check. Seeds 3 to 9 on the nine small datasets
+(commit \texttt{620f940}, November 12) before any confirmatory run. Before the tag we tested the code at exploratory seeds, Yan at seed 0 and Kolodziejczyk at seed 1,
+and ran chooseR's code on the Yan partitions. These tests printed each method's choices. A first
+PBMC14K test at seed 0 was stopped before it reached any choice. Its rerun, with 3 subsamples at seed
+90, which no confirmatory run uses, started six minutes before the tag and finished after it. From the
+tag on, every run under the protocol refuses to start unless the code it executes is the tagged code,
+and records that check. Seeds 3 to 9 on the nine small datasets
 are the confirmatory runs. Seeds 0 to 2 were rerun under the same protocol, so that every seed has every
 method and scorer. On PBMC14K, seeds 0 to 2 reuse the exploratory runs' subsamples, and Leiden's original-grid runs there reproduce them, so only seeds 3 and 4 are new for every method. MICA's node2vec and Louvain take no seed, so its partitions are new draws at all five.
 
@@ -60,13 +66,17 @@ five on PBMC14K. A seed redraws the subsamples and reinitializes every seeded st
 $k$-means' 50 restarts are restarts within a run, not repeats. We report per-dataset medians over seeds
 with the full range of chosen counts, and a range is the observed minimum and maximum, not a confidence
 interval. In the text two methods are level when their mean, median or single-run scores differ by less than 0.02, the
-margin C4 uses for a tie. The word plays no part in the verdicts. Four secondary results keep the seeds they had: the mode-against-size test (three), the shipped defaults (three), the transfer comparison (three) and the silhouette rule (one, so it shows no variation). They are not the
-comparisons our conclusions rest on, and the computation went to the main comparison and the chooseR
-check instead. Agreement with the labels is the ARI, with the adjusted mutual information (AMI) as a
-second measure. We also report the number of clusters chosen, because a rule can reach a respectable
-ARI with a badly wrong count. Cost is wall-clock time on one workstation with 120 cores and 754 GB,
-every job on 8 threads and no GPU. Selection counts the candidate partitions, the subsample reruns and
-the scoring, and is reported apart from the cost of clustering once.
+margin the protocol set for a tie between MICA and Leiden on PBMC14K. This use of \emph{level} is only descriptive. The verdicts on the
+criteria follow the protocol's own rules. Four secondary results keep the seeds they had: the mode-against-size test (three), the shipped defaults (three), the transfer comparison (three) and the silhouette rule (one, so it shows no variation). They are not the
+comparisons our conclusions rest on, so we spent our computing time on the main comparison and the
+chooseR check instead. Agreement with the labels is measured by the ARI, with the adjusted mutual information (AMI) as a
+second measure. We also report the number of clusters chosen, because a rule can reach a reasonable
+ARI with a count far from the number of annotated cell types. Cost is measured as wall-clock time on
+one workstation with 120 cores and 754 GB of memory, with no GPU. The runs of the stability rule used 8
+threads per job. On the Allen atlas, described below, the full-data runs and the assignment used 16
+threads per process, and MICA's run on the sample used 8 workers. The cost of selection includes the candidate
+partitions, the subsample reruns and the scoring, and is reported apart from the cost of clustering
+once.
 
 \textbf{Large scale.} On the Allen atlas we keep every cell the atlas annotates as 10x~v3, which the
 atlas authors had already filtered, and the genes detected in at least 3 cells. Counts are normalized per

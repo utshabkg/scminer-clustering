@@ -28,6 +28,36 @@ Next three things (Nov 28): Rhea's third round of notes applied and checked, the
 
 ---
 
+## 2026-11-28, Utshab (Rhea's notes on Experimental Design, and the pre-tag record)
+
+- Before the round three reply went out, Rhea sent ten notes on Section IV (`05_design.tex`) and said
+  any could be skipped. None was skipped. Applied as written or nearly: the 2 to 20 cap sentence, the
+  middle setting per count, "so we spent our computing time", "measured by the ARI", "a count far from
+  the number of annotated cell types", "Cost is measured as", "The cost of selection includes", and
+  "level" as a descriptive word only.
+- Changed after checking:
+  - The 0.02 margin appears in the protocol only in C4, so the text says "the margin the protocol set for
+    a tie between MICA and Leiden on PBMC14K" rather than naming C4 before it is defined.
+  - "Every job on 8 threads" was not true of the Allen atlas. The stability runs export 8 threads
+    (`scripts/run_protocol_v1.sh`, `run_rules_*.sh`, 190 of 190 `results/v1/provenance` files). The
+    Allen full-data and assignment stages ran at 16 (10 of 10 records in `results/large_scale`), and
+    MICA's October sample run used 8 workers (`docs/allen_pilot.md`).
+  - Pre-tag tests. Rhea's "we only tested that the code ran, with 3 subsamples each" was wrong:
+    Yan seed 0 and Kolodziejczyk seed 1 ran at B=100, printed every method's choices and reproduced the
+    saved results (`results/v1_pretag/README.md`). Two reviewers (`wf_a1b10a06-7d2`) then found that
+    the old sentence was loose too. The PBMC14K test at seed 0 ran the pre-fix code and stopped after
+    the full-data stage (`data/runs/protocol_v1_pretag/paper_pbmc14k_seed0_oldcode/` has no subsample
+    output). Its rerun at seed 90 with 3 subsamples started at 10:57:11 (`logs/v1-pretag-pbmc.log`),
+    six minutes before the tag (11:03:17), and wrote its picks at 11:48. Design now says this, and
+    Design and the introduction say the tag came "before any confirmatory run" instead of "before any
+    run at a new seed". `docs/protocol_matched_v1.md` line 13 still lists "PBMC14K seed 0 at 3
+    subsamples" among the tests that printed choices. It is a protected file, so it stays, and the
+    paper is the exact account.
+- Checks at 23:43: Times build 23 pages, no ?? or undefined references, the two known overfull boxes,
+  lint clean, abstract 273 words.
+
+---
+
 ## 2026-11-28, Utshab (Rhea's third round: contributions, Related Work, Method, US spelling)
 
 - Utshab sent Rhea the combined reply and uploaded the 11 files at `312b081`. Overleaf's PDF (21 pages,

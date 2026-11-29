@@ -42,7 +42,7 @@ that MICA clusters a graph by resolution instead of choosing $k$. After seeing t
 results we added a \emph{matched} design. It widens those two grids and offers every method the counts
 from 2 to 20 that all of them reach, one setting per count. We ran it at the same three seeds, and treat
 all these first runs as exploratory. We then added $k$-means and fixed the methods, designs, scoring,
-seeds and success criteria in a protocol before running any new seed, and tagged it in our repository.
+seeds and success criteria in a protocol before any confirmatory run, and tagged it in our repository.
 Under it we ran seven new seeds on the nine small datasets and two on the largest, PBMC14K, and also ran
 every method at the three earlier seeds. Each of these runs draws 100 subsamples. Our main score uses the first 25, as the first runs did. We also score all
 100, with our code and, on the original and matched designs, with chooseR's own R code.
