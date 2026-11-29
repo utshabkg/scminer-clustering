@@ -446,7 +446,7 @@ def main():
     (TABLES / "a3_graph_cost.tex").write_text(
         "\\begin{table*}[t]\n\\centering\n\\caption{Graph quality and cost. MICA's own HNSW search against "
         "a correlation shortlist of $c$ candidates per cell rescored with the exact MICA distance, which keeps "
-        "each cell's 79 closest. Nothing guarantees the shortlist holds every true neighbour, so recall is "
+        "each cell's 79 closest. Nothing guarantees the shortlist holds every true neighbor, so recall is "
         "measured against brute force on 500 query cells. Build times are on 8 workers, with the cost of "
         "generating the shortlist in parentheses. Total adds MICA's node2vec and Louvain. ARI and AMI are from "
         "two downstream runs on each graph, with the labels picking the resolution, because this table compares "

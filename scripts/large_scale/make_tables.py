@@ -134,7 +134,7 @@ def main():
              + r"~GB. Sample times are each method's share of the pilot job: $k$-means' includes gene selection "
              r"and PCA, Leiden's the graph and a sweep of 200 resolutions, MICA's its whole run, with 40 "
              r"resolutions and its plots. Sample memory is the pilot job's peak. The assignment rows add only "
-             r"the neighbour search and vote.}",
+             r"the neighbor search and vote.}",
              r"\label{tab:large}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
              r"\begin{tabular}{llrrrrr}", r"\toprule",
              r"Method & Setting & Clusters & ARI & AMI & Time & Peak memory \\", r"\midrule"]

@@ -3,10 +3,10 @@ The comparison is paired: within a dataset and seed every method sees the same c
 subsamples, and only the method and its candidates differ. The design also separates what we explored,
 and could tune by looking, from what we then confirmed under a protocol fixed in advance.
 
-\textbf{Data.} We use the ten labelled datasets of the scMINER benchmark in the processed form the authors
+\textbf{Data.} We use the ten labeled datasets of the scMINER benchmark in the processed form the authors
 released, with all genes retained for every method (Table~\ref{tab:data}). They span 124 to 13,605
 cells and 3 to 11 cell types. PBMC14K's labels are cell types fixed by antibody sorting before
-sequencing \cite{zheng2017massively}. Several small datasets are labelled by experimental condition,
+sequencing \cite{zheng2017massively}. Several small datasets are labeled by experimental condition,
 while Zeisel's labels came from the original authors clustering the same data \cite{zeisel2015cell},
 which flatters any method resembling theirs. For scale we add the Allen whole mouse brain atlas
 \cite{yao2023allen}, whose labels come from the atlas team's own clustering, so they too are a reference
@@ -56,7 +56,7 @@ is reported apart: each small dataset takes the setting with the best mean ARI o
 the same seed, with ties going to the smaller setting.
 
 \textbf{Runs, measures and cost.} The main comparisons run at ten seeds on the nine small datasets and
-five on PBMC14K. A seed redraws the subsamples and reinitialises every seeded step. MICA's and
+five on PBMC14K. A seed redraws the subsamples and reinitializes every seeded step. MICA's and
 $k$-means' 50 restarts are restarts within a run, not repeats. We report per-dataset medians over seeds
 with the full range of chosen counts, and a range is the observed minimum and maximum, not a confidence
 interval. In the text two methods are level when their mean, median or single-run scores differ by less than 0.02, the
@@ -69,12 +69,12 @@ every job on 8 threads and no GPU. Selection counts the candidate partitions, th
 the scoring, and is reported apart from the cost of clustering once.
 
 \textbf{Large scale.} On the Allen atlas we keep every cell the atlas annotates as 10x~v3, which the
-atlas authors had already filtered, and the genes detected in at least 3 cells. Counts are normalised per
+atlas authors had already filtered, and the genes detected in at least 3 cells. Counts are normalized per
 cell to counts per million and $\log_2(x+1)$, as for the other datasets. Unlike on the benchmark datasets, where every
 method uses all genes, the PCA pipelines here use the 2,000 genes Scanpy's \texttt{seurat\_v3} method selects, computed on all cells by streaming the 13 region
 files, and 50 principal components. Each is set to the atlas's 34 classes, as in the label-fixed
 reproduction: $k$-means with $k = 34$ and 10 restarts, at seeds 0, 1 and 2, and Leiden on the 15 nearest
-neighbour graph at the resolution whose cluster count is closest to 34, from the scMINER authors' grid of
+neighbor graph at the resolution whose cluster count is closest to 34, from the scMINER authors' grid of
 0.01 to 2.0 in steps of 0.01, searched at \V{large.leiden.n_res} points around 34. We also report Leiden at its default resolution of 1.0, which uses no labels. The
 selection rule itself is not run at this size. MICA cannot run on every cell. On a uniform random
 sample of 100,000 cells (seed 0) it took \V{large.mica.hours} hours and \V{large.mica.peak_gb}~GB, which

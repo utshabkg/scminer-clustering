@@ -44,6 +44,7 @@ latex/**/*.fdb_latexmk
 latex/**/*.synctex.gz
 latex/main.pdf
 latex/*_preview.pdf
+latex/draft.pdf
 latex/assignment3_draft.pdf
 
 # Personal working notes and scratch files

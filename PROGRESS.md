@@ -22,9 +22,50 @@ Updated: 2026-11-28 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 
 Overall: 47 of 65 tasks finished, not counting the three that repeat every week (68 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
-Overleaf holds `latex/` as of `b5677fc` (the R-7 batch, uploaded Nov 27). After each upload, put the commit uploaded here.
+Overleaf holds `latex/` as of `312b081` (uploaded by Utshab on Nov 28, 11 files, compiled by Overleaf to 21 pages with no ??). After each upload, put the commit uploaded here.
 
-Next three things (Nov 28): Utshab uploads the files that `python scripts/tools/overleaf_package.py --since b5677fc` lists (11, including `main.tex` in case the Nov 24 title edit is not on Overleaf yet), straight from `latex/`, and sends Rhea one combined reply. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+Next three things (Nov 28): Rhea's third round of notes applied and checked, then uploaded from `latex/` with `overleaf_package.py --since 312b081`. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+
+---
+
+## 2026-11-28, Utshab (Rhea's third round: contributions, Related Work, Method, US spelling)
+
+- Utshab sent Rhea the combined reply and uploaded the 11 files at `312b081`. Overleaf's PDF (21 pages,
+  no ??) has the Nov 28 text. Rhea then sent 29 notes on the introduction's contributions, Related
+  Work, Method and the Table I caption. She read the Overleaf PDF from before that upload, so several
+  quotes were older than the source (`git grep` found them at `b5677fc`, not at HEAD). Each note was
+  applied to the current text.
+- Applied as written or nearly: every contribution now opens with a "We ..." claim, the Appendix
+  sentence names what the appendix reports, Related Work's opening matches its four headings, "compared
+  with 0.73", MultiK's $k$, "does not necessarily imply" (Yu et al.), "respectively" (sc-SHC, CHOIR),
+  "benchmark rankings of machine learning methods", LSTMs and GANs spelled out, the Bouthillier and
+  Ullmann sentences split, "the number of clusters a method produces", the Szmigiel and Duo passage,
+  the language model sentence, the Method opening, the small-data mode order, "but reproducibility",
+  the defaults in parentheses, the silhouette sentence and the Table I caption (now with
+  `large.n_genes`, 30,520).
+- Changed after checking: "full Allen atlas" not used (2.3 million of about 4 million cells). The
+  19 minutes is both pipelines together from preprocessing to the last Leiden run, with the raw files
+  cached, not each pipeline's time (Table VII has 80 s and 3 min). chooseR's code scored only the
+  original and matched designs. Table VIII has a third status, not supported. Leiden's confirmed lead is
+  under the plain maximum. The measured effects include the setting per count. The five label checks
+  are for whoever builds a benchmark, so the bullet says "checks to run before trusting a comparison".
+  "Tie-break" is defined only in Section III, so the Pollen sentence says the data do not determine
+  MICA's count. scMINER runs the graph methods over a whole grid rather than tuning until the count
+  matches. "A sample can understate" became "need not hold", since the direction is unknown.
+- US spelling, since Rhea asked for "discretized" and IEEE uses American English: 29 words in 10 files
+  (neighbor, labeled, normalized, favor and others, plus "toward"), and the same change in the two
+  generators that write `a3_graph_cost.tex` and `large_scale.tex`. Rerunning `scripts/a3_report.py` and
+  `scripts/large_scale/make_tables.py` left every table, figure, number file and results JSON or CSV
+  byte-identical (md5).
+- Checks: three reviewers (facts, reader, consistency, `wf_7c67dc48-d61`) found the minutes error and
+  eight smaller problems, all fixed. A last reader found no factual error (it recomputed the -0.028
+  without Buettner and the 18.8 minutes from `results/large_scale/stage_costs.csv`) and twelve precision
+  points, all applied: the plain maximum picks a new count in 26 of 63 runs, so "often picks them".
+  Pollen's labels are given as the two picks' scores. The gap's sign is stated. Table VIII's F1 row now
+  says narrow. Times build 23 pages (the appendix's last text page now spills
+  over, Table XVIII has its own page), no ?? or undefined references, the two known overfull boxes.
+  Lint clean. Abstract unchanged at 273 words. `latex/draft.pdf` (Utshab's Overleaf download) is now
+  ignored by git.
 
 ---
 

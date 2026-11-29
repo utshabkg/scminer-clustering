@@ -55,7 +55,7 @@ in the matched runs, MICA's picks are the same as on its original grid in 8 of 8
 Table~\ref{tab:modesize} gives the three arms of the test in Section~\ref{sec:transfer}, run at the
 exploratory seeds 0 to 2. Within a
 seed the cells, the subsamples and the labels are shared. The pipelines differ in their
-normalisation of the mutual information and in the cluster counts their grids reach, so the test
+normalization of the mutual information and in the cluster counts their grids reach, so the test
 says nothing about the mutual information distance itself. On the original grids the difference
 looks like a mode effect: in small-data mode the two readings choose differently on every pool, by a
 median of 0.319 ARI, and in graph mode on none. But graph mode makes few coarse partitions. On MICA's
@@ -71,7 +71,7 @@ there are 7 types.
 
 \section{The default and silhouette rules}\label{app:secondary}
 The body concentrates on the stability rule's two readings. The default and the silhouette rule
-carry choices of their own, and the default favours MICA for reasons that have little to do with
+carry choices of their own, and the default favors MICA for reasons that have little to do with
 its clustering.
 
 \textbf{The shipped default.}
@@ -93,7 +93,7 @@ datasets.
 \section{The transfer comparison}\label{app:transfer}
 Table~\ref{tab:transfer} gives the transfer comparison of Section~\ref{sec:transfer} per
 dataset. It uses the other datasets' labels to choose each setting, so it answers how far a
-setting tuned on labelled benchmarks carries to a new one, not what a user could do without
+setting tuned on labeled benchmarks carries to a new one, not what a user could do without
 labels. MICA's tuned $k$ is 4 on every held-out dataset except Yan at one seed, where it is 3.
 The baseline's tuned resolution lies between 0.22 and 0.30 and gives 2 to 8 clusters. MICA's setting
 is $k$ and the baseline's a resolution on the 300-point grid. PBMC14K takes the baseline's resolution
@@ -117,8 +117,8 @@ both directions, is why we report the ARI in the main table.
 
 \input{tables/a3_ami}
 
-\section{The faster neighbour graph}\label{app:graph}
-This comparison is not about selection, so it sits here. The faster neighbour graph is compared with
+\section{The faster neighbor graph}\label{app:graph}
+This comparison is not about selection, so it sits here. The faster neighbor graph is compared with
 MICA's own on PBMC14K and on 100,000 cells drawn at random from the 10x~v3 data of the Allen whole mouse
 brain atlas \cite{yao2023allen}, both fed to MICA's own node2vec and Louvain so that only the graph
 differs. We preprocessed these Allen cells ourselves from the raw counts ($\log_2(\mathrm{CPM}+1)$, 28,536
@@ -162,14 +162,14 @@ original grids. In the exploratory runs each run took 494 clusterings for MICA a
 original grids. MICA's distance matrix takes 4 to 6 minutes on Klein and Zeisel and is
 shared across every setting and seed. Without the exactness property it would be rebuilt for every subsample, 25 per run in the exploratory runs and 100 in protocol v1. On PBMC14K the 13.2 minutes in Table~\ref{tab:graph} covers MICA's sweep of 40 Louvain
 resolutions, and almost all of a single run is the HNSW search and node2vec. Our selection runner there skips
-HNSW and takes exact neighbours for every subsample from one full distance matrix computed once.
+HNSW and takes exact neighbors for every subsample from one full distance matrix computed once.
 
 \textbf{Graph comparison.} Our rescoring is numpy while MICA's search is compiled, both on 8 workers. Build times in Table~\ref{tab:graph} include loading the data and, for the shortlist,
 binning it once, which MICA's search does inside its distance, and peak memory covers the same steps. For MICA, recall,
 ARI and AMI come from the graph it built in our first graph builds, in early October, and time and memory from a rebuild with the same settings.
 node2vec and Louvain run unchanged on either graph. We did not measure whole-run memory for the shortlist. Our build is faster than the 2.4 minutes of those builds because rescoring
 now uses an exact distance that skips genes where a cell sits in its lowest bin. We checked it by building the
-PBMC14K graph both ways: the neighbour lists are identical for every cell, and the dense path takes 87 s for the
+PBMC14K graph both ways: the neighbor lists are identical for every cell, and the dense path takes 87 s for the
 search alone. The build times were measured on the same day on the 120-core machine, with at most two builds
 running at once, always one MICA search beside one shortlist build, while the node2vec and Louvain times inside
 the Total column come from those builds. Counting the search alone, every build ran faster in these runs
@@ -273,14 +273,14 @@ alone. Per-dataset values are in the \texttt{rule\_silhouette} folders under
 \section{Why subsampling the distance matrix is exact}\label{app:exact}
 Section~\ref{sec:method} states that MICA's distance matrix restricted to a subset of
 cells equals the matrix computed from that subset alone. The reason is that
-Eq.~\ref{eq:mi} involves only the two cells being compared. Cell $i$ is discretised using
+Eq.~\ref{eq:mi} involves only the two cells being compared. Cell $i$ is discretized using
 its own minimum and maximum across genes, so its bin codes $C_i$ do not change when other
 cells are removed. The joint histogram of $C_i$ and $C_j$ is taken over the $g$ genes, which
 are also unchanged. Hence every term in $I(C_i; C_j)$ and $H(C_i, C_j)$ is a function of
 cells $i$ and $j$ alone. The same holds for the small-data form, whose
 marginal entropies $H(C_i)$ and $H(C_j)$ are each computed from one cell's bin codes.
 
-This fails for any method that standardises genes across cells, principal components
+This fails for any method that standardizes genes across cells, principal components
 included, which is why the baseline is fully recomputed on every subsample while MICA's
 distance is not. The claim is checked rather than assumed:
 \texttt{tests/test\_subsample\_invariance.py} recomputes the distance on a random half of
@@ -309,7 +309,7 @@ Common range, MICA restricted to Leiden's counts (post hoc) & Table~\ref{tab:com
 Matched candidates (after the original results) & Table~\ref{tab:confirm}, seeds 0 to 2 & Oct 28 & Oct 28 & no, same commit & 0 to 2 \\
 Matched mode against size and silhouette & Table~\ref{tab:modesize}, Appendix~\ref{app:secondary} & Oct 31 & Oct 31 & no, same day & 3 pools and 1 \\
 Transfer (uses other datasets' labels) & Table~\ref{tab:transfer} & Oct 31 & Oct 31 & no, same commit & 0 to 2 \\
-Neighbour graph comparison (labels pick the resolution) & Table~\ref{tab:graph} & Oct 28 & Oct 28 & no, same commit & 2 runs per graph \\
+Neighbor graph comparison (labels pick the resolution) & Table~\ref{tab:graph} & Oct 28 & Oct 28 & no, same commit & 2 runs per graph \\
 Protocol v1: criteria, $k$-means, chooseR's code, scorers & Tables~\ref{tab:criteria}, \ref{tab:confirm}, \ref{tab:pbmc}, Fig.~\ref{fig:seeds} & Nov 12, tag \texttt{matched-protocol-v1} & Nov 13 & yes: the tag is older than the results, and every run records the tagged code & 3 to 9 new (0 to 2 rerun), PBMC14K 0 to 4 \\
 Exploratory under protocol v1: setting per count, per-dataset analysis, number of subsamples, interval & Sections~\ref{sec:confirm}, \ref{sec:variants}, \ref{sec:chooser}, Table~\ref{tab:decomp} & code Nov 12, analyses chosen after the results & Nov 13 & code yes, choice of analysis no & as protocol v1 \\
 Label-free warning signs and the checks & Table~\ref{tab:checks}, Fig.~\ref{fig:curve} & Nov 19, after the results & Nov 19 & no, chosen after the results & as protocol v1, seeds 3 to 9 \\
