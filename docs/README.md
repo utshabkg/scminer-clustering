@@ -15,10 +15,11 @@
 |---|---|---|
 | `provenance.csv` | Rhea (R-9) | For each result: its design, when the design was fixed, and whether git shows that order. The source of the paper's last appendix table |
 | `seed_coverage.csv` | Rhea (R-10) | Seeds done and still needed for each comparison, with a reason for every gap |
-| `r7_number_check.md`, `r7_number_check_a4.md` | Rhea (R-7) | Number checks of the Assignment 3 report and the Assignment 4 draft |
+| `r7_number_check.md`, `r7_number_check_a4.md`, `r7_number_check_paper.md` | Rhea (R-7) | Number checks of the Assignment 3 report, the Assignment 4 draft and the Nov 30 paper draft. The last one also lists the numbers still typed by hand as of Nov 26 |
 | `reading_list_a4.md` | Utshab, for Laraib | The checked references behind the Assignment 4 framing |
 | `related_work_table.md` | Laraib (L-4) | A comparison table of the closest related papers |
 | `minutes/` | Laraib (L-7) | Where meeting notes go, one file per meeting. None added yet |
+| `slides/` | Utshab | The Pollen figure for the Dec 2 talk (`pollen_curve.png`), drawn by `scripts/tools/slide_figures.py` from the paper's runs |
 
 ## Inputs the scripts read
 

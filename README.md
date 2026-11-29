@@ -41,7 +41,7 @@ benchmark's ranking of methods holds up.
 | To | Look at |
 |---|---|
 | Read the paper | [`latex/`](latex/), starting from `latex/main.tex`. The PDF is built on Overleaf. `latex/README.md` says which file and script make each table |
-| Trace a number in the paper | Most protocol v1 numbers come from `latex/numbers_a4.tex`, written by `scripts/a4_protocol_v1.py` from the run files in [`results/v1/`](results/v1/). The few still typed by hand are listed in `docs/r7_number_check_a4.md` |
+| Trace a number in the paper | Most protocol v1 numbers come from `latex/numbers_a4.tex`, written by `scripts/a4_protocol_v1.py` from the run files in [`results/v1/`](results/v1/). The few still typed by hand are listed in `docs/r7_number_check_paper.md`, under "Typed by hand" (Nov 26) |
 | Read the protocol we fixed before the confirmatory runs | [`docs/protocol_matched_v1.md`](docs/protocol_matched_v1.md), tagged `matched-protocol-v1` |
 | Learn the background, with no prior knowledge | [`docs/primer.md`](docs/primer.md) |
 | See what was done, when and by whom | [`PROGRESS.md`](PROGRESS.md) (newest first) and [`WORKPLAN.md`](WORKPLAN.md) |
@@ -55,11 +55,11 @@ This takes about a minute and reruns no experiment. The scripts read only the co
 conda env create -f envs/scminer.yml
 conda activate scminer
 pip install -e .                          # this project, so scminer_clust imports
-python scripts/a4_protocol_v1.py --tables # protocol v1: Tables I to V, Figure 2, latex/numbers_a4.tex
-python scripts/a3_report.py               # Assignment 3 tables and Figure 1
+python scripts/a4_protocol_v1.py --tables # protocol v1: Tables II to VI, Figures 1 and 2, latex/numbers_a4.tex
+python scripts/a3_report.py               # the Assignment 3 tables in the appendix
 python scripts/a3_matched.py              # the transfer table and the matched-run numbers
 python scripts/assignment2/a2_report.py   # the reproduction table
-pytest -q tests                           # 19 tests, about 10 seconds
+pytest -q tests                           # 23 tests, about 10 seconds
 git status                                # nothing should have changed
 ```
 

@@ -46,9 +46,6 @@ latex/main.pdf
 latex/*_preview.pdf
 latex/assignment3_draft.pdf
 
-# Projects downloaded from Overleaf, kept only to compare with latex/
-latex/updated_tex_*/
-
 # Personal working notes and scratch files
 scratchpad/
 RESUME.md

@@ -31,7 +31,8 @@ this list when that happens.
 - Still typed by hand: a few protocol v1 numbers in the text, mostly values for one dataset or one seed
   quoted as examples (the Klein picks, the PBMC14K seed counts and the PBMC14K cost, for instance), and
   the Assignment 2 and 3 figures quoted in the text and the appendix. `docs/r7_number_check_a4.md` lists
-  the typed numbers as of Nov 13, each with its source. Some have since moved into `\V{}`. The
+  the typed numbers as of Nov 13, each with its source. The "Typed by hand" part of
+  `docs/r7_number_check_paper.md` says which of them moved into `\V{}` by Nov 26 and which are still typed. The
   Assignment 3 column of Table II is no longer typed. `scripts/a4_protocol_v1.py` writes it from
   `results/a3_matched_numbers.json`, and the text quotes the same values through the `A3.*` keys.
 - A few files in `tables/` and `figures/` are written by scripts but no longer used by the paper:
@@ -42,12 +43,18 @@ this list when that happens.
 
 ## Overleaf
 
-Overleaf does not sync with this repository, so files move by hand. Download the team's Overleaf files
-into `latex/updated_tex_<date>/` (ignored by git). The current paper is the folder
-`3. Project Revision and Further Results`. Compare it with this folder, then run
-`python scripts/tools/overleaf_package.py --overleaf "latex/updated_tex_<date>/3. Project Revision and Further Results"`.
-It writes the changed files, a full zip and an upload list to `scratchpad/overleaf_upload/`. Upload them
-into that same Overleaf folder.
+Overleaf does not sync with this repository, so files move by hand, and this folder is the only copy
+of the paper in the repo. The paper on Overleaf is the folder `3. Project Revision and Further Results`.
+
+- **To Overleaf.** Commit first. Then run `python scripts/tools/overleaf_package.py --since <commit>`,
+  where `<commit>` is the last upload, named under Where we stand in `PROGRESS.md`. It lists the
+  changed files by folder and copies nothing. Upload each one from here into the same folder of the
+  Overleaf paper, delete any file it marks delete, then write the commit you uploaded in `PROGRESS.md`.
+- **From Overleaf.** If someone edited there, download the project outside the repo and run the script
+  with `--overleaf "<download>/3. Project Revision and Further Results"`, the paper's own folder in the
+  download. It lists what differs, without knowing which side changed it, and the files only Overleaf has.
+  Diff each one, merge any Overleaf edits into this folder before uploading anything, then delete the
+  download.
 
 ## Earlier versions
 

@@ -11,8 +11,8 @@ with the tag `matched-protocol-v1`. Everything else is grouped below by job.
 
 | Script | What it does |
 |---|---|
-| `a4_protocol_v1.py` | Computes every protocol v1 verdict and comparison from `results/v1/`. With `--tables` it also writes the five `latex/tables/a4_*.tex`, Figure 2 and `latex/numbers_a4.tex` |
-| `a3_report.py` | Writes most Assignment 3 tables, Figure 1 and `results/a3_report_numbers.json` from the saved runs |
+| `a4_protocol_v1.py` | Computes every protocol v1 verdict and comparison from `results/v1/`. With `--tables` it also writes the five `latex/tables/a4_*.tex`, Figures 1 and 2 and `latex/numbers_a4.tex` |
+| `a3_report.py` | Writes most Assignment 3 tables (the paper's appendix tables), the old Figure 1 (`a3_stability_curve.pdf`, no longer used) and `results/a3_report_numbers.json` from the saved runs |
 | `a3_matched.py` | Writes the matched-run, transfer and summary tables and `results/a3_matched_numbers.json` |
 | `assignment2/a2_report.py` | Writes the reproduction table and `results/a2_report_numbers.json` |
 | `log_timings.py` | Copies the timings that exist only in run logs into `results/a3_log_timings.csv` (needs `logs/`) |
@@ -92,10 +92,13 @@ with the tag `matched-protocol-v1`. Everything else is grouped below by job.
 | Script | What it does |
 |---|---|
 | `lint_prose.py` | Checks prose for the writing rules we agreed on |
-| `overleaf_package.py` | Packs the changed files of `latex/` for a manual upload to Overleaf |
+| `overleaf_package.py` | Lists the files of `latex/` to upload to Overleaf by hand, changed since a commit or different from an Overleaf download. Copies nothing |
 | `make_paper_tables.py`, `export_pivot.py` | Rhea's R-1 and R-2 tables |
 | `update_tracker.py` | Rebuilds `docs/results_tracker.csv` from every `results/*/metrics.csv` |
 | `peak_mem.sh` | Runs a command and logs its peak memory |
+| `abstract_words.py` | Counts the abstract's words as a reader sees them, with each `\V{}` value filled in |
+| `r7_recompute.py` | Rhea's R-7 check: recomputes the paper's newer numbers from the run files, without the generators, and compares them with `latex/numbers_*.tex` |
+| `slide_figures.py` | Draws the Pollen figure for the Dec 2 slides, `docs/slides/pollen_curve.png` |
 
 **Do not rerun `update_tracker.py` casually.** `docs/results_tracker.csv` is frozen at Oct 3, and
 `a3_report.py` reads it. A rebuild would pull in later runs and change the PBMC14K default value in two

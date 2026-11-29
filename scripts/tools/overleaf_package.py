@@ -1,20 +1,28 @@
-"""Package latex/ for a manual upload to Overleaf.
+"""List the files of latex/ to move to or from Overleaf by hand.
 
-Overleaf does not sync with this repository, so files move by hand. This script
-compares latex/ with an export of the Overleaf project and writes:
+Overleaf does not sync with this repository, so files move by hand. The paper lives only in latex/,
+and this script copies nothing. It prints the project files, grouped by the Overleaf folder they
+belong in, so they can be uploaded straight from latex/.
 
-  <out>/changed/    only the files that are new or differ, in their folders
-  <out>/full.zip    the whole project, for Overleaf's "New project > Upload project"
-  <out>/MANIFEST.txt  what to upload into which Overleaf folder
+Two ways to say what Overleaf already has:
+
+  --since COMMIT    Overleaf holds latex/ as of COMMIT (the commit of the last upload, which
+                    PROGRESS.md names under Where we stand). Lists the files to upload since then,
+                    including uncommitted edits, and the files to delete in Overleaf.
+  --overleaf DIR    the paper's folder (3. Project Revision and Further Results) inside a download
+                    of the Overleaf project, kept outside the repo. Lists the files that differ,
+                    without knowing which side changed them. Diff each one against latex/ and merge
+                    any Overleaf edits before uploading.
 
 Usage:
-  python scripts/tools/overleaf_package.py --overleaf "latex/updated_tex_Nov-13-2026/3. Project Revision and Further Results" --out scratchpad/overleaf_upload
+  python scripts/tools/overleaf_package.py --since <commit>
+  python scripts/tools/overleaf_package.py --overleaf "$HOME/Downloads/overleaf/3. Project Revision and Further Results"
 """
 
 import argparse
 import filecmp
-import shutil
-import zipfile
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,6 +32,13 @@ KEEP_DIRS = ["sections", "tables", "figures"]
 SKIP_SUFFIX = {".aux", ".log", ".out", ".bbl", ".blg", ".synctex.gz", ".toc"}
 
 
+def is_project_file(rel):
+    parts = Path(rel).parts
+    if len(parts) == 1:
+        return parts[0] in KEEP_TOP
+    return parts[0] in KEEP_DIRS and Path(rel).suffix not in SKIP_SUFFIX
+
+
 def project_files():
     files = [LATEX / name for name in KEEP_TOP if (LATEX / name).exists()]
     for d in KEEP_DIRS:
@@ -31,59 +46,94 @@ def project_files():
     return [p.relative_to(LATEX) for p in files]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--overleaf", required=True, help="folder with the current Overleaf export")
-    ap.add_argument("--out", default="scratchpad/overleaf_upload")
-    args = ap.parse_args()
-    overleaf = Path(args.overleaf)
-    if not overleaf.is_absolute():
-        overleaf = ROOT / overleaf
-    out = Path(args.out)
-    if not out.is_absolute():
-        out = ROOT / out
-    if out.exists():
-        shutil.rmtree(out)
-    (out / "changed").mkdir(parents=True)
+def git(*args):
+    """Run git in the repo and return its NUL-separated output fields."""
+    out = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    if out.returncode != 0:
+        sys.exit(f"git {' '.join(args)} failed: {out.stderr.strip()}")
+    return [f for f in out.stdout.split("\0") if f]
 
+
+def since_commit(commit):
+    """Files under latex/ that differ from COMMIT, as (path relative to latex/, kind)."""
+    check = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}"],
+                           capture_output=True, text=True)
+    if check.returncode != 0:
+        sys.exit(f"{commit} is not a commit in this repository")
+    fields = git("diff", "--name-status", "--no-renames", "-z", commit, "--", "latex/")
+    rows = []
+    for status, path in zip(fields[0::2], fields[1::2]):
+        rows.append((Path(path).relative_to("latex"), status[0]))
+    for path in git("ls-files", "--others", "--exclude-standard", "-z", "--", "latex/"):
+        rows.append((Path(path).relative_to("latex"), "A"))
+    kinds = {"M": "changed", "A": "new", "T": "changed", "D": "delete"}
+    return [(r, kinds.get(s, s)) for r, s in rows if is_project_file(r)]
+
+
+def against_download(overleaf):
+    """Project files that differ from the download, and files only the download has."""
+    rows = []
     rel = project_files()
-    changed, new = [], []
     for r in rel:
         theirs = overleaf / r
         if not theirs.exists():
-            new.append(r)
+            rows.append((r, "missing in Overleaf"))
         elif not filecmp.cmp(LATEX / r, theirs, shallow=False):
-            changed.append(r)
-        else:
-            continue
-        dest = out / "changed" / r
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(LATEX / r, dest)
-
+            rows.append((r, "differs"))
+    known = set(rel)
     only_overleaf = sorted(
         p.relative_to(overleaf) for p in overleaf.rglob("*")
-        if p.is_file() and p.relative_to(overleaf) not in set(rel)
+        if p.is_file() and p.relative_to(overleaf) not in known
     )
+    return rows, only_overleaf
 
-    with zipfile.ZipFile(out / "full.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for r in rel:
-            z.write(LATEX / r, r.as_posix())
 
-    lines = [f"Upload into the existing Overleaf project ({len(changed)} changed, {len(new)} new).",
-             "Select the folder in Overleaf's file tree, click Upload, pick the files, and confirm overwrite.", ""]
+def print_groups(rows):
     groups = {}
-    for r in sorted(changed + new):
-        groups.setdefault(r.parent.as_posix(), []).append((r.name, "new" if r in new else "changed"))
+    for r, kind in sorted(rows):
+        groups.setdefault(r.parent.as_posix(), []).append((r.name, kind))
     for folder, items in groups.items():
-        lines.append(f"[{'project root' if folder == '.' else folder + '/'}]")
-        lines += [f"  {name}  ({kind})" for name, kind in items]
-        lines.append("")
+        print(f"\n[{'project root' if folder == '.' else folder + '/'}]")
+        for name, kind in items:
+            print(f"  {name}  ({kind})")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--since", metavar="COMMIT", help="commit of the last upload to Overleaf")
+    src.add_argument("--overleaf", metavar="DIR", help="the paper's folder inside a download of the Overleaf project")
+    args = ap.parse_args()
+
+    if args.since:
+        rows = since_commit(args.since)
+        if not rows:
+            print(f"Nothing in latex/ changed since {args.since}.")
+            return
+        n_up = sum(1 for _, kind in rows if kind != "delete")
+        n_del = len(rows) - n_up
+        print(f"Since {args.since}: {n_up} file(s) to upload from latex/ into the same Overleaf folder"
+              + (f", {n_del} to delete in Overleaf." if n_del else "."))
+        print_groups(rows)
+        return
+
+    overleaf = Path(args.overleaf).expanduser().resolve()
+    if not (overleaf / "main.tex").is_file():
+        sys.exit(f"{overleaf} is not the paper's folder (it has no main.tex). Pass the folder"
+                 " '3. Project Revision and Further Results' inside the download.")
+    rows, only_overleaf = against_download(overleaf)
+    if not rows and not only_overleaf:
+        print(f"latex/ and {overleaf} hold the same project files.")
+        return
+    print(f"{len(rows)} project file(s) differ between latex/ and {overleaf}.")
+    print("This does not say which side changed them. Diff each one against latex/ and merge any")
+    print("Overleaf edits into latex/ before uploading anything.")
+    print_groups(rows)
     if only_overleaf:
-        lines.append("Only in Overleaf, not in the repo (leave them or delete them by hand):")
-        lines += [f"  {r.as_posix()}" for r in only_overleaf]
-    (out / "MANIFEST.txt").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
-    print(f"wrote {out}")
+        print("\nIn the download but not among the project files of latex/ (new on Overleaf, deleted")
+        print("here, or outside the project folders such as README.md and archive/):")
+        for r in only_overleaf:
+            print(f"  {r.as_posix()}")
 
 
 if __name__ == "__main__":

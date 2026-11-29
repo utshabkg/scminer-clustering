@@ -16,13 +16,59 @@ Updated: 2026-11-28 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 | M5 main experiments complete | Nov 4 | 7 of 8 | 88% | Distance check (U-17), CPU fast neighbor search (U-19), mode against size (U-39), matched grids (U-40), transfer comparison (U-34, Allen part set aside), the final table (U-37) and Laraib's introduction rewrite (L-5) done. Left: the discussion check (L-9) |
 | M6 gated extras | Nov 11 | 0 of 9 | 0% | All nine deferred (U-18, U-20 to U-23, U-38, L-6, R-4, R-5). The instructor's Nov 11 letter says not to return to the set-aside extensions before the Nov 30 draft |
 | M7 Assignment 4 (revised Assignment 3) | Nov 16, moved to Nov 13 | 5 of 5 | 100% | Done. Submitted Nov 13 and tagged `a4-submitted` |
-| M8 full research paper draft | Nov 30 | 5 of 8 | 63% | The Allen run on every cell (U-46) and the checks split (U-47) done Nov 19. Rhea's full number check (R-7) done Nov 27, and its 17 wording flags applied the same day. The provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) and final figures and cleanup (U-24) in progress. Left: Laraib's proofread (L-8) by Nov 28 |
+| M8 full research paper draft | Nov 30 | 5 of 8 | 63% | The Allen run on every cell (U-46) and the checks split (U-47) done Nov 19. Rhea's full number check (R-7) done Nov 27, and its 17 wording flags applied the same day. The provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) and U-24's figures and hand-typed numbers in progress, repo cleanup done Nov 28. Left: Laraib's proofread (L-8) by Nov 28 |
 | M9 final presentations | Dec 2 and Dec 9 | 0 of 2 | 0% | 19-slide deck (U-49) drafted Nov 23, rehearsal Dec 1. Whether the slide outline (R-6) is still needed is for the next meeting |
 | Every week: notes, plan and progress updates | weekly | | | L-7, R-3 and R-8. No minutes are in `docs/minutes/` yet |
 
 Overall: 47 of 65 tasks finished, not counting the three that repeat every week (68 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
-Next three things (Nov 28): Utshab uploads the ten changed LaTeX files to Overleaf and sends Rhea one combined reply. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+Overleaf holds `latex/` as of `b5677fc` (the R-7 batch, uploaded Nov 27). After each upload, put the commit uploaded here.
+
+Next three things (Nov 28): Utshab uploads the files that `python scripts/tools/overleaf_package.py --since b5677fc` lists (11, including `main.tex` in case the Nov 24 title edit is not on Overleaf yet), straight from `latex/`, and sends Rhea one combined reply. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+
+---
+
+## 2026-11-28, Utshab (repo cleanup: one copy of the paper)
+
+Utshab asked why the upload files sat in `scratchpad/` again, since copies of the same thing in
+several places get confusing, and asked for the repo to be cleaned overall. Three read-only auditors
+(tracked files, ignored files, docs) each had a skeptic try to refute every proposal, workflow
+`wf_409c259f-ede`. Logged at 22:04:
+- **One copy of the paper.** `latex/` is the only one. Deleted `scratchpad/overleaf_upload/` (the Nov 13
+  package and the Nov 28 copies, which `cmp` showed byte-identical to `latex/`) and the Nov 13 Overleaf
+  export `latex/updated_tex_Nov-13-2026/` (its own files are in git history or in `latex/archive/`, apart
+  from trivial header lines and the third-party `IEEEtran_HOWTO.pdf`). Its `.gitignore` rule is gone.
+  `scripts/tools/overleaf_package.py` now copies nothing: `--since <commit>` lists the files changed
+  since the last upload, `--overleaf <paper folder of a download>` lists what differs from Overleaf.
+  `latex/README.md`, `WORKPLAN.md` (How we hand work over) and `scripts/README.md` say so. A review
+  round (`wf_04df3aa1-305`, two reviewers) then made it refuse an `--overleaf` folder without
+  `main.tex`, say that a differing file may have been edited on either side, count deletions apart
+  from uploads, report a bad commit plainly and read git's paths with `-z`.
+- **Last upload.** A skeptic found that e8f3feb, the base first used, is not on record. The transcript
+  shows the last upload is the R-7 batch of `b5677fc`. Since then `latex/` changed only in `main.tex`
+  (Utshab's title edit, cb42111) before the Nov 28 work. `--since b5677fc` lists 11 files, and the
+  standing line under Where we stand now names the base.
+- **Scratchpad.** Deleted 15 files that were superseded or duplicated: three stale preview PDFs, the
+  Assignment 4 outline, the Oct 28 Results backup, the intermediate abstract and Rhea's pasted abstract,
+  `wordcount.py` (now `scripts/tools/abstract_words.py`), the Nov 27 plan fragments and the Nov 28
+  progress draft (both applied), the first PBMC14K repro check (the second is the record), three reply
+  drafts (sent, or folded into the combined reply) and `a4_literature_verified.json`. Its per-entry
+  checking notes existed nowhere else, so they moved first into `docs/reading_list_a4.md`, "How each
+  entry was checked". Kept: instructor feedback, assignment text, the author email draft (U-30 open),
+  and the records PROGRESS cites (teammate messages and replies, `check_pbmc_leiden_repro2.py`,
+  `pretag_pbmc_smoke.sh`, `v1_launch.sh`, `v1_pbmc_finish.sh`). The combined reply stays until sent.
+  `RESUME.md` is reset to a Nov 28 resume point.
+- **Other.** Deleted the ignored local copies of four agent files under `docs/research/` (byte-identical
+  to blobs in git history, as its README says), every `__pycache__` outside `external/` and `data/`,
+  and `.pytest_cache`. The test run afterwards rebuilt the ones it needs.
+- **Docs that pointed at old versions.** `README.md` and `latex/README.md` now send readers to the Nov 26
+  "Typed by hand" list in `docs/r7_number_check_paper.md`, as does U-24 in `WORKPLAN.md`. `docs/README.md`
+  lists that check and `docs/slides/`. `scripts/README.md` lists `abstract_words.py`, `r7_recompute.py`
+  and `slide_figures.py`. WORKPLAN U-34 and U-37 name their real outputs (`results/a3_transfer.csv`,
+  `latex/tables/a3_transfer.tex`, `a3_summary.tex`), and the layout tree names `scripts/large_scale/`.
+- **Kept on purpose:** `latex/archive/` (the submitted proposal and Assignment 2, no tag exists), the
+  unused tables and figures in `latex/` (their scripts rewrite them on every rebuild), the three R-7
+  checks (three different drafts), `docs/minutes/` (L-7 is open), `logs/`, `results/` and `external/`.
 
 ---
 
@@ -59,7 +105,7 @@ Next three things (Nov 28): Utshab uploads the ten changed LaTeX files to Overle
   sits in the Discussion, and each appendix table sits next to its section.
 - Checks: Times build 22 pages, no ?? or undefined references, only the two known overfull boxes. Prose
   lint clean. 23 tests pass, `code_matches_tag` True. Abstract 273 rendered words. Every slide fits
-  (supported is tightest at 915 of 920 px).
+  (supported is tightest at 915 of 920 px). The deck is published as Version 22.
 - Overleaf needs (none of the Nov 28 files are uploaded yet): `sections/00_abstract.tex`,
   `02_introduction.tex`, `03_related.tex`, `04_method.tex`, `05_design.tex`, `06_results.tex`,
   `09_appendix.tex`, and `tables/checks.tex`, `datasets.tex`, `large_scale.tex`.
