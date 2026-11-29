@@ -56,9 +56,9 @@ kept the co-clustering on a random 3,000 of the 13,605 cells. The score itself i
 both. The intervals are not. Resampling clusters gives a wide interval when there are only two or three
 clusters, and when every cluster average is equal, as for a partition that reproduces perfectly, BCa
 cannot form an interval at all. Because the threshold is the highest lower bound, these details decide
-which settings clear it. We therefore score every run four ways. S0 is ours at $B = 25$, the
+which settings clear it. We therefore score the runs in up to four ways. S0 is ours at $B = 25$, the
 original protocol. S1 is ours at $B = 100$. S2 is ours at $B = 100$ on all cells, for PBMC14K only. S3
-is chooseR's own R code at $B = 100$, applied to our saved partitions (Section~\ref{sec:design}).
+is chooseR's own R code at $B = 100$, applied to our saved partitions of the original and matched designs (Section~\ref{sec:design}).
 
 \textbf{Secondary rules.} The \emph{default} is the setting the software ships with: resolution 1.0
 for Scanpy's Leiden, 1.822 for MICA's graph mode, scored at 1.8, the nearest point on its grid, and

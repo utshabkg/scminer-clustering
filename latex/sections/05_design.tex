@@ -22,7 +22,7 @@ matching it: the $k$ of MICA and of $k$-means covers all of it, but Leiden's res
 grid order that give it. One per count matters because the threshold is the highest lower bound among
 the candidates, and a dense grid would give Leiden several chances at it for every one of MICA's.
 Label-free probes on the full data showed that no resolution grid reaches every count: 300 log-spaced
-Leiden resolutions from 0.001 to 50 still skip up to 5 of the 19 counts in a run, and MICA's graph mode
+Leiden resolutions from 0.001 to 50 still miss up to 5 of the 19 counts in a run, and MICA's graph mode
 never gives fewer than 4 clusters on PBMC14K, even at a resolution of 30. To test whether the setting
 that stands for a count matters, Leiden is also offered the first (\emph{low}) or last (\emph{high})
 setting per count, or every setting giving a matched count (\emph{dense}). MICA's graph mode gets low
@@ -40,9 +40,9 @@ are the confirmatory runs. Seeds 0 to 2 were rerun under the same protocol, so t
 method and scorer. On PBMC14K, seeds 0 to 2 reuse the exploratory runs' subsamples, and Leiden's original-grid runs there reproduce them, so only seeds 3 and 4 are new for every method. MICA's node2vec and Louvain take no seed, so its partitions are new draws at all five.
 
 \textbf{Scorers.} Every run draws 100 subsamples, and the first 25 are exactly the 25 the original
-protocol drew at that seed. Every subsample partition is saved and scored four ways (Section~\ref{sec:method}):
-S0 on the first 25, S1 on all 100, S2 on all 100 and all cells for PBMC14K, and S3 with chooseR's own R
-code (commit \texttt{410bdbf} of its repository) on all 100. For S3, R reads our partitions and runs
+protocol drew at that seed. Every subsample partition is saved and scored in up to four ways (Section~\ref{sec:method}):
+S0 on the first 25, S1 on all 100, S2 on all 100 and all cells for PBMC14K, and, on the original and
+matched designs, S3 with chooseR's own R code (commit \texttt{410bdbf} of its repository) on all 100. For S3, R reads our partitions and runs
 chooseR's tally, scoring, silhouette, grouping and bootstrap functions unchanged, and its choice is
 ported line for line. Where BCa cannot form an interval, chooseR's code produces no choice. We report
 that as it is, and as the protocol declared, we also report two repairs: a point interval at the
@@ -68,7 +68,7 @@ ARI with a badly wrong count. Cost is wall-clock time on one workstation with 12
 every job on 8 threads and no GPU. Selection counts the candidate partitions, the subsample reruns and
 the scoring, and is reported apart from the cost of clustering once.
 
-\textbf{Large scale.} On the Allen atlas we keep every cell the atlas annotates as 10x v3, which the
+\textbf{Large scale.} On the Allen atlas we keep every cell the atlas annotates as 10x~v3, which the
 atlas authors had already filtered, and the genes detected in at least 3 cells. Counts are normalised per
 cell to counts per million and $\log_2(x+1)$, as for the other datasets. Unlike on the benchmark datasets, where every
 method uses all genes, the PCA pipelines here use the 2,000 genes Scanpy's \texttt{seurat\_v3} method selects, computed on all cells by streaming the 13 region
@@ -78,9 +78,9 @@ neighbour graph at the resolution whose cluster count is closest to 34, from the
 0.01 to 2.0 in steps of 0.01, searched at \V{large.leiden.n_res} points around 34. We also report Leiden at its default resolution of 1.0, which uses no labels. The
 selection rule itself is not run at this size. MICA cannot run on every cell. On a uniform random
 sample of 100,000 cells (seed 0) it took \V{large.mica.hours} hours and \V{large.mica.peak_gb}~GB, which
-scales to about \V{large.mica.extrap_days} days and \V{large.mica.extrap_tb}~TB for the whole atlas
+scales to about \V{large.mica.extrap_days} days and \V{large.mica.extrap_tb}~TB for all \V{large.n_cells} cells
 (\texttt{docs/allen\_pilot.md}), against the 754~GB of our machine. We therefore use that sample's MICA run,
-with the resolution picked by the published rule, and give every other cell the majority cluster of its
+with the resolution picked with the labels, as in the published protocol, and give every other cell the majority cluster of its
 15 nearest sample cells in the full-data principal components. To check that step without labels, we
 assign each tenth of the sample from the other nine tenths and count how often a cell gets back its own
 cluster. Table~\ref{tab:large} keeps three kinds of result apart: full-data results, results on the sample, and

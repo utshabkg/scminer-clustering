@@ -5,7 +5,7 @@ Utshab adds an entry at the end of each working session. Laraib and Rhea add a l
 
 ## Where we stand
 
-Updated: 2026-11-27 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
+Updated: 2026-11-28 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
 
 | Milestone | Due | Tasks done | Percent | State |
 |-----------|-----|------------|---------|-------|
@@ -22,7 +22,49 @@ Updated: 2026-11-27 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 
 Overall: 47 of 65 tasks finished, not counting the three that repeat every week (68 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
-Next three things (Nov 27): Laraib's proofread (L-8) by Nov 28, applied and uploaded to Overleaf, then the paper and slides submitted Nov 30. Rehearsal Dec 1. The talk and the final report are both due Dec 2.
+Next three things (Nov 28): Utshab uploads the ten changed LaTeX files to Overleaf and sends Rhea one combined reply. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+
+---
+
+## 2026-11-28, Utshab (Rhea's paragraph 4 edits, and what four checks found)
+
+- Rhea sent five edits to introduction paragraph 4 and offered to make edits herself. All five are in:
+  her opening ("The label-free rule we study"), the chooseR sentence split at its comma splice, "Labels
+  are only used afterwards", the exploratory and protocol sentences, and the 100,000-cell sample. Changed
+  after checking: the threshold keeps the word "interval" (paragraph 3 and bullet 2 point back to it),
+  the cap of 20 fails for MICA's graph-mode grid on PBMC14K as well as for Leiden's, "every design
+  choice" became the protocol's own list (methods, designs, scoring, seeds, success criteria), and
+  PBMC14K has two new seeds, with every method also run at seeds 0 to 2.
+- Four review rounds (3, 3, 2 and 2 reviewers, each told to refute) found older problems nearby, all fixed:
+  - Allen cell count. The atlas metadata lists 4,042,976 cells. We use the 2,341,350 annotated 10x v3
+    cells (the 10x v3 files hold 8,194 more without annotation, `results/large_scale/stages.jsonl`). "All
+    2.3 million cells of the atlas" and "the whole atlas" are corrected in the introduction, abstract,
+    Results heading and text, Design, both table captions (`scripts/large_scale/make_tables.py`), the
+    appendix provenance row, `README.md`, `docs/allen_pilot.md`, `docs/provenance.csv` and four slides.
+  - chooseR's R code (S3) scored only the original and matched designs. "Score every run four ways"
+    (Method), "scored four ways" (Design), the introduction, the 106 of 190 scope (introduction and the
+    details and supported slides), the rule slide and `docs/provenance.csv` P-19 now say so.
+  - Labels on the Allen atlas: the introduction now says the rule was not run there and the labels set
+    each method near the 34 classes. The abstract says "settings chosen using its labels", since
+    Leiden's pick has 31 clusters.
+  - "Finest reading", never defined, is "finest-stable reading" in Results (9 places). "Skip" became
+    "never reach" or "miss" where grids fall short (introduction, Design, two slides).
+  - Introduction reorganised: the rule paragraph now comes before Main question, so the three questions'
+    terms are defined first. The scMINER sentence is split. The original and matched designs are named.
+    It says the main score uses 25 subsamples. The bullets now say which effects were confirmed, give the
+    100-subsample change (MICA 0.486 against Leiden 0.428) and why BCa fails.
+- Layout. The checks table (Table IX) was placed `[t]` only and is too tall for a top float, so it waited
+  until the end of the document and held back every appendix table, since LaTeX keeps two-column floats
+  in order. It and the provenance table are now `[!tp]`. The paper went from 23 to 22 pages, Table IX
+  sits in the Discussion, and each appendix table sits next to its section.
+- Checks: Times build 22 pages, no ?? or undefined references, only the two known overfull boxes. Prose
+  lint clean. 23 tests pass, `code_matches_tag` True. Abstract 273 rendered words. Every slide fits
+  (supported is tightest at 915 of 920 px).
+- Overleaf needs (none of the Nov 28 files are uploaded yet): `sections/00_abstract.tex`,
+  `02_introduction.tex`, `03_related.tex`, `04_method.tex`, `05_design.tex`, `06_results.tex`,
+  `09_appendix.tex`, and `tables/checks.tex`, `datasets.tex`, `large_scale.tex`.
+- Rhea's offer to edit: the reply asks her to keep sending suggestions (or keep her record of changes)
+  rather than edit Overleaf, so there is one copy two days before submission.
 
 ---
 

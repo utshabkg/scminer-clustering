@@ -121,7 +121,7 @@ def main():
     n_s = assign["n_reference"]
     lines = [r"% Written by scripts/large_scale/make_tables.py from results/large_scale/. Do not edit by hand.",
              r"\begin{table*}[t]", r"\centering",
-             r"\caption{The Allen whole mouse brain atlas, " + f"{dims['n_cells']:,}" + r" cells by "
+             r"\caption{The annotated 10x~v3 cells of the Allen whole mouse brain atlas, " + f"{dims['n_cells']:,}" + r" cells by "
              + f"{dims['n_genes_kept']:,}" + r" genes after preprocessing. Full data: the method ran on every cell. "
              r"Sample: a uniform random " + f"{n_s:,}" + r"-cell sample, the size at which we ran MICA, scored on "
              r"those cells. Sample and assigned: every other cell takes the majority cluster of its 15 nearest sample "

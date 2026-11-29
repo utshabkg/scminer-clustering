@@ -7,9 +7,10 @@ pipeline returns 3 or 4 clusters at resolution 0.05, depending on the seed, and 
 because the number of cell types is usually what the experiment is trying to establish.
 
 Benchmarks rarely face that choice. scMINER \cite{pan2025scminer} reports that its mutual information
-clustering module, MICA, beats Seurat and Scanpy on average over ten labelled datasets, but MICA is run
-at the true number of clusters while the graph methods are run over a whole grid of resolutions, and of the runs that give that count, the
-one that best matches the labels is kept. Tuning
+clustering module, MICA, beats Seurat and Scanpy on average over ten labelled datasets. In that benchmark
+the labels set every method. MICA is run at the true number of clusters. The graph methods are run over a
+whole grid of resolutions, and of the runs that give the true count, the one that best matches the labels
+is kept. Tuning
 against the labels can make a method look better than it would to a user who does not have them
 \cite{ullmann2023overoptimistic}. In single-cell benchmarks the way settings are chosen can reorder the
 methods \cite{raimundo2020tuning}, and the cluster count a setting gives can matter more than the method
@@ -17,49 +18,69 @@ itself \cite{germain2020pipecomp}. A fair comparison therefore lets each method 
 without labels. Yet this raises another problem, which is the subject of this paper: the label-free rule,
 and the candidates it is shown, can decide the ranking, just as label tuning can.
 
+The label-free rule we study is subsampling stability in the style of chooseR
+\cite{pattersoncross2021chooser}. It reruns each method many times, each time on a random subsample of
+80 percent of the cells, and scores each setting by how well its clusters survive resampling. Then,
+among the settings whose score clears a threshold, chooseR keeps the one with the most clusters. The
+threshold is the highest lower bound among the candidates' bootstrap intervals. We call this chooseR's reading, or
+\emph{finest stable}, and also try a second reading, the plain maximum of the same scores, or
+\emph{most stable}. Labels are only used afterwards, to score the chosen partition.
+
 \textbf{Main question.} How do the candidate settings and the label-free rule that chooses among them
 affect the reliability of a comparison of clustering methods? We study it by comparing MICA with the usual single-cell
 pipeline, principal component analysis (PCA) followed by Leiden, and with a textbook baseline, PCA
 followed by $k$-means, giving each method the same genes on the benchmark datasets. Three questions follow. Why does offering every method
-the same cluster counts change the ranking? Which details of the rule move the ranking: its reading, its number
+the same cluster counts, instead of each its own grid, change the ranking? Which details of the rule move the ranking: how it reads the scores, its number
 of subsamples or its interval? And what can a user check, with or without labels, before
 trusting a ranking?
 
-The rule is subsampling stability in the style of chooseR \cite{pattersoncross2021chooser}. It reruns
-each method on random 80 percent subsamples and scores each setting by how well its clusters survive
-resampling. chooseR then keeps the setting with the most clusters whose score clears a threshold, the
-highest lower bound of a bootstrap interval over all candidates. We call this chooseR's reading, or
-\emph{finest stable}, and also report the plain maximum of the same scores, or \emph{most stable}.
-Labels are used only afterwards, to score the chosen partition. We first ran the rule at three seeds on
-all ten scMINER benchmark datasets. A shared cap of 20 clusters turned out not to give the methods the same
-candidate counts, so after seeing those results we added a matched design that offers every method the
-same reachable counts, one setting each. We then fixed a protocol in advance, tagged it in our repository,
-ran seven new seeds on the nine small datasets and five seeds on PBMC14K, and scored every run with
-chooseR's own R code as well as ours. Last, we clustered all 2.3 million cells of the Allen whole mouse
-brain atlas \cite{yao2023allen} with both PCA pipelines, and a sample of them with MICA.
+We first ran the rule for MICA and Leiden at three seeds on all ten scMINER benchmark datasets, with
+each method choosing from its own grid up to 20 clusters, the \emph{original} design. These runs showed
+that a shared cap did not give the methods the same candidate counts, because Leiden's resolution grid
+never reaches some of those counts. Neither does MICA's grid on PBMC14K, the one dataset large enough
+that MICA clusters a graph by resolution instead of choosing $k$. After seeing those
+results we added a \emph{matched} design. It widens those two grids and offers every method the counts
+from 2 to 20 that all of them reach, one setting per count. We ran it at the same three seeds, and treat
+all these first runs as exploratory. We then added $k$-means and fixed the methods, designs, scoring,
+seeds and success criteria in a protocol before running any new seed, and tagged it in our repository.
+Under it we ran seven new seeds on the nine small datasets and two on the largest, PBMC14K, and also ran
+every method at the three earlier seeds. Each of these runs draws 100 subsamples. Our main score uses the first 25, as the first runs did. We also score all
+100, with our code and, on the original and matched designs, with chooseR's own R code.
+
+To see what scale costs, we clustered all 2.3 million annotated 10x~v3 cells of the Allen whole mouse
+brain atlas \cite{yao2023allen} with both PCA pipelines. MICA would need about
+\V{large.mica.extrap_tb}~TB of memory for that many cells, so it ran on a 100,000-cell sample. On the
+atlas we did not run the rule. As in scMINER's benchmark, the labels set each method near the atlas's 34
+classes.
 
 \textbf{Contributions.}
 \begin{itemize}
 \item \emph{The candidates decide the ranking, and we show why.} On each method's own grid Leiden leads
 MICA under the plain maximum, \V{S0.original.M.leiden} against \V{S0.original.M.mica} in mean adjusted Rand
-index (ARI) over the nine small datasets, at every new seed. Offered the same counts, the two are level,
-\V{S0.mid.M.mica} against \V{S0.mid.M.leiden}, because matching adds coarse counts that Leiden's own grid
-never produced and the rule then picks. PCA plus $k$-means separates this effect of the menu from the
-effect of the representation.
+index (ARI) over the nine small datasets, at every new seed. Offered the same counts, Leiden falls to MICA's
+level, \V{S0.mid.M.leiden} against \V{S0.mid.M.mica}, because matching adds coarse counts that Leiden's
+own grid never produced and the rule then picks. PCA plus $k$-means, which clusters as MICA does on small
+data but on principal components, separates this effect of the candidates from the effect of the
+representation.
 \item \emph{The rule's details matter too.} The reading moves MICA most, since its stability scores are
-often flat at the top on datasets of a few hundred cells. The number of subsamples turns a level
-comparison into a lead. chooseR's own code cannot form its interval when a coarse partition reproduces
-perfectly, and then makes no choice, in \V{S3.nochoice.mica} MICA runs, counting every seed, dataset and design.
+often flat at the top on datasets of a few hundred cells. With 100 subsamples instead of 25, the matched
+comparison under the plain maximum goes from level to a MICA lead, \V{S1.mid.M.mica} against
+\V{S1.mid.M.leiden}. chooseR's own code builds its interval with a BCa bootstrap. That interval cannot be formed
+when every cluster scores the same, as when a coarse partition reproduces perfectly. The code then makes
+no choice, in \V{S3.nochoice.mica} MICA runs, counting every seed and dataset on the original and matched
+designs.
 \item \emph{Which effects hold.} We sort the effects into those confirmed against criteria fixed in advance
-and those only measured (Table~\ref{tab:effects}). MICA's lead on matched candidates under chooseR's reading holds at
-every seed, \V{S0.mid.F.mica} against \V{S0.mid.F.leiden}, but MICA has the higher median on only
+and those only measured (Table~\ref{tab:effects}). Leiden's lead on its own grid and MICA's lead on matched
+candidates under chooseR's reading are confirmed. The effects of the number of subsamples and of
+chooseR's interval were only measured. MICA's lead holds at every seed, \V{S0.mid.F.mica} against \V{S0.mid.F.leiden}, but MICA has the higher median ARI over seeds on only
 \V{E5.S0.mid.F.micawins} of the nine datasets, and with 25 subsamples the lead rests on one of them.
 \item \emph{Checks with and without labels.} We separate six checks a user can run on unlabeled data, which
-ask whether the menu is fair and a choice is determined by the data, from five that need labels and judge a benchmark's ranking
+ask whether the candidates are fair and a choice is determined by the data, from five that need labels and judge a benchmark's ranking
 (Table~\ref{tab:checks}), and show on Pollen how the label-free ones flag a count the data do not
 determine.
-\item \emph{Scale.} On the full Allen atlas we report the dimensions, results, time and memory of both
-baselines, and MICA's result from a 100,000-cell sample, kept apart from the full-data results.
+\item \emph{Scale.} On the Allen atlas we report the data's size
+after preprocessing and each PCA pipeline's ARI, time and memory, and keep MICA's result on the sample
+apart from the full-data results.
 \end{itemize}
 
 Section~\ref{sec:related} covers the closest work, Section~\ref{sec:method} the methods and

@@ -31,15 +31,15 @@ per-seed mean at \V{C1.F.leads} new seeds, so this half of C1 holds. Under the p
 new seeds, so this half fails. The protocol had flagged it as fragile, since at seeds 0 to 2 the means were only \V{A3.M.mica} and \V{A3.M.leiden},
 and the new seeds place that gap within the variation of the subsample draw. On the original grids the
 reversal replicates (C5): under the plain maximum Leiden leads, \V{S0.original.M.leiden} against
-\V{S0.original.M.mica}, and under the finest reading the two are level, \V{S0.original.F.mica} against
+\V{S0.original.M.mica}, and under the finest-stable reading the two are level, \V{S0.original.F.mica} against
 \V{S0.original.F.leiden}. The AMI gives the same order on matched candidates, \V{AMI.F.mica} against
-\V{AMI.F.leiden} under the finest reading. Under the plain maximum it leans a little further towards
+\V{AMI.F.leiden} under the finest-stable reading. Under the plain maximum it leans a little further towards
 Leiden than the ARI does, \V{AMI.M.leiden} against \V{AMI.M.mica}, but the two stay level.
 Appendix~\ref{app:ami} gives the AMI of the exploratory runs. PCA plus $k$-means scores lowest in every design, at
 \V{S0.mid.F.kmeans} and \V{S0.mid.M.kmeans} on matched candidates.
 
 A mean over nine datasets can hide how a lead is spread, so we also looked at each dataset, an analysis
-the protocol did not fix in advance. Under the finest reading MICA has the higher median on
+the protocol did not fix in advance. Under the finest-stable reading MICA has the higher median on
 \V{E5.S0.mid.F.micawins} datasets and Leiden on \V{E5.S0.mid.F.leidenwins}, and all of MICA's lead
 comes from Buettner, where Leiden's choice of 2 or 3 clusters scores far below MICA's
 (Table~\ref{tab:confirm}). Without Buettner the gap is \V{E5.S0.mid.F.loo}. With 100 subsamples (S1) or
@@ -61,7 +61,7 @@ the original grid never produced, coarser and finer ones alike, lowers it to \V{
 maximum takes the coarse ones: Leiden's plain-maximum pick is a count its original grid never produced in
 \V{E3.plainmaxpicksnewcount} runs, and its median pick is 2 or 3 clusters on \V{E3.medianpick2or3}
 datasets. The original grid had kept Leiden away from those partitions, as the exploratory runs found at three seeds. MICA's $k$ reaches those counts in both designs, and its plain-maximum pick is the same in every confirmatory run, so its mean does not move from \V{S0.mid.M.mica}.
-Under the finest reading, adding those counts lowers Leiden's mean from \V{E3.midoldcounts.F} to
+Under the finest-stable reading, adding those counts lowers Leiden's mean from \V{E3.midoldcounts.F} to
 \V{E3.mid.F} by another route. A coarse partition that reproduces perfectly has a lower bound of 1.0, which
 becomes the threshold, and then only a finer setting that also reproduces perfectly clears it. On Klein, matching gives Leiden such a 2-cluster partition, and none of its finer settings scores 1.0, so it takes 2 clusters at every new seed, at an ARI of 0.501 (Table~\ref{tab:confirm}), where its original grid gave 4 clusters at 0.973 at five new seeds and 5 clusters at 0.885 or 0.888 at the other two. Klein accounts for most of the fall, and
 it is a large part of why MICA leads on matched candidates under that reading with 25 subsamples while the
@@ -73,9 +73,9 @@ PCA plus $k$-means separates two things the comparison of MICA and Leiden mixes.
 the representation, the 50 principal components, and changes the clustering step and its menu. Against
 MICA in small-data mode it shares the clustering step and the menu, $k$-means over $k$, and changes only
 the representation, principal components against the multidimensional scaling of the mutual information
-distance. On matched candidates MICA leads $k$-means by \V{E2.mid.F.micaminuskmeans} under the finest
+distance. On matched candidates MICA leads $k$-means by \V{E2.mid.F.micaminuskmeans} under the finest-stable
 reading and by \V{E2.mid.M.micaminuskmeans} under the plain maximum, and Leiden leads $k$-means by
-\V{E2.mid.F.leidenminuskmeans} and \V{E2.mid.M.leidenminuskmeans}. So with the menu and the clustering step held fixed, the mutual information representation gives the higher score under the finest reading, on \V{E5k.S0.mid.F.micawins} datasets against \V{E5k.S0.mid.F.kmeanswins}, and still by \V{E5k.S0.mid.F.loo} without \V{E5k.S0.mid.F.loods}. Under the plain maximum MICA is ahead on \V{E5k.S0.mid.M.micawins} datasets and $k$-means on \V{E5k.S0.mid.M.kmeanswins}, but without \V{E5k.S0.mid.M.loods} the gap falls to \V{E5k.S0.mid.M.loo}, so MICA's lead there rests on one dataset. This is the
+\V{E2.mid.F.leidenminuskmeans} and \V{E2.mid.M.leidenminuskmeans}. So with the menu and the clustering step held fixed, the mutual information representation gives the higher score under the finest-stable reading, on \V{E5k.S0.mid.F.micawins} datasets against \V{E5k.S0.mid.F.kmeanswins}, and still by \V{E5k.S0.mid.F.loo} without \V{E5k.S0.mid.F.loods}. Under the plain maximum MICA is ahead on \V{E5k.S0.mid.M.micawins} datasets and $k$-means on \V{E5k.S0.mid.M.kmeanswins}, but without \V{E5k.S0.mid.M.loods} the gap falls to \V{E5k.S0.mid.M.loo}, so MICA's lead there rests on one dataset. This is the
 closest our design comes to isolating the representation, and it holds for one benchmark and one rule.
 
 \input{tables/a4_designs}
@@ -83,7 +83,7 @@ closest our design comes to isolating the representation, and it holds for one b
 \subsection{Which setting stands for a count}\label{sec:variants}
 Several Leiden resolutions give the same cluster count, and the matched design offers the middle one.
 Offering the lowest, the highest or all of them moves Leiden's mean between \V{variants.F.leiden.min} and
-\V{variants.F.leiden.max} under the finest reading and between \V{variants.M.leiden.min} and
+\V{variants.F.leiden.max} under the finest-stable reading and between \V{variants.M.leiden.min} and
 \V{variants.M.leiden.max} under the plain maximum (Table~\ref{tab:designs}). The largest drop comes from
 offering every setting under the plain maximum, \V{S0.dense.M.leiden}: more candidates per count give the
 rule more chances at a coarse count with a high score. MICA and $k$-means have one setting per count, so
@@ -102,7 +102,7 @@ $k$-means runs, original and matched designs together. Its BCa bootstrap over th
 interval for \V{S3.failed} of the \V{S3.settings} scored settings, because those averages are all equal or nearly so, and a single such setting leaves the threshold undefined. For MICA every such setting is a coarse partition, of 2 or 3 clusters, whose score is exactly 1.0, so its failures do not track dataset size: MICA makes no choice in every run on Klein and Kolodziejczyk, of 2,717 and 704 cells, but in none on Buettner, of 182. Leiden's failures are also partitions of 2 or 3 clusters, but two thirds of them score 0, not 1.0. Most failures of $k$-means are partitions of 13 to 20 clusters that score 0, and 29 are partitions of 2 to 4 clusters that score 1.0, as MICA's do. Failures are most common on Chung
 (\V{S3.failed.chung}) and Goolam (\V{S3.failed.goolam}), two of the smallest datasets. With the repair the
 protocol declared, a point interval at the median, MICA leads Leiden \V{S3G.mid.F.mica} against
-\V{S3G.mid.F.leiden} under the finest reading (F1), and dropping the failed settings instead gives
+\V{S3G.mid.F.leiden} under the finest-stable reading (F1), and dropping the failed settings instead gives
 \V{S3G2.mid.F.mica} against \V{S3G2.mid.F.leiden}. On matched candidates, with the point-interval repair, chooseR's code and our scorer at the same 100 subsamples (S1) choose the same count in \V{E4.mid.mica.same} MICA runs and \V{E4.mid.leiden.same} Leiden runs. With
 100 subsamples our own scorer widens MICA's finest-stable lead, \V{S1.mid.F.mica} against
 \V{S1.mid.F.leiden}. So on matched candidates the three differences from chooseR, the number of subsamples, the bootstrap
@@ -136,7 +136,7 @@ maximum across most of the range, leaving the threshold nothing to act on. On Ze
 7 clusters, and its narrow intervals let the rule settle on 2 or 3, well below the truth. The flat top is mostly MICA's and sits in the smallest datasets (C3). On the five
 datasets of at most 317 cells, \V{C3.five_smallest.mica.share} of MICA's settings score within 0.01 of its
 best, against \V{C3.four_larger.mica.share} on the four larger ones and \V{C3.five_smallest.leiden.share}
-for Leiden on the five smallest. When scores tie, the reading decides, and it moves MICA more (C2): the finest and plain-maximum
+for Leiden on the five smallest. When scores tie, the reading decides, and it moves MICA more (C2): the finest-stable and plain-maximum
 picks differ in median ARI by \V{C2.mica} per dataset on average for MICA, \V{C2.leiden} for Leiden and \V{C2.kmeans} for $k$-means
 (\V{A3.C2.mica} against \V{A3.C2.leiden} at seeds 0 to 2). A partition that reproduces perfectly need not be the right one, as
 Ben-David, von Luxburg and P\'al showed for stability in general \cite{BenDavid2006Sober}, and von
@@ -195,8 +195,8 @@ So on the original grids MICA leads Leiden on PBMC14K under every scorer and at 
 
 \input{tables/large_scale}
 
-\subsection{The Allen atlas at full scale}\label{sec:large}
-After preprocessing the atlas has \V{large.n_cells} cells by \V{large.n_genes} genes, and the PCA pipelines
+\subsection{2.3 million cells from the Allen atlas}\label{sec:large}
+After preprocessing, the atlas's 10x~v3 data have \V{large.n_cells} cells by \V{large.n_genes} genes, and the PCA pipelines
 use \V{large.n_hvg} of those genes, reduced to \V{large.n_pcs} components (Table~\ref{tab:large}). Both
 pipelines ran on every cell, with \V{large.kmeans.n_seeds} $k$-means seeds and
 \V{large.leiden.n_runs} Leiden runs. From listing the cells to the last Leiden run, they took \V{large.full.minutes_cached} minutes. The raw files were already
