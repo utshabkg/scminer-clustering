@@ -5,7 +5,7 @@ Utshab adds an entry at the end of each working session. Laraib and Rhea add a l
 
 ## Where we stand
 
-Updated: 2026-11-29 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
+Updated: 2026-11-30 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
 
 | Milestone | Due | Tasks done | Percent | State |
 |-----------|-----|------------|---------|-------|
@@ -24,7 +24,43 @@ Overall: 47 of 65 tasks finished, not counting the three that repeat every week 
 
 Overleaf holds `latex/` as of `312b081` (uploaded by Utshab on Nov 28, 11 files, compiled by Overleaf to 21 pages with no ??). After each upload, put the commit uploaded here.
 
-Next three things (Nov 29): upload from `latex/` with `overleaf_package.py --since 312b081`, which now covers all of Rhea's notes, and record the commit here. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+Next three things (Nov 30): upload from `latex/` with `overleaf_package.py --since 312b081`, which now covers all of Rhea's notes and the new title, and record the commit here. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+
+---
+
+## 2026-11-30, Utshab (new title, and Utshab's slides added to the team deck)
+
+- **Title.** "When Clustering Methods Must Choose for Themselves: Label-Free Selection and Single-Cell
+  Clustering Reliability" became "Candidate Settings and Label-Free Selection Rules Can Change
+  Single-Cell Clustering Rankings". The old one opened with a phrase rather than the finding, and left
+  out the words a reader would search for. The new one states the result, matches the research question
+  and keeps "can change" rather than "decide", since we show it on one benchmark and one family of
+  rules. Changed in `latex/main.tex` and `README.md`. The team deck already carried the new title.
+  Earlier PROGRESS entries keep the old title, because they record what was true then.
+- **Slides.** The team deck, `ScMiner - Team 4 - Final ppt.pptx` in the course folder beside this
+  repository, held Laraib's and Rhea's 15 slides and a closing slide. Added Utshab's eight, between
+  slide 15 and the closing slide, by duplicating the deck's own slides so the style matches exactly:
+  Results with the candidate chart (from slide 12), why matching changes the ranking and Finding 2
+  (from slide 10), which effects hold (from slide 8), the Pollen figure (from slide 12), the eleven
+  checks and the Allen atlas (from slide 8), and the conclusions (from slide 10). Each has speaker
+  notes. Written to `ScMiner - Team 4 - Final ppt (with Utshab's part).pptx` beside the original.
+- **Figures.** `scripts/tools/slide_figures.py` now draws three figures instead of one, from the same
+  saved runs: `pollen_curve.png` unchanged in the paper's colors, plus `sandt_pollen.png` and
+  `sandt_candidates.png` in the deck's Missouri S&T colors. The candidate chart's means are recomputed
+  from `results/v1/picks` and match `S0.original.M.*` and `S0.mid.M.*`.
+- **Numbers.** Every number on the eight slides was checked against `latex/numbers_a4.tex` and
+  `latex/numbers_large.tex` before the slides were written. The Allen table matches
+  `latex/tables/large_scale.tex` row for row.
+- **Reproducing the slides.** `scripts/tools/deck_add_utshab_slides.py` fills them. It needs the deck
+  with the eight slides already duplicated, which the pptx skill's `add_slide.py` does: after slide 15,
+  duplicate slides 12, 10, 10, 8, 12, 8, 8 and 10 in that order. It needs `python-pptx`, which the
+  `scminer` environment does not have, so run it with `/home/ugdf8/anaconda3/bin/python3`.
+- **Left alone in the team's own slides**, for Utshab to decide: slide 10's callout text is cut off at
+  "of 10 datasets", and slides 3 to 10, 14 and 15 each carry a stray "Illustrative clusters" text box
+  from the template. It is white on white, so it does not show, but it is in the file.
+- Checks at 11:39: the deck validates against the original with the pptx skill's `validate.py`, renders
+  to 24 pages with no overflow on the new slides, all eight carry speaker notes, and their text and
+  notes are lint clean.
 
 ---
 

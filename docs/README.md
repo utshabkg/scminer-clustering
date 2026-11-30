@@ -19,7 +19,7 @@
 | `reading_list_a4.md` | Utshab, for Laraib | The checked references behind the Assignment 4 framing |
 | `related_work_table.md` | Laraib (L-4) | A comparison table of the closest related papers |
 | `minutes/` | Laraib (L-7) | Where meeting notes go, one file per meeting. None added yet |
-| `slides/` | Utshab | The Pollen figure for the Dec 2 talk (`pollen_curve.png`), drawn by `scripts/tools/slide_figures.py` from the paper's runs |
+| `slides/` | Utshab | The figures for the Dec 2 talk, drawn by `scripts/tools/slide_figures.py` from the paper's runs: `pollen_curve.png` in the paper's colors, and `sandt_pollen.png` and `sandt_candidates.png` in the team deck's Missouri S&T colors |
 
 ## Inputs the scripts read
 
