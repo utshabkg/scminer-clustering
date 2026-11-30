@@ -16,15 +16,41 @@ Updated: 2026-11-30 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 | M5 main experiments complete | Nov 4 | 7 of 8 | 88% | Distance check (U-17), CPU fast neighbor search (U-19), mode against size (U-39), matched grids (U-40), transfer comparison (U-34, Allen part set aside), the final table (U-37) and Laraib's introduction rewrite (L-5) done. Left: the discussion check (L-9) |
 | M6 gated extras | Nov 11 | 0 of 9 | 0% | All nine deferred (U-18, U-20 to U-23, U-38, L-6, R-4, R-5). The instructor's Nov 11 letter says not to return to the set-aside extensions before the Nov 30 draft |
 | M7 Assignment 4 (revised Assignment 3) | Nov 16, moved to Nov 13 | 5 of 5 | 100% | Done. Submitted Nov 13 and tagged `a4-submitted` |
-| M8 full research paper draft | Nov 30 | 5 of 8 | 63% | The Allen run on every cell (U-46) and the checks split (U-47) done Nov 19. Rhea's full number check (R-7) done Nov 27, and its 17 wording flags applied the same day. The provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) and U-24's figures and hand-typed numbers in progress, repo cleanup done Nov 28. Left: Laraib's proofread (L-8) by Nov 28 |
-| M9 final presentations | Dec 2 and Dec 9 | 0 of 2 | 0% | 19-slide deck (U-49) drafted Nov 23, rehearsal Dec 1. Whether the slide outline (R-6) is still needed is for the next meeting |
+| M8 full research paper draft | Nov 30 | 5 of 8 | 63% | The Allen run on every cell (U-46) and the checks split (U-47) done Nov 19. Rhea's full number check (R-7) done Nov 27, and its 17 wording flags applied the same day. The provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) done but for the proofread: all of Rhea's notes applied, the title changed and the whole of `latex/` uploaded to Overleaf on Nov 30. Repo cleanup done Nov 28. Left: Laraib's proofread (L-8), which was due Nov 28 |
+| M9 final presentations | Dec 2 and Dec 9 | 0 of 2 | 0% | The deck (U-49) is the team's PowerPoint, 24 slides with speaker notes: Laraib and Rhea 1 to 15, Utshab 16 to 23. Utshab keeps it in the cloud, and it is not in this repository. The earlier Claude Slides draft is superseded. Left: the timed read-through at the Dec 1 rehearsal. Whether the slide outline (R-6) is still needed is for the next meeting |
 | Every week: notes, plan and progress updates | weekly | | | L-7, R-3 and R-8. No minutes are in `docs/minutes/` yet |
 
 Overall: 47 of 65 tasks finished, not counting the three that repeat every week (68 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
-Overleaf holds `latex/` as of `312b081` (uploaded by Utshab on Nov 28, 11 files, compiled by Overleaf to 21 pages with no ??). After each upload, put the commit uploaded here.
+Overleaf holds `latex/` as of `60b344c` (uploaded by Utshab on Nov 30, 15 files, with the new title). `overleaf_package.py --since 60b344c` reports nothing left to upload. After each upload, put the commit uploaded here.
 
-Next three things (Nov 30): upload from `latex/` with `overleaf_package.py --since 312b081`, which now covers all of Rhea's notes and the new title, and record the commit here. Laraib's proofread (L-8) applied when it arrives. The paper and slides are submitted Nov 30, the rehearsal is Dec 1, and the talk and final report are due Dec 2.
+Next three things (Nov 30): check Overleaf's own PDF of `60b344c` before submitting, since the local Times build is 23 pages with no ?? and Overleaf paginates differently. Laraib's proofread (L-8) applied when it arrives. The rehearsal is Dec 1, and the talk and final report are due Dec 2.
+
+---
+
+## 2026-11-30, Utshab (uploaded to Overleaf, and the deck moved to the cloud)
+
+- **Overleaf.** Utshab uploaded the 15 files `overleaf_package.py --since 312b081` listed, so Overleaf
+  now holds `latex/` as of `60b344c`, with the new title. `--since 60b344c` reports nothing left.
+  Overleaf's own PDF should be checked before submitting: the local Times build is 23 pages with no ??,
+  but Overleaf paginates differently and gave 21 pages for the last batch.
+- **Deck.** Utshab moved the PowerPoint to the team's cloud storage and deleted both local copies, so
+  there is one deck again and no chance of submitting the superseded one. Nothing in this repository
+  holds a copy. `scripts/tools/deck_add_utshab_slides.py` and `scripts/README.md` now say to download
+  a copy and pass its path.
+- **Pre-submission check.** Went over the whole deck, not only Utshab's eight slides. Every number on
+  Laraib's and Rhea's slides 1 to 15 was recomputed or traced: the 40 Leiden resolutions on Pollen
+  reaching counts 4 to 11 with 11 of them giving 10 clusters, the 216 resolutions searched, the 18
+  matched counts with 12 missing, the dataset dimensions, "Pan et al. (2025)" as scMINER's first
+  author, and the 75 of 75 values and 567 of 567 picks from `docs/r7_number_check_paper.md`. All
+  correct. The course requirements are all in Table I, with the thresholds stated.
+- **Checked and cleared, not a problem.** `09_appendix.tex` line 314 has "analyses", which a search for
+  British spellings catches. It is the plural of "analysis" and the same in American English.
+- **Still open.** Three "neighbour" spellings on deck slide 10, one of them on screen, while the paper
+  says "neighbor". Slide 10's green callout is cut off at "of 10 datasets". Both are in Laraib's and
+  Rhea's slides, so they are Utshab's call. Laraib's proofread (L-8) has not arrived.
+- Checks at 12:44: 23 tests pass, `code_matches_tag` True, lint clean over the sections, PROGRESS,
+  README and WORKPLAN, and the working tree is clean at `60b344c`.
 
 ---
 

@@ -99,7 +99,7 @@ with the tag `matched-protocol-v1`. Everything else is grouped below by job.
 | `abstract_words.py` | Counts the abstract's words as a reader sees them, with each `\V{}` value filled in |
 | `r7_recompute.py` | Rhea's R-7 check: recomputes the paper's newer numbers from the run files, without the generators, and compares them with `latex/numbers_*.tex` |
 | `slide_figures.py` | Draws the Dec 2 slide figures from the paper's runs into `docs/slides/`: the Pollen curve in the paper's colors and in the team deck's Missouri S&T colors, plus the candidate-design bar chart |
-| `deck_add_utshab_slides.py` | Fills Utshab's eight slides in the team's PowerPoint deck, which lives in the course folder beside this repository. Takes the deck with the slides already duplicated, and the output path. Needs `python-pptx`, so run it with the base interpreter |
+| `deck_add_utshab_slides.py` | Fills Utshab's eight slides in the team's PowerPoint deck and rewrites its outline slide. The deck is not in this repository: Utshab keeps it in the team's cloud storage, so download a copy and pass its path. Takes the deck with the slides already duplicated, and the output path. Needs `python-pptx`, so run it with the base interpreter |
 
 **Do not rerun `update_tracker.py` casually.** `docs/results_tracker.csv` is frozen at Oct 3, and
 `a3_report.py` reads it. A rebuild would pull in later runs and change the PBMC14K default value in two

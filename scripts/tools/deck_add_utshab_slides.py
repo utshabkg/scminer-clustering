@@ -7,10 +7,11 @@ IN.pptx must already hold the eight duplicated slides, made with the pptx skill'
 after slide 15, duplicate slides 12, 10, 10, 8, 12, 8, 8 and 10 in that order. This script then
 fills them: results, the checks with the Pollen illustration, the Allen atlas and the conclusions.
 Every number here is also in latex/numbers_a4.tex or latex/numbers_large.tex, and the two figures
-come from scripts/tools/slide_figures.py.
+come from scripts/tools/slide_figures.py. It also rewrites the outline on slide 2, which listed only
+the sections that existed before these slides.
 
-The deck itself lives outside this repository, beside it in the course folder, because the team
-shares it on Teams.
+The deck itself is not in this repository. Utshab keeps it in the team's cloud storage, so download a
+copy, pass its path as IN.pptx, and upload the result.
 """
 # Needs python-pptx, which is not in the scminer environment: run it with the base interpreter.
 import copy
