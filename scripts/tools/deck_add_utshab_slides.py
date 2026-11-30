@@ -23,6 +23,7 @@ from pptx.util import Emu, Inches, Pt
 
 DECK = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
+A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 REPO = Path(__file__).resolve().parents[2]
 FIG = REPO / "docs" / "slides"
 
@@ -165,6 +166,25 @@ def notes(slide, text):
 
 prs = Presentation(str(DECK))
 S = prs.slides
+
+# ---- 2: the outline, which stopped at Reproducibility before these slides existed
+s = S[1]
+body = by_name(s, "Content Placeholder 15")
+tf = body.text_frame
+last = tf.paragraphs[-1]._p
+for name in ("Results", "Checks", "Large scale", "Conclusions"):
+    new = copy.deepcopy(last)
+    last.addnext(new)
+    last = new
+    for t in new.iter(f"{{{A_NS}}}t"):
+        t.text = name
+        break
+# Two columns at the list's own size. The height sets where the break falls: five items at 19 pt
+# need 1.94 in, six need 2.33, so 2.13 splits them five and six in either renderer.
+body.height = Inches(2.13)
+bodyPr = tf._txBody.bodyPr
+bodyPr.set("numCol", "2")
+bodyPr.set("spcCol", str(Emu(Inches(0.35))))
 
 # ---- 16: Finding 1, the candidates decide the ranking (image, from slide 12)
 s = S[15]

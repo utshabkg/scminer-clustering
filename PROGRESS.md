@@ -44,6 +44,12 @@ Next three things (Nov 30): upload from `latex/` with `overleaf_package.py --sin
   (from slide 10), which effects hold (from slide 8), the Pollen figure (from slide 12), the eleven
   checks and the Allen atlas (from slide 8), and the conclusions (from slide 10). Each has speaker
   notes. Written to `ScMiner - Team 4 - Final ppt (with Utshab's part).pptx` beside the original.
+- **Outline.** Slide 2 listed seven sections and stopped at Reproducibility, because it was written
+  when the deck ended there. Checked every item against the slides: all seven are covered, and nothing
+  was missing from the deck, so only the outline needed changing. Results, Checks, Large scale and
+  Conclusions were added, and the list became two columns at its own 19 pt rather than shrinking. The
+  break falls where the box ends, so its height is set to 2.13 in: five items need 1.94 and six need
+  2.33, which splits them 6 and 5 in either renderer. Nothing else in the deck changed.
 - **Figures.** `scripts/tools/slide_figures.py` now draws three figures instead of one, from the same
   saved runs: `pollen_curve.png` unchanged in the paper's colors, plus `sandt_pollen.png` and
   `sandt_candidates.png` in the deck's Missouri S&T colors. The candidate chart's means are recomputed
