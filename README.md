@@ -1,4 +1,4 @@
-# Candidate Settings and Label-Free Selection Rules Can Change Single-Cell Clustering Rankings
+# Label-Free Selection and the Fragility of Single-Cell Clustering Rankings
 
 **Label-free selection and single-cell clustering reliability.** A course project for Clustering
 Algorithms at Missouri S&T, Fall 2026, by Utshab Kumar Ghosh, Laraib Khan and Rhea Eckman.

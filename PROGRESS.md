@@ -5,7 +5,7 @@ Utshab adds an entry at the end of each working session. Laraib and Rhea add a l
 
 ## Where we stand
 
-Updated: 2026-11-30 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
+Updated: 2026-12-04 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
 
 | Milestone | Due | Tasks done | Percent | State |
 |-----------|-----|------------|---------|-------|
@@ -16,15 +16,76 @@ Updated: 2026-11-30 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 | M5 main experiments complete | Nov 4 | 7 of 8 | 88% | Distance check (U-17), CPU fast neighbor search (U-19), mode against size (U-39), matched grids (U-40), transfer comparison (U-34, Allen part set aside), the final table (U-37) and Laraib's introduction rewrite (L-5) done. Left: the discussion check (L-9) |
 | M6 gated extras | Nov 11 | 0 of 9 | 0% | All nine deferred (U-18, U-20 to U-23, U-38, L-6, R-4, R-5). The instructor's Nov 11 letter says not to return to the set-aside extensions before the Nov 30 draft |
 | M7 Assignment 4 (revised Assignment 3) | Nov 16, moved to Nov 13 | 5 of 5 | 100% | Done. Submitted Nov 13 and tagged `a4-submitted` |
-| M8 full research paper draft | Nov 30 | 5 of 8 | 63% | The Allen run on every cell (U-46) and the checks split (U-47) done Nov 19. Rhea's full number check (R-7) done Nov 27, and its 17 wording flags applied the same day. The provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) done but for the proofread: all of Rhea's notes applied, the title changed and the whole of `latex/` uploaded to Overleaf on Nov 30. Repo cleanup done Nov 28. Left: Laraib's proofread (L-8), which was due Nov 28 |
-| M9 final presentations | Dec 2 and Dec 9 | 0 of 2 | 0% | The deck (U-49) is the team's PowerPoint, 24 slides with speaker notes: Laraib and Rhea 1 to 15, Utshab 16 to 23. Utshab keeps it in the cloud, and it is not in this repository. The earlier Claude Slides draft is superseded. Left: the timed read-through at the Dec 1 rehearsal. Whether the slide outline (R-6) is still needed is for the next meeting |
+| M8 full research paper draft | Nov 30 | 6 of 8 | 75% | Submitted Nov 30 at `1b66831`, title "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings". The Allen run (U-46) and the checks split (U-47) done Nov 19. Rhea's number check (R-7), provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) done. Left: U-24's last hand-typed numbers, and Laraib's proofread (L-8), which never arrived |
+| M9 final presentations | Dec 2 and Dec 9 | 1 of 2 | 50% | Talk given Dec 2 from the team's PowerPoint (U-49), 24 slides, Laraib and Rhea 1 to 15, Utshab 16 to 23. The deck is in Utshab's cloud storage. The instructor's three questions for the talk were not discussed there, so the Dec 4 reply answers them in writing. Left: the slide outline (R-6), to be dropped or closed at the next meeting |
+| M10 toward a publication (after the course) | 2027 | 1 of 11 | 9% | Added Dec 4 (P-1 to P-11 in `WORKPLAN.md`, not in the totals below). Two papers planned with Dr. Liu: see `docs/publication_plan.md`. Budget pilot (P-3) done, neighbor-list reuse pilot done (P-4 in part), label levels proposed for Rhea (P-9), reply and one-page plan drafted (P-1, P-2) |
 | Every week: notes, plan and progress updates | weekly | | | L-7, R-3 and R-8. No minutes are in `docs/minutes/` yet |
 
-Overall: 47 of 65 tasks finished, not counting the three that repeat every week (68 in all). The counts above are read off the status markers in `WORKPLAN.md`.
+Overall: 49 of 65 tasks finished, not counting the three that repeat every week (68 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
-Overleaf holds `latex/` as of `60b344c` (uploaded by Utshab on Nov 30, 15 files, with the new title). `overleaf_package.py --since 60b344c` reports nothing left to upload. After each upload, put the commit uploaded here.
+Overleaf: the last recorded upload is `60b344c` (Nov 30). The title change in `1b66831` (`latex/main.tex` only, Nov 30, 22:59) came after it, so check whether Overleaf got it before the submission and record the answer here. After each upload, put the commit uploaded here.
 
-Next three things (Nov 30): check Overleaf's own PDF of `60b344c` before submitting, since the local Times build is 23 pages with no ?? and Overleaf paginates differently. Laraib's proofread (L-8) applied when it arrives. The rehearsal is Dec 1, and the talk and final report are due Dec 2.
+Next three things (Dec 4): send the reply to Dr. Liu once Laraib and Rhea have read it (P-1), Rhea confirms or amends `docs/label_levels.md` before any rescoring (P-9), and the one-page plan goes to Dr. Liu before the meeting (P-2). The arXiv preprint waits for his agreement (P-10).
+
+---
+
+## 2026-12-04, Utshab (toward a publication: reply drafted, plan, two pilots, label levels)
+
+- **The instructor's final letter** (Dec 3, kept private in `scratchpad/instructor_feedback_final.md`)
+  praised the reframing toward the reliability of the comparison, the exploratory/protocol split and
+  the matched design, asked three questions for the talk (is matching the counts enough, should the
+  compute budget count, is a stable result meaningful without labels), singled out the faster MICA
+  graph and the distance reuse, and offered to work with us toward a publication, suggesting reuse of
+  computation for clustering and label-free selection at scale. The questions were not discussed at
+  the talk, so the reply answers them in writing.
+- **Reply drafted** (P-1), checked by three read-only review workflows (`wf_ed322541-a68`,
+  `wf_d6a83f82-d80`, `wf_00d2033c-a42`) and a venue workflow (`wf_f997767d-a68`). Fixes they forced:
+  the 25-to-100-subsample result is for the nine small datasets and was measured outside the protocol,
+  and PBMC14K stayed a tie. The setting per count moved Leiden between 0.420 and 0.481, on either side
+  of MICA's 0.452. The 7.2 min to 18 s graph speedup is the build alone (whole MICA run 13.2 to 6.4
+  min), needs about three times the memory, and on 100,000 Allen cells was 2.2 times faster with no
+  better clustering. The selection rule never ran on any Allen cells. Laraib and Rhea read it before Utshab
+  sends it.
+- **Rhea's idea, label granularity**, goes in as a bounded, pre-specified analysis: PBMC14K's 7 sorted
+  populations fall into 4 lineages, and Usoskin (4, 8, 11), Zeisel (7, 47) and Allen (34, 338) carry
+  author levels. The protocol v1 store keeps every candidate partition, so rescoring needs no
+  clustering. Levels proposed in `docs/label_levels.md` for Rhea to confirm before any rescoring, with
+  a disclosure of a seed-0 look by a reviewer (Leiden's 4-cluster pick on PBMC14K: ARI 0.397 against 7
+  labels, 0.992 against the lineages). Prior work: Wu and Wu (Genome Biology 2020), Song et al.
+  (GigaScience 2025). Found on the way, a must-cite for the main finding: Yousef et al., Life Science
+  Alliance 10(2), Nov 2026 (finest reproducible partition, coarse bias).
+- **Venues and plan** (`docs/publication_plan.md`, WORKPLAN M10). Utshab's goal is ML and LLM research
+  internships, so two papers: Paper 1 (label-free selection, budget and label granularity change
+  rankings, broadened to text embeddings and one more domain) for the NeurIPS 2027 Evaluations and
+  Datasets track (deadline expected early to mid May 2027, 2026 acceptance 25.8%), and Paper 2 (exact
+  reuse, Dr. Liu's suggestion) for ICLR 2028 or KDD 2028. ICML 2027 (Jan 22) skipped. Rhea's ranks
+  checked on ICORE2026 through secondary sources: KDD and ICDM A*, SDM and ECML PKDD A, RECOMB B. No
+  LLM side study for now. The arXiv preprint waits for Dr. Liu.
+- **Budget pilot** (P-3, `scripts/publication/pilot_budget.py`, from `results/v1/picks` and
+  `results/v1/provenance`). Median seconds per subsample: nine small datasets MICA 0.97, Leiden 1.0,
+  k-means 1.4. PBMC14K: MICA 342, Leiden and k-means together 83, so 25 MICA subsamples (2.4 h) cost
+  about what 100 Leiden ones do (2.3 h). Nine small datasets, matched, plain maximum, MICA minus
+  Leiden: 25 and 25 subsamples -0.002, 100 and 100 0.058, MICA 25 against Leiden 100 0.024, MICA 100
+  against Leiden 25 0.032. Finest stable, matched: 0.056, 0.151, 0.119, 0.088. Own grids, plain
+  maximum: -0.198, -0.137, -0.171, -0.163. PBMC14K matched stays 0.395 against 0.397 at every pairing,
+  including equal time, and its own grids give MICA 0.624 or 0.625 against 0.397 at every pairing.
+  The equal-budget rows reproduce the paper's S0 and S1 numbers.
+- **Exact neighbor-list reuse pilot** (P-4, `scripts/publication/pilot_knn_reuse.py`, byobu
+  `scm-pilot-knn`, 8 threads, under a minute, machine idle). On the 500 saved PBMC14K subsamples
+  (10,884 of 13,605 cells each), the share of cells with at least 79 of their full-data K nearest
+  others surviving: K=100 0.6529 measured against 0.6543 predicted (hypergeometric), K=116 0.99923
+  against 0.99920, K=120 0.99992 against 0.99992, K=160 1.0 against 1.0. Coverage varies between
+  subsamples because neighboring cells share neighbors (K=116 minimum 0.986, K=100 minimum 0.366), so
+  K needs a margin. Checked cell by cell against the runner's dense computation on the first two
+  subsamples of each seed: 0 neighbor sets differ out of 108,840 cells at K=160 (108,729 at K=116),
+  though distance ties at position K are common (28 percent of cells at K=116), so exactness holds
+  because ties rarely reach the 79th survivor. Time per subsample 0.013 s against 0.82 s on the dense
+  submatrix. Storage is 19 MB for K=116 lists against 1.48 GB dense, and at 2,341,350 cells about 3.3 GB
+  against about 44 TB. Caveat: exact full-data lists at atlas scale would need every pair, so they
+  would come from an approximate search.
+- Docs: `README.md` heading now shows the submitted title. WORKPLAN U-48 and U-49 marked done
+  (submitted Nov 30, talk Dec 2), M10 added with P-1 to P-11. `docs/README.md` and `scripts/README.md`
+  list the new files.
 
 ---
 

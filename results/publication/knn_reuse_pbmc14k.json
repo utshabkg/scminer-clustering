@@ -1,0 +1,73 @@
+{
+ "n_cells": 13605,
+ "subsample_cells": 10884,
+ "k_neighbors": 79,
+ "by_K": [
+  {
+   "K": 100,
+   "predicted_share": 0.6543098308508507,
+   "measured_share_mean": 0.652944138184491,
+   "measured_share_min": 0.36604189636163176,
+   "mean_shortfall_of_rest": 3.2240648493989976,
+   "subsamples": 500
+  },
+  {
+   "K": 116,
+   "predicted_share": 0.9991981820744524,
+   "measured_share_mean": 0.9992296949650863,
+   "measured_share_min": 0.986034546122749,
+   "mean_shortfall_of_rest": 1.56484408243197,
+   "subsamples": 500
+  },
+  {
+   "K": 120,
+   "predicted_share": 0.9999150083848783,
+   "measured_share_mean": 0.9999196986402058,
+   "measured_share_min": 0.9959573686144799,
+   "mean_shortfall_of_rest": 0.6102987012987013,
+   "subsamples": 500
+  },
+  {
+   "K": 160,
+   "predicted_share": 1.0,
+   "measured_share_mean": 1.0,
+   "measured_share_min": 1.0,
+   "mean_shortfall_of_rest": 0.0,
+   "subsamples": 500
+  }
+ ],
+ "exactness": [
+  {
+   "K": 100,
+   "cells_checked": 67202,
+   "mismatches": 0,
+   "cells_with_tie_at_K": 16531
+  },
+  {
+   "K": 116,
+   "cells_checked": 108729,
+   "mismatches": 0,
+   "cells_with_tie_at_K": 30666
+  },
+  {
+   "K": 120,
+   "cells_checked": 108824,
+   "mismatches": 0,
+   "cells_with_tie_at_K": 32713
+  },
+  {
+   "K": 160,
+   "cells_checked": 108840,
+   "mismatches": 0,
+   "cells_with_tie_at_K": 38462
+  }
+ ],
+ "seconds_full_topK_once": 1.1,
+ "kmax": 160,
+ "seconds_per_subsample_dense_median": 0.82,
+ "seconds_per_subsample_reuse_K116_median": 0.013,
+ "gb_dense_matrix_float64": 1.48,
+ "gb_topK_lists_K116_int32_plus_float64": 0.019,
+ "gb_dense_matrix_at_2341350_cells": 43855.0,
+ "gb_topK_lists_K116_at_2341350_cells": 3.26
+}

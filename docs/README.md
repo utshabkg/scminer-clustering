@@ -9,6 +9,13 @@
 | `dataset_facts.md`, `dataset_facts.csv` | Cells, genes and cell types per dataset after filtering. Written by `scripts/setup/dataset_facts.py` |
 | `dataset_cards/` | Cards for Zeisel, PBMC14K and the Allen 100,000-cell sample: source, labels, licence, preprocessing. `TEMPLATE.md` is the blank form. The other datasets have their numbers in `dataset_facts.md` |
 
+## After the course: toward a publication
+
+| File | What it is |
+|---|---|
+| `publication_plan.md` | The plan for two papers after the course (Dec 4), with the first pilot results. The one-page plan for Dr. Liu |
+| `label_levels.md` | The label levels for the granularity analysis, fixed before any rescoring. Rhea confirms or amends it |
+
 ## Team trackers and checks
 
 | File | Kept by | What it is |

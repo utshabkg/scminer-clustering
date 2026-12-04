@@ -1,0 +1,33 @@
+group,design,reading,mica_subsamples,leiden_subsamples,mica_ari,leiden_ari,mica_minus_leiden,datasets
+nine small,mid,stability_finest,25,25,0.647,0.591,0.056,9
+nine small,mid,stability_finest,100,100,0.679,0.528,0.151,9
+nine small,mid,stability_finest,25,100,0.647,0.528,0.119,9
+nine small,mid,stability_finest,100,25,0.679,0.591,0.088,9
+nine small,mid,stability_most,25,25,0.452,0.454,-0.002,9
+nine small,mid,stability_most,100,100,0.486,0.428,0.058,9
+nine small,mid,stability_most,25,100,0.452,0.428,0.024,9
+nine small,mid,stability_most,100,25,0.486,0.454,0.032,9
+nine small,original,stability_finest,25,25,0.647,0.662,-0.015,9
+nine small,original,stability_finest,100,100,0.679,0.657,0.022,9
+nine small,original,stability_finest,25,100,0.647,0.657,-0.01,9
+nine small,original,stability_finest,100,25,0.679,0.662,0.017,9
+nine small,original,stability_most,25,25,0.452,0.65,-0.198,9
+nine small,original,stability_most,100,100,0.486,0.623,-0.137,9
+nine small,original,stability_most,25,100,0.452,0.623,-0.171,9
+nine small,original,stability_most,100,25,0.486,0.65,-0.163,9
+PBMC14K,mid,stability_finest,25,25,0.395,0.397,-0.002,1
+PBMC14K,mid,stability_finest,100,100,0.395,0.397,-0.001,1
+PBMC14K,mid,stability_finest,25,100,0.395,0.397,-0.002,1
+PBMC14K,mid,stability_finest,100,25,0.395,0.397,-0.001,1
+PBMC14K,mid,stability_most,25,25,0.395,0.397,-0.002,1
+PBMC14K,mid,stability_most,100,100,0.395,0.397,-0.002,1
+PBMC14K,mid,stability_most,25,100,0.395,0.397,-0.002,1
+PBMC14K,mid,stability_most,100,25,0.395,0.397,-0.002,1
+PBMC14K,original,stability_finest,25,25,0.624,0.397,0.227,1
+PBMC14K,original,stability_finest,100,100,0.625,0.397,0.228,1
+PBMC14K,original,stability_finest,25,100,0.624,0.397,0.227,1
+PBMC14K,original,stability_finest,100,25,0.625,0.397,0.228,1
+PBMC14K,original,stability_most,25,25,0.624,0.397,0.227,1
+PBMC14K,original,stability_most,100,100,0.625,0.397,0.228,1
+PBMC14K,original,stability_most,25,100,0.624,0.397,0.227,1
+PBMC14K,original,stability_most,100,25,0.625,0.397,0.228,1
