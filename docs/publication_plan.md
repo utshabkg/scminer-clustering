@@ -220,7 +220,8 @@ of its own. Utshab will read the prior work and profile the cost on the side.
 work we had missed (Yousef et al., Su et al., CLUBench, scCluBench, Wu and Wu) and says how ours
 differs. It narrows one related-work sentence that Yousef et al. make too broad: they do rank
 configurations under a label-free rule, though only within each dataset. It also rewords the course
-note under the title and thanks Dr. Liu if he agrees. He gets the revised PDF first, by Dec 11.
+note under the title and adds Dr. Liu as an author, if he agrees. He gets the revised PDF first, by Dec
+11.
 
 **Pilots so far** (Dec 4, from saved runs, no new clustering).
 - *Budget* (`scripts/publication/pilot_budget.py`). On PBMC14K, 25 MICA subsamples (2.4 h) take about

@@ -5,7 +5,7 @@ Utshab adds an entry at the end of each working session. Laraib and Rhea add a l
 
 ## Where we stand
 
-Updated: 2026-12-04 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
+Updated: 2026-12-05 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
 
 | Milestone | Due | Tasks done | Percent | State |
 |-----------|-----|------------|---------|-------|
@@ -18,16 +18,26 @@ Updated: 2026-12-04 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 | M7 Assignment 4 (revised Assignment 3) | Nov 16, moved to Nov 13 | 5 of 5 | 100% | Done. Submitted Nov 13 and tagged `a4-submitted` |
 | M8 full research paper draft | Nov 30 | 6 of 8 | 75% | Submitted Nov 30 at `1b66831`, title "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings". The Allen run (U-46) and the checks split (U-47) done Nov 19. Rhea's number check (R-7), provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) done. Left: U-24's last hand-typed numbers, and Laraib's proofread (L-8), which never arrived |
 | M9 final presentations | Dec 2 and Dec 9 | 1 of 2 | 50% | Talk given Dec 2 from the team's PowerPoint (U-49), 24 slides, Laraib and Rhea 1 to 15, Utshab 16 to 23. The deck is in Utshab's cloud storage. The instructor's three questions for the talk were not discussed there, so the Dec 4 reply answers them in writing. Left: the slide outline (R-6), to be dropped or closed at the next meeting |
-| M10 toward a publication (after the course) | 2027 | 2 of 13 | 15% | Added Dec 4 (P-1 to P-13 in `WORKPLAN.md`, not in the totals below). The first reply went out Dec 4 and Dr. Liu answered the same evening: one strong paper first, the question before more experiments, and check whether KDD in February is realistic. Plan revised and reviewed (`docs/publication_plan.md`), not sent yet. Plan of record NeurIPS in May, KDD only if the Jan 8 check passes. Budget pilot (P-3) and warning-sign recheck (P-13) done, neighbor-list reuse pilot done (P-4 in part), label levels waiting for Rhea (P-9) |
+| M10 toward a publication (after the course) | 2027 | 3 of 13 | 23% | Added Dec 4 (P-1 to P-13 in `WORKPLAN.md`, not in the totals below). The first reply went out Dec 4 and Dr. Liu answered the same evening: one strong paper first, the question before more experiments, and check whether KDD in February is realistic. Plan revised and reviewed (`docs/publication_plan.md`), not sent yet. Plan of record NeurIPS in May, KDD only if the Jan 8 check passes. Budget pilot (P-3) and warning-sign recheck (P-13) done, neighbor-list reuse pilot done (P-4 in part), label levels waiting for Rhea (P-9) |
 | Every week: notes, plan and progress updates | weekly | | | L-7, R-3 and R-8. No minutes are in `docs/minutes/` yet |
 
 Overall: 49 of 65 tasks finished, not counting the three that repeat every week (68 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
-Overleaf: the last recorded upload is `60b344c` (Nov 30). The title change in `1b66831` (`latex/main.tex` only, Nov 30, 22:59) came after it, so check whether Overleaf got it before the submission and record the answer here. After each upload, put the commit uploaded here.
+Overleaf: holds `1b66831`. Utshab confirmed on Dec 5 that the submitted title is "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings", the title change in `1b66831`. After each upload, put the commit uploaded here.
 
-Next three things (Dec 4, evening): Laraib and Rhea answer the team note by Sunday, Dec 6 (weekly hours until Feb 8, their pieces). Then Utshab sends Dr. Liu the revised plan and the second reply and asks to meet next week (P-2). The revised arXiv manuscript goes to him by Dec 11 (P-10).
+Next three things (Dec 5): Laraib and Rhea answer the team note by Sunday, Dec 6. Then Utshab emails Dr. Liu the second reply with `docs/publication_plan.md` attached, and the question is settled by email, with no meeting (P-2). The revised arXiv manuscript, with Dr. Liu as an author if he agrees, goes to him by Dec 11 (P-10).
 
 ---
+
+## 2026-12-05, Utshab (decisions on the second reply)
+
+- No meeting: the research question will be settled with Dr. Liu by email. The second reply now asks
+  for his answers to the plan's four questions by email instead of a meeting. P-1 closed (`[x]`).
+- The plan goes as the file `docs/publication_plan.md`, attached to the email.
+- arXiv authorship: Dr. Liu is offered authorship on the preprint, if he agrees. The plan's arXiv
+  paragraph, the email and P-10 say so.
+- Overleaf: Utshab confirmed it holds `1b66831`, so the submitted title is "Label-Free Selection and the
+  Fragility of Single-Cell Clustering Rankings". The open question from Dec 4 is closed.
 
 ## 2026-12-04 evening, Utshab (Dr. Liu's reply: one paper first, KDD in February checked, plan reviewed)
 
