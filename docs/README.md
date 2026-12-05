@@ -13,7 +13,7 @@
 
 | File | What it is |
 |---|---|
-| `publication_plan.md` | The plan for two papers after the course (Dec 4), with the first pilot results. The one-page plan for Dr. Liu |
+| `publication_plan.md` | The research plan for Dr. Liu (revised Dec 4 after his reply): one paper first, the question, what is known, the test of label-free warning signs, datasets, and whether KDD in February is realistic, with the pilot results |
 | `label_levels.md` | The label levels for the granularity analysis, fixed before any rescoring. Rhea confirms or amends it |
 
 ## Team trackers and checks

@@ -87,7 +87,7 @@ with the tag `matched-protocol-v1`. Everything else is grouped below by job.
 | `export_fast_graph.py`, `run_downstream_*.sh`, `score_downstream.py` | Run MICA's later steps on either graph and score them |
 | `rq2_hubs.py` | Hub cells in MICA's neighbour graph |
 
-## `publication/`: pilots toward the papers after the course (Dec 2026)
+## `publication/`: pilots toward a publication after the course (Dec 2026)
 
 Nothing here clusters again. These scripts read the saved protocol v1 runs and write to
 `results/publication/`.
@@ -96,6 +96,7 @@ Nothing here clusters again. These scripts read the saved protocol v1 runs and w
 |---|---|
 | `pilot_budget.py` | Compares MICA and Leiden at equal and unequal selection budgets (25 or 100 subsamples) from the saved picks, with the measured seconds per subsample |
 | `pilot_knn_reuse.py` | Checks that each PBMC14K subsample's 79 MICA neighbors can be read exactly from longer full-data lists, against the hypergeometric prediction, and times it against the dense submatrix |
+| `pilot_warning_signs.py` | Rebuilds the course paper's label-free warning signs, then asks whether each sign foretells a worse pick, measured as the loss against the best candidate in the same matched grid, per reading |
 
 ## `tools/`: team tools
 

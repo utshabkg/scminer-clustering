@@ -18,16 +18,129 @@ Updated: 2026-12-04 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 | M7 Assignment 4 (revised Assignment 3) | Nov 16, moved to Nov 13 | 5 of 5 | 100% | Done. Submitted Nov 13 and tagged `a4-submitted` |
 | M8 full research paper draft | Nov 30 | 6 of 8 | 75% | Submitted Nov 30 at `1b66831`, title "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings". The Allen run (U-46) and the checks split (U-47) done Nov 19. Rhea's number check (R-7), provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) done. Left: U-24's last hand-typed numbers, and Laraib's proofread (L-8), which never arrived |
 | M9 final presentations | Dec 2 and Dec 9 | 1 of 2 | 50% | Talk given Dec 2 from the team's PowerPoint (U-49), 24 slides, Laraib and Rhea 1 to 15, Utshab 16 to 23. The deck is in Utshab's cloud storage. The instructor's three questions for the talk were not discussed there, so the Dec 4 reply answers them in writing. Left: the slide outline (R-6), to be dropped or closed at the next meeting |
-| M10 toward a publication (after the course) | 2027 | 1 of 11 | 9% | Added Dec 4 (P-1 to P-11 in `WORKPLAN.md`, not in the totals below). Two papers planned with Dr. Liu: see `docs/publication_plan.md`. Budget pilot (P-3) done, neighbor-list reuse pilot done (P-4 in part), label levels proposed for Rhea (P-9), reply and one-page plan drafted (P-1, P-2) |
+| M10 toward a publication (after the course) | 2027 | 2 of 13 | 15% | Added Dec 4 (P-1 to P-13 in `WORKPLAN.md`, not in the totals below). The first reply went out Dec 4 and Dr. Liu answered the same evening: one strong paper first, the question before more experiments, and check whether KDD in February is realistic. Plan revised and reviewed (`docs/publication_plan.md`), not sent yet. Plan of record NeurIPS in May, KDD only if the Jan 8 check passes. Budget pilot (P-3) and warning-sign recheck (P-13) done, neighbor-list reuse pilot done (P-4 in part), label levels waiting for Rhea (P-9) |
 | Every week: notes, plan and progress updates | weekly | | | L-7, R-3 and R-8. No minutes are in `docs/minutes/` yet |
 
 Overall: 49 of 65 tasks finished, not counting the three that repeat every week (68 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
 Overleaf: the last recorded upload is `60b344c` (Nov 30). The title change in `1b66831` (`latex/main.tex` only, Nov 30, 22:59) came after it, so check whether Overleaf got it before the submission and record the answer here. After each upload, put the commit uploaded here.
 
-Next three things (Dec 4): send the reply to Dr. Liu once Laraib and Rhea have read it (P-1), Rhea confirms or amends `docs/label_levels.md` before any rescoring (P-9), and the one-page plan goes to Dr. Liu before the meeting (P-2). The arXiv preprint waits for his agreement (P-10).
+Next three things (Dec 4, evening): Laraib and Rhea answer the team note by Sunday, Dec 6 (weekly hours until Feb 8, their pieces). Then Utshab sends Dr. Liu the revised plan and the second reply and asks to meet next week (P-2). The revised arXiv manuscript goes to him by Dec 11 (P-10).
 
 ---
+
+## 2026-12-04 evening, Utshab (Dr. Liu's reply: one paper first, KDD in February checked, plan reviewed)
+
+- **Dr. Liu's reply** (kept private in `scratchpad/instructor_feedback_final.md`, below the Dec 3
+  letter). Our first reply went out Dec 4 with Laraib and Rhea in copy (P-1, no meeting date yet). He
+  agreed to help, asked us to settle the research question before more experiments (why, what is
+  established, what is new, who it helps), to choose datasets for the question rather than keep the
+  current ones by default, to prefer one strong paper to two weak ones, and to check whether a KDD
+  submission in February is realistic. His help is in clustering, mathematical analysis,
+  optimization, experimental design and writing, not biology. He asked to review the arXiv manuscript
+  before it is posted.
+- **KDD and NeurIPS facts** (official pages, read Dec 4 by a fetch agent and rechecked by the review
+  below). KDD 2027's February dates are not posted. KDD 2026's second cycle had abstracts Feb 1, papers
+  Feb 8, rebuttal Apr 4 to 17 and decisions May 16 (kdd2026.kdd.org research track call). 8 pages plus
+  references and an appendix, and the author list is fixed at the abstract deadline. Research track
+  double-blind with arXiv allowed, datasets and benchmarks track single-blind, AI for Sciences track not
+  a fit (it sends methodology papers to the research track). Every submission, in all four tracks, must
+  nominate at least one author with three or more papers at KDD or related conferences as a reviewer,
+  and only if none qualifies its best-qualified author. None of the students qualifies, so Dr. Liu as a
+  coauthor would be the nominee. A paper rejected, or withdrawn after its reviews, faces a one-year wait
+  (KDD 2027 FAQ and track calls). In the research track a Resubmit decision may go to the next cycle as
+  a revision. The datasets and benchmarks track has no Resubmit decision. KDD forbids overlapping review
+  at another venue (KDD 2027 FAQ), and in 2026 its May 16 decision came after the NeurIPS deadlines
+  (abstracts May 4, papers May 6, neurips.cc 2026 Dates). So a February KDD paper cannot go to NeurIPS
+  that May unless it is withdrawn when the reviews arrive (April 4 in 2026).
+- **Closest-work check** (a read-only research agent, then the literature reviewer below).
+  Yousef et al., Life Science Alliance 10(2) e202603861, DOI 10.26508/lsa.202603861 (scClustBench):
+  label-free reproducibility picks k*, seven configurations ranked within each dataset, unreachable
+  counts masked, the largest count within 0.01 of the best kept because the smallest is biased coarse
+  (the choice moves k* in 5 of 10 external runs), k* often below the labeled count, and with each pick
+  the near-best counts, the smallest beside the largest and a flag at the top of the sweep, which are
+  close to our three warning signs. Su et al., scBOA, Nature Communications 2026, DOI
+  10.1038/s41467-026-78718-z: a Bayesian optimizer compared with 14 other strategies on Leiden (ten
+  label-free selectors with chooseR among them, one selector that uses target labels, Scanpy defaults,
+  and Optuna-TPE and random search as search controls). Rankings change with dataset, metric and
+  reference hierarchy. On heart data, 45 fine instead of 7 broad labels changed which annotation output
+  scored best. scICE (Kim et al., Nature Communications 16:6031, 2025) keeps counts whose labels agree
+  across runs. CLUBench (arXiv 2605.29933) and scCluBench (AAAI 2026, DOI 10.1609/aaai.v40i2.37110) tune
+  with labels or keep defaults. Wu and Wu 2020 (Genome Biology 21:123): hierarchy-aware scores narrow
+  method gaps, no reversal claimed. Simpson et al. 2026 (Stat. Anal. Data Min. 19(1) e70061) warn that
+  benchmarks of indices are biased by the range of counts in the candidate set. Outside biology,
+  label-free selectors are judged as tools (Poulakis et al., ACM TKDD 2024, Singh et al. arXiv
+  2407.11286, Ohl and Lindsten UAI 2025, Leeney and McConville arXiv 2402.07845). No 2024 to 2026 paper
+  found that shows a ranking flip from the candidate grid. Visser and Datta (Statistics in Medicine
+  2025, already in the course paper) rank methods with stability and internal measures and find that
+  these disagree on the best count and on the winning pipeline. Consequences: the course paper's
+  sentence "None of these studies ranks clustering methods under one selection rule when their settings
+  can reach different sets of cluster counts" is too broad and gets narrowed in the arXiv version, label
+  level is scored as a check rather than a protocol factor, and the new part is a test of the warning
+  signs fixed in advance. Szmigiel et al.'s v2 (bioRxiv, May 2026) could not be read (HTTP 403) and is
+  on Laraib's list.
+- **Six-lens review of the plan, email and team note** (`wf_e7275d17-9f4`, read-only, 10 agents:
+  reader, numbers, literature, venues, senior reviewer, code, with skeptics on the factual findings).
+  Fixed from it:
+  - The first plan (`1b7a3cd`, public) said "0.403 is the most any 4-group partition can reach". Wrong.
+    0.403 is the ARI of the four-lineage merge itself against the 7 PBMC14K populations, and the best of
+    the 350 merges into 4 groups reaches 0.634 (recomputed by two agents from
+    `data/processed/paper_pbmc14k.h5ad`). The plan now says the pick is the lineage partition.
+  - `src/scminer_clust` has 1,476 lines, not about 1,850, and only about 300 carry over to other data
+    (stability score, readings, count matching). Counts are capped at 2 to 20 in `grids.py`,
+    `selection.py` and both runners. HDBSCAN's noise label would count as one cluster. The scminer env
+    has no torchvision, transformers, sentence-transformers or open_clip.
+  - Allen is not where we found the effect (the rule never ran there). The coarser PBMC14K and Zeisel
+    levels are our Cell Ontology grouping, so "no biological interpretation is needed" was too strong.
+  - The 83 s PBMC14K time is Leiden and k-means together. The exactness check covered 10 subsamples,
+    not 500, and the reuse rule also needs no tie at position K. Floor-pick numbers are under chooseR's
+    reading.
+  - The question was split into protocol (reachable counts, reading, budget) and scoring (label
+    level). The go or no-go now has five checkable conditions, the timeline has an abstract row and only
+    Utshab writes code, and the plan of record became NeurIPS in May with KDD as an option.
+- **Warning-sign recheck** (P-13, `scripts/publication/pilot_warning_signs.py`, writes
+  `results/publication/warning_signs_v1.csv` and `.json`). It first rebuilds the course paper's numbers
+  from `results/v1/picks` and `results/v1/curves` with `label_free_signals` from
+  `scripts/a4_protocol_v1.py` (189 runs, 29 disagreements, 0.471 and 0.088, keys `L.runs`, `L.gap`,
+  `L.disagree.*`, `L.agree.arigap` in `latex/numbers_a4.tex`). Then the loss of each pick against the
+  best candidate in its matched grid (seeds 3 to 9, 25 subsamples, scorer S0). Under chooseR's reading:
+  disagreeing readings 0.183 against 0.184 (no signal), floor picks 0.293 against 0.145, any sign
+  0.252 against 0.135 with AUC 0.632 for a loss of 0.2 or more. Under the plain maximum: disagreeing
+  0.620 against 0.248, floor 0.381 against 0.208, any sign AUC 0.711. 23 of the 29 disagreements are
+  MICA's, 12 on Pollen, 7 on Chung and 7 on Yan. Exploratory, looked at after the course paper.
+  Resampling whole datasets (2,000 draws, seed 0): any sign 0.632 (95 percent interval 0.442 to 0.809)
+  under chooseR's reading, 0.711 (0.567 to 0.866) under the plain maximum, 0.685 (0.543 to 0.820)
+  with both pooled. The floor sign carries it (0.638, 0.482 to 0.778, under chooseR's reading).
+  If the true area were 0.632, an interval above 0.5 would come with probability 0.28 at 9 datasets,
+  0.54 at 20, 0.71 at 30 and 0.83 at 40 (normal approximation from the bootstrap spread). Ranking
+  circularity: of the 189 pairs of methods within a dataset and seed, the 53 that include a method
+  whose readings disagree changed winner between the readings in 37 (0.698), the other 136 in 32
+  (0.235), by construction.
+- **Second-round check** (`wf_5ecf980b-b23`, read-only, 3 agents: fixes applied, consistency, senior
+  second pass). Fixed from it: the question now asks whether label-free signs flag poor picks (the
+  testable part), with ranking changes as the framing measurement. The test has a weak-support band,
+  names its readings in protocol v2, a power estimate (about 40 independent datasets per domain), a
+  ranking test that never scores a sign against the variant it is built from, and controls that expect
+  disagreeing readings on two-level mixtures. Yousef et al. compare configurations at one shared count
+  chosen by Louvain reproducibility across embeddings, so the plan no longer calls their design our
+  matched design. Novelty is stated as "we found no study", pending Laraib's reading. Compute may be
+  the limit once the number of draws is set. Zeisel's two coarsest levels were both declared after a
+  look. The email now names NeurIPS as the plan, lists the extra KDD work and says why the question
+  matters. P-4's distance-reuse measurement waits with P-7.
+- **Plan revised** (`docs/publication_plan.md`, P-2): the question, what is known, how ours differs,
+  four contributions with the test of the warning signs as the new part and its thresholds proposed for
+  Dr. Liu to challenge, datasets chosen for the question (synthetic, CIFAR-100, Web of Science, single
+  cell), the KDD facts, timeline and go conditions, and NeurIPS as plan of record.
+- **Drafts not in the repo** (plain text, session scratchpad): the second reply to Dr. Liu (asks to
+  meet next week, explains KDD's reviewer rule and offers NeurIPS if he would rather not take it on,
+  promises the arXiv manuscript by Dec 11) and a note to Laraib and Rhea (their weekly hours until Feb
+  8 and their pieces by Sunday, Dec 6, and whether they know a biologist who could check the coarser
+  label levels). Nothing goes to Dr. Liu before they answer.
+- WORKPLAN: P-1 `[~]`, P-2, P-4 to P-8, P-10 and P-11 revised, P-12 added, P-13 added and done. M10
+  row rewritten. The repo is public, so the plan and the label levels are visible to anyone.
+- Pending: a read by hand of Szmigiel et al.'s v2 (Laraib, P-6), the arXiv revision (P-10, due Dec
+  11), and a rescoring of the warning-sign pilot at every label level once Rhea confirms the levels
+  (P-9). Memory updated for the one-paper-first plan.
 
 ## 2026-12-04, Utshab (toward a publication: reply drafted, plan, two pilots, label levels)
 
