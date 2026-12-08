@@ -29,10 +29,39 @@ Sources are the data's own authors or the Cell Ontology (CL), never our clusteri
 | Dataset | Levels (number of groups) | Source | Notes |
 |---|---|---|---|
 | PBMC14K | 7 sorted populations, 5, 4, 2 | Sorted populations (Zheng et al. 2017) and CL lineages | 5 = CD4 T (CD4TN, CD4Treg, CD4TCM), CD8 T (CD8TN), NK, B, monocyte. 4 = T (all CD4 and CD8), NK, B, monocyte. 2 = lymphoid (T, NK, B), myeloid (monocyte). The T+NK grouping is not used |
-| Usoskin | 4, 8, 11 | Authors (Usoskin et al. 2015): `TrueLabel_4group` and `TrueLabel_8group` in the Zenodo file, Level 3 in `data/processed/usoskin.h5ad` | Strictly nested. The benchmark uses the 4 groups. Joined by cell ID |
-| Zeisel | 7 and 47 (author), 3 and 2 (declared after the look) | Authors (Zeisel et al. 2015): level1class (7, as released) and level2class (47) from `data/raw/zeisel/column_data.h5`, and CL for 3 and 2 | 47: the 184 cells with subclass "(none)" are left out of level-2 scores only. 3 = neurons (interneurons, pyramidal SS, pyramidal CA1), glia (oligodendrocytes, astrocytes-ependymal, microglia), vascular (endothelial-mural). 2 = neurons against the rest |
-| Allen | 34 classes, 338 subclasses, 2 | Atlas taxonomy (Yao et al. 2023) | 2 = neuronal (classes 01 to 29) against non-neuronal (30 to 34). Supertype and cluster are left out (most groups under 10 cells in the 100,000-cell sample). No stability-rule runs exist on Allen, so only fixed-setting partitions are rescored. AMI reported beside ARI |
-| Yan, Goolam, Buettner, Pollen, Chung, Kolodziejczyk, Klein | flat | | Stages, time points, cell-cycle phases, culture conditions or sample sources, not a cell-type tree. Pollen's codes are anonymized. Chung's patients and Kolodziejczyk's batches are technical or clinical, not finer cell types |
+| Usoskin | 4, 8, 11 | Authors (Usoskin et al. 2015): `TrueLabel_4group` and `TrueLabel_8group` in the Zenodo file, Level 3 in `data/processed/usoskin.h5ad` | 4 = NF (neurofilament: large myelinated touch and proprioception neurons), NP (non-peptidergic nociceptors), PEP (peptidergic nociceptors), TH (tyrosine hydroxylase). 11 = the paper's subtypes NF1 to NF5, NP1 to NP3, PEP1 and PEP2, TH. Which subtypes the 8 groups merge is read from the file. Strictly nested (to be checked, see below). The benchmark uses the 4 groups. Joined by cell ID |
+| Zeisel | 7 and 47 (author), 3 and 2 (declared after the look) | Authors (Zeisel et al. 2015): level1class (7, as released) and level2class (47) from `data/raw/zeisel/column_data.h5`, and CL for 3 and 2 | 7 = interneurons, pyramidal SS, pyramidal CA1, oligodendrocytes, astrocytes-ependymal, microglia, endothelial-mural. 47: the 184 cells with subclass "(none)" are left out of level-2 scores only. 3 = neurons (interneurons, pyramidal SS, pyramidal CA1), glia (oligodendrocytes, astrocytes-ependymal, microglia), vascular (endothelial-mural). 2 = neurons against the rest |
+| Allen | 34 classes, 338 subclasses, 3, 2 | Atlas taxonomy (Yao et al. 2023), and CL for 3 | 3 = neurons (classes 01 to 29), glia (30 Astro-Epen, 31 OPC-Oligo, 32 OEC, 34 Immune), vascular (33 Vascular), matching Zeisel's 3, which also puts microglia with glia. 2 = neuronal (classes 01 to 29) against non-neuronal (30 to 34). No Zeisel-style 7: Allen's neuron classes are by region and transmitter across the whole brain, so interneuron, pyramidal SS and pyramidal CA1 could only be our own merge. Supertype and cluster are left out (most groups under 10 cells in the 100,000-cell sample). No stability-rule runs exist on Allen, so only fixed-setting partitions are rescored. AMI reported beside ARI |
+| Yan, Goolam, Buettner, Pollen, Chung, Kolodziejczyk, Klein | flat | | Stages, time points, cell-cycle phases, culture conditions or sample sources, not a cell-type tree. Pollen's codes are anonymized. Chung's patients and Kolodziejczyk's batches are not finer cell types; whether clusters follow them is a separate question (see Second axis) |
+
+## Checks before the rescoring script
+
+Metadata only; no partition is scored.
+- Usoskin: every 11-subtype label maps to exactly one 8-group label, and every 8-group label to exactly
+  one 4-group label. Every cell matches by ID between the Zenodo file and `data/processed/usoskin.h5ad`,
+  with none dropped.
+- Allen: class numbers and names in `cell_metadata_with_cluster_annotation.csv` match the 3 and 2
+  definitions above.
+- Chung, Kolodziejczyk, Goolam: patient, batch and embryo identity are present in the metadata (for
+  Chung, possibly encoded in the cell IDs).
+
+## Second axis: patient, batch and embryo (exploratory)
+
+A separate question from the label levels: when a pick splits a reference label, does the split follow
+a non-cell-type axis? Post hoc relative to protocol v1, reported as exploratory.
+
+| Dataset | Axis | Notes |
+|---|---|---|
+| Chung | Patient | In tumour data, cancer cells often group by patient while immune cells mix, so a patient split is partly biological (inter-tumour differences), not only technical |
+| Kolodziejczyk | Batch | Batches sit inside culture conditions, so a split of one condition by batch is a technical signal |
+| Goolam | Embryo | Only if embryo identity is in the metadata |
+
+Pollen (anonymized codes), Buettner, Yan and Klein are left out: no second axis is available.
+
+Metric: within each reference label that spans at least two axis values, AMI between the pick's clusters
+and the axis, averaged over labels weighted by their cell counts. A plain ARI against the axis is not
+used, since patient and cell type overlap. Threshold for calling a split axis-driven: to be fixed here
+before any partition is scored against an axis.
 
 ## What is computed
 
