@@ -5,7 +5,7 @@ Utshab adds an entry at the end of each working session. Laraib and Rhea add a l
 
 ## Where we stand
 
-Updated: 2026-12-05 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
+Updated: 2026-12-09 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
 
 | Milestone | Due | Tasks done | Percent | State |
 |-----------|-----|------------|---------|-------|
@@ -19,15 +19,81 @@ Updated: 2026-12-05 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 | M8 full research paper draft | Nov 30 | 6 of 8 | 75% | Submitted Nov 30 at `1b66831`, title "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings". The Allen run (U-46) and the checks split (U-47) done Nov 19. Rhea's number check (R-7), provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) done. Left: U-24's last hand-typed numbers, and Laraib's proofread (L-8), which never arrived |
 | M9 final presentations | Dec 2 and Dec 9 | 1 of 2 | 50% | Talk given Dec 2 from the team's PowerPoint (U-49), 24 slides, Laraib and Rhea 1 to 15, Utshab 16 to 23. The deck is in Utshab's cloud storage. The instructor's three questions for the talk were not discussed there, so the Dec 4 reply answers them in writing. Left: the slide outline (R-6), to be dropped or closed at the next meeting |
 | M10 toward a publication (after the course) | 2027 | 3 of 13 | 23% | Added Dec 4 (P-1 to P-13 in `WORKPLAN.md`, not in the totals below). The first reply went out Dec 4 and Dr. Liu answered the same evening: one strong paper first, the question before more experiments, and check whether KDD in February is realistic. Plan revised and reviewed (`docs/publication_plan.md`), not sent yet. Plan of record NeurIPS in May, KDD only if the Jan 8 check passes. Budget pilot (P-3) and warning-sign recheck (P-13) done, neighbor-list reuse pilot done (P-4 in part), label levels waiting for Rhea (P-9) |
+| M11 final course submission | Dec 13 | 0 of 3 | 0% | Added Dec 9 (U-50, L-10, R-11). Paper edits made and reviewed Dec 9, numbers rebuild unchanged, tectonic build clean (24 pages). Left: commit and tag `final-submitted`, Overleaf upload and compile, Laraib's and Rhea's checks by Dec 12, Canvas |
 | Every week: notes, plan and progress updates | weekly | | | L-7, R-3 and R-8. No minutes are in `docs/minutes/` yet |
 
-Overall: 49 of 65 tasks finished, not counting the three that repeat every week (68 in all). The counts above are read off the status markers in `WORKPLAN.md`.
+Overall: 49 of 68 tasks finished, not counting the three that repeat every week (71 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
 Overleaf: holds `1b66831`. Utshab confirmed on Dec 5 that the submitted title is "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings", the title change in `1b66831`. After each upload, put the commit uploaded here.
 
-Next three things (Dec 5): Laraib and Rhea answer the team note by Sunday, Dec 6. Then Utshab emails Dr. Liu the second reply with `docs/publication_plan.md` attached, and the question is settled by email, with no meeting (P-2). The revised arXiv manuscript, with Dr. Liu as an author if he agrees, goes to him by Dec 11 (P-10).
+Next three things (Dec 9): Utshab uploads the 8 changed files to Overleaf and compiles. Laraib and Rhea run the rebuild and read the PDF by Dec 12 (L-10, R-11). Utshab submits on Canvas by Dec 13, 11:59 PM CT, then sends Dr. Liu the final PDF as the arXiv candidate (P-10). The Dec 18 summary (P-14) and Rhea's PR #7 come after.
 
 ---
+
+## 2026-12-09, Utshab (final course version: edits, two reviews, Dr. Liu's Dec 9 letter)
+
+- **Inputs.** Dr. Liu's Dec 9 letter and his class post on the final submission are kept private in
+  `scratchpad/instructor_feedback_final.md`. The letter asks for a short summary from all three of us by
+  Dec 18 (P-14), with no new experiments before it, on four points: is the question already studied and
+  why does it matter, what do our findings (not our methods) add, what scope Kleinberg's impossibility
+  theorem suggests (he sent the PDF, kept outside the repo at
+  `../NIPS-2002-an-impossibility-theorem-for-clustering-Paper.pdf`), and Laraib and Rhea reproducing
+  the key results. The post: due Dec 13 on Canvas, graded on research quality, every member must be able
+  to explain the paper, AI output must be reviewed, guidance needs only an acknowledgment. Rhea opened
+  PR #7 (label levels) on Dec 8.
+- **Decisions (Utshab, Dec 9).** Must-fix edits plus Dr. Liu's two questions, a one-sentence AI-use
+  statement, the final version to Dr. Liu on Dec 13 or 14 as the arXiv candidate in place of the Dec 11
+  promise, and Laraib and Rhea check the final version before submission.
+- **Audits** (three read-only agents): the paper against the grading criteria, the reproducibility
+  package, and Rhea's PR against the data. A design agent drafted the edits.
+- **Paper edits** (`latex/`, U-50):
+  - Related work: Yousef et al. 2026, scBOA (Su et al. 2026), CLUBench, scCluBench and Wu and Wu 2020
+    cited, and the "None of these studies" sentence narrowed. Six bib entries checked against Crossref
+    and OpenAlex (Kleinberg NIPS 15, pp. 463 to 470, scBOA article 11995). All DOIs resolve.
+  - Warning signs: abstract, introduction, the Discussion paragraph (now "Spotting an undetermined
+    choice"), conclusion and `tables/checks.tex` now say that disagreeing readings show the tie-break
+    sets the count, not which pick is poor. Loss figures from P-13 (`results/publication/warning_signs_v1.json`):
+    chooseR's reading 0.183 against 0.184 (disagree), plain maximum 0.620 against 0.248, floor picks
+    0.293 against 0.145 and 0.381 against 0.208, 12 of 29 disagreements on Pollen. With one dataset left
+    out, the chooseR disagree gap runs from -0.085 (without Yan) to 0.103 (without Pollen), the
+    plain-maximum gap 0.29 to 0.41, the floor gaps 0.089 to 0.175 and 0.147 to 0.198
+    (`leave_one_dataset_out`, added to `scripts/publication/pilot_warning_signs.py` today).
+  - New Discussion paragraph "Scope and fairness": Kleinberg, the objective (recovery of the reference
+    labels by ARI, AMI as a check, one rule family), matching counts needed but not enough (Leiden 0.420
+    to 0.481 around MICA's 0.452, `\V{variants.*}`), equal subsamples not equal compute (PBMC14K 25 MICA
+    subsamples about 100 for Leiden and k-means, 2.37 h against 2.31 h from
+    `results/publication/budget_times.csv`, tie 0.395 against 0.397 under either budget).
+  - Acknowledgment thanking Dr. Liu, with the AI-use statement. Author contributions: Rhea "checked every number in the November draft", since the Dec 9 numbers are new
+    and R-11 asks her to check them. Appendix: three conda environments,
+    and a provenance row for the Dec 4 analyses. Code and data names the tag `final-submitted`.
+  - Hand-typed numbers listed in `docs/r7_number_check_paper.md` and `latex/README.md`.
+- **Reproducibility.** `README.md` has a new section "Reproduce the main results" (hardware, environments,
+  data, seeds, a per-table table of commands and times) and the rebuild block now includes
+  `make_tables.py` and both pilots. `scripts/setup/setup_envs.sh` checks out MICA 54fae81.
+- **Reviews.** `wf_ae1ffc2b-fd5` (3 lenses, 3 skeptics): confirmed fixes applied, among them the
+  Kleinberg sentence (it had merged his two distinctions and treated Leiden's resolution as a length
+  scale), Yousef's count per embedding family and "5 of 10 accepted" runs, the scCluBench sentence, the
+  leave-one-out caveat, the AI statement (it understated what the AI did), a Yousef author initial, the
+  README's GPU line and the missing 100,000-cell pilot step for Table VII. Two findings were refuted
+  (the Yousef figures hold, and citing 2026 is right). `wf_608ca080-fc2` (2 agents) rechecked the re-edited text and found three more: the Kleinberg
+  clause had become circular (now: fixing $k$ limits the range to partitions into $k$ clusters), the
+  scCluBench sentence overstated (they tune unspecified settings without naming a criterion), and Yousef's
+  count is per embedding family (now "at one of these counts", "up to seven"). Also applied: the
+  100,000-cell check (`run.sh all sample100k`, `validate_100k.py`) added to the Table VII steps, the
+  Scope-and-fairness typed claims listed, and the appendix provenance row dated for the leave-one-out
+  check (Dec 10).
+- **Checks.** The whole rebuild (`a4_protocol_v1.py --tables`, the report scripts, `make_tables.py`, both
+  pilots) leaves every generated file unchanged except the pilot JSON, which gained the leave-one-out
+  section. Tectonic build: 24 pages (23 on Nov 30), no undefined references, citations or `??`, two
+  overfull boxes, both already there on Nov 30. Lint clean, abstract 279 words, 23 tests pass,
+  `code_matches_tag` True. `overleaf_package.py --since 1b66831` lists 8 files.
+- **Drafts, not in the repo:** a team note for Laraib and Rhea (the rebuild and the PDF by Dec 12), the
+  note sending Dr. Liu the final PDF (Dec 13 or 14), and review comments on PR #7 for Utshab to post
+  (the Allen 3-group level does not fit cleanly: Immune includes BAM, DC and lymphoid cells, Vascular
+  includes VLMC and ABC, Astro-Epen includes CHOR. Also two semicolons, 338 against 329 subclasses,
+  criterion 4 cannot apply to Allen, the status line, and second-axis details).
+- Pending: commit, tag `final-submitted` and push, Overleaf upload, L-10 and R-11, Canvas, the note to
+  Dr. Liu, P-14 by Dec 18, PR #7 after Dec 13.
 
 ## 2026-12-05, Utshab (decisions on the second reply)
 

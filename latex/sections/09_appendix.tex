@@ -215,10 +215,11 @@ and the same $k$-means partition (\url{results/large_scale_sample100k/validation
 writes to \url{results/large_scale}, and \texttt{scripts/setup/download\_allen.sh} fetches the raw files from
 the atlas's public bucket.
 
-\textbf{Software.} Two conda environments, both pinned in \texttt{envs/}. The analysis
+\textbf{Software.} Three conda environments, each with a lock file in \texttt{envs/}. The analysis
 environment has Python 3.11, Scanpy 1.11.5 and scikit-learn. The second reproduces the
 authors' published environment, Python 3.9.2 with MICA 1.0.0 and scikit-learn 0.24.1, and
-is used whenever MICA's own code runs. MICA is the released version at commit
+is used whenever MICA's own code runs. The third has R and the packages chooseR's scoring step calls, and
+runs chooseR's own code. MICA is the released version at commit
 \texttt{54fae81}. Our own implementation of both distance forms agrees with the authors' code to within
 $10^{-6}$ on Zeisel, where a test enforces it, and within $10^{-4}$ on the other inputs we compared. The label-free runs use it, with our own multidimensional scaling and scikit-learn's $k$-means at 50 starts in small-data mode, because the released code offers no entry point for rerunning on subsamples. On PBMC14K only node2vec and Louvain go through MICA's code.
 
@@ -314,6 +315,7 @@ Protocol v1: criteria, $k$-means, chooseR's code, scorers & Tables~\ref{tab:crit
 Exploratory under protocol v1: setting per count, per-dataset analysis, number of subsamples, interval & Sections~\ref{sec:confirm}, \ref{sec:variants}, \ref{sec:chooser}, Table~\ref{tab:decomp} & code Nov 12, analyses chosen after the results & Nov 13 & code yes, choice of analysis no & as protocol v1 \\
 Label-free warning signs and the checks & Table~\ref{tab:checks}, Fig.~\ref{fig:curve} & Nov 19, after the results & Nov 19 & no, chosen after the results & as protocol v1, seeds 3 to 9 \\
 Allen atlas, 10x~v3 cells (labels fix $k$ and the resolution) & Table~\ref{tab:large} & Nov 19 & Nov 19 & yes: the pipeline was committed before the full run & $k$-means and Leiden 0 to 2, MICA one sample \\
+Loss of each pick, and equal-time subsample budgets & Section~\ref{sec:discussion} & Dec 4, after the results. Leave one dataset out Dec 10 & Dec 4 and Dec 10 & no, chosen after the results & as protocol v1, seeds 3 to 9, PBMC14K 0 to 4 \\
 \bottomrule
 \end{tabular}
 \end{table*}

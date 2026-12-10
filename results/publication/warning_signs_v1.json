@@ -449,6 +449,124 @@
    }
   }
  },
+ "leave_one_dataset_out": {
+  "finest_stable": {
+   "flat": {
+    "all": 0.036,
+    "without_buettner": 0.021,
+    "without_chung": 0.071,
+    "without_goolam": 0.033,
+    "without_klein": 0.063,
+    "without_kolodziejczyk": 0.019,
+    "without_pollen": 0.133,
+    "without_usoskin": 0.028,
+    "without_yan": -0.092,
+    "without_zeisel": 0.039,
+    "min": -0.092,
+    "max": 0.133
+   },
+   "disagree": {
+    "all": -0.001,
+    "without_buettner": -0.018,
+    "without_chung": 0.024,
+    "without_goolam": -0.02,
+    "without_klein": 0.028,
+    "without_kolodziejczyk": -0.019,
+    "without_pollen": 0.103,
+    "without_usoskin": -0.01,
+    "without_yan": -0.085,
+    "without_zeisel": 0.01,
+    "min": -0.085,
+    "max": 0.103
+   },
+   "floor": {
+    "all": 0.148,
+    "without_buettner": 0.175,
+    "without_chung": 0.163,
+    "without_goolam": 0.174,
+    "without_klein": 0.089,
+    "without_kolodziejczyk": 0.133,
+    "without_pollen": 0.153,
+    "without_usoskin": 0.137,
+    "without_yan": 0.159,
+    "without_zeisel": 0.132,
+    "min": 0.089,
+    "max": 0.175
+   },
+   "any": {
+    "all": 0.117,
+    "without_buettner": 0.119,
+    "without_chung": 0.148,
+    "without_goolam": 0.13,
+    "without_klein": 0.072,
+    "without_kolodziejczyk": 0.1,
+    "without_pollen": 0.172,
+    "without_usoskin": 0.099,
+    "without_yan": 0.095,
+    "without_zeisel": 0.107,
+    "min": 0.072,
+    "max": 0.172
+   }
+  },
+  "plain_maximum": {
+   "flat": {
+    "all": 0.453,
+    "without_buettner": 0.44,
+    "without_chung": 0.528,
+    "without_goolam": 0.424,
+    "without_klein": 0.469,
+    "without_kolodziejczyk": 0.436,
+    "without_pollen": 0.371,
+    "without_usoskin": 0.436,
+    "without_yan": 0.502,
+    "without_zeisel": 0.456,
+    "min": 0.371,
+    "max": 0.528
+   },
+   "disagree": {
+    "all": 0.372,
+    "without_buettner": 0.36,
+    "without_chung": 0.409,
+    "without_goolam": 0.381,
+    "without_klein": 0.39,
+    "without_kolodziejczyk": 0.356,
+    "without_pollen": 0.29,
+    "without_usoskin": 0.355,
+    "without_yan": 0.381,
+    "without_zeisel": 0.389,
+    "min": 0.29,
+    "max": 0.409
+   },
+   "floor": {
+    "all": 0.173,
+    "without_buettner": 0.19,
+    "without_chung": 0.198,
+    "without_goolam": 0.165,
+    "without_klein": 0.176,
+    "without_kolodziejczyk": 0.178,
+    "without_pollen": 0.181,
+    "without_usoskin": 0.147,
+    "without_yan": 0.16,
+    "without_zeisel": 0.173,
+    "min": 0.147,
+    "max": 0.198
+   },
+   "any": {
+    "all": 0.206,
+    "without_buettner": 0.221,
+    "without_chung": 0.243,
+    "without_goolam": 0.204,
+    "without_klein": 0.209,
+    "without_kolodziejczyk": 0.211,
+    "without_pollen": 0.187,
+    "without_usoskin": 0.181,
+    "without_yan": 0.194,
+    "without_zeisel": 0.207,
+    "min": 0.181,
+    "max": 0.243
+   }
+  }
+ },
  "ranking_circularity": {
   "pairs": 189,
   "flagged": 53,

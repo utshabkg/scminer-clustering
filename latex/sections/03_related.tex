@@ -28,8 +28,15 @@ stability becomes trivial when the perturbation is too small to change the resul
 \cite{vonLuxburg2010Stability}, and consensus clustering finds stable clusters in data that have none
 \cite{Senbabaoglu2014Critical}. Haslbeck and Wulff \cite{Haslbeck2020Corrected} show that instability
 depends on the number of clusters itself, so what a stability rule picks depends on which values of $k$
-it is allowed to see. None of these studies ranks clustering methods under one selection rule when
-their settings can reach different sets of cluster counts, as Leiden's resolution and MICA's $k$ do in this paper.
+it is allowed to see. Yousef et al. \cite{yousef2026labelfree} come closest. They choose a count for each
+dataset and embedding family by how well clusters reproduce across retrained or perturbed embeddings, set
+aside the counts a configuration cannot reach, and rank up to seven configurations within each dataset at one of these counts. Among counts within 0.01 of the best they keep the largest, because the smallest is biased toward
+coarse partitions, and taking the smallest instead would have changed the count in 5 of their 10 accepted
+external runs. With each choice they report the near-best counts and
+flag a choice at the top of the sweep, but they do not test whether these flags predict a poor choice. No
+study we know of lets one rule choose each method's own setting and asks how the ranking across datasets
+changes when the methods' settings reach different cluster counts, as Leiden's resolution and MICA's $k$
+do in this paper.
 
 \textbf{How tuning changes rankings.} Outside clustering, benchmark rankings of machine learning
 methods are known to depend on how each method is tuned. Melis et al. \cite{melis2018state} found that
@@ -40,10 +47,11 @@ winners that hold only for some tuning budgets. Bouthillier et al. \cite{bouthil
 found that the tuning procedure adds as much variance as weight initialization, and that the range and
 step of a tuning grid are an arbitrary source of that variance. For clustering, Mishra et al. \cite{mishra2022evaluative} rank methods by the
 best ARI reached after a given number of tuning trials and find that the winner depends on how much
-tuning each method gets. Ullmann et al. \cite{ullmann2023overoptimistic} show that tuning against known
+tuning each method gets. CLUBench \cite{xiao2026clubench} runs 24 algorithms on 131 datasets at their
+defaults and after tuning each with the labels, and tuning moves spectral clustering to first. Ullmann et al. \cite{ullmann2023overoptimistic} show that tuning against known
 labels inflates a new method's apparent advantage. The white paper of Van Mechelen et al.
 \cite{vanmechelen2023white} asks that a benchmark give every method the same information and an equally
-fair choice of tuning parameters, and that it report every value tried. Apart from the white paper, these studies either choose settings with labels or study tasks other than clustering. None asks how a label-free selection rule changes a clustering
+fair choice of tuning parameters, and that it report every value tried. Apart from the white paper, these studies choose settings with labels or by default, or study tasks other than clustering. None asks how a label-free selection rule changes a clustering
 ranking.
 
 \textbf{Settings in single-cell clustering benchmarks.} On cells, the cluster count dominates the score.
@@ -55,6 +63,14 @@ with a silhouette heuristic reorders dimensionality reduction methods, though th
 given the true $k$. Freytag et al. \cite{freytag2018comparison} ran every tool at its defaults, so most chose $k$ by their own rule,
 which mixes the algorithm with its selection rule, and Visser and Datta \cite{visser2025integrating}
 found that stability and internal measures disagree on the best count and on the winning pipeline.
+scBOA \cite{su2026scboa} compares a Bayesian optimizer with 14 other ways of setting Leiden, ten of them
+label-free selectors such as chooseR, and finds that their ranking changes with the dataset, the metric
+and the level of the reference labels. It ranks ways of choosing a setting for one method, while we rank
+methods under one way of choosing. scCluBench \cite{xu2026scclubench} takes each method's settings from
+its original publication, gives several methods the number of clusters from the labels, and runs Leiden
+and Louvain at one fixed resolution. Only a few methods, such as DESC, pick their own count. Where a publication gives no
+setting, the authors tune one without naming a criterion, and no stated label-free rule chooses among
+settings.
 Szmigiel et al. \cite{szmigiel2025benchmarking} show that a benchmark can over- or underestimate the
 performance of Leiden and Louvain depending on how their settings are explored, and they argue that
 benchmarks should not rely on software defaults. Changing how settings are chosen does not always change the ranking,

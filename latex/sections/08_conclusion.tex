@@ -17,10 +17,14 @@ The answer to our question is therefore practical. A comparison of clustering me
 selection should report the cluster counts each method can reach and match them, report the setting
 behind each count, and report the count each method chose. A user facing unlabeled data can check whether
 the scores are flat, whether the two readings agree, whether the pick sits at the smallest count offered, and
-whether the choice survives another draw and another implementation of the rule. Whoever builds a
+whether the choice survives another draw and another implementation of the rule. These checks show when
+the data leave the count to the tie-break. They do not show which pick is right. In exploratory checks made after the
+protocol, picks at the smallest count offered fell further below the best candidate under both readings.
+Picks where the readings disagreed did so under the plain maximum, and under chooseR's reading the result
+turned on single datasets. Whoever builds a
 benchmark should also check, with the labels, that the ranking holds under both readings, across draws,
 across implementations, with another setting standing for each count, and without each dataset. Where a check fails, the comparison shows at most a lead
-under that rule on those datasets.
+in recovering the reference labels under that rule on those datasets.
 
 Three things remain open. Drawing pools of 150 and 300 cells from Zeisel and PBMC14K would test whether
 MICA's flat scores come from small samples or from the datasets. Rules of another family, such as
@@ -30,11 +34,18 @@ Allen atlas at subsample sizes all three methods can afford.
 \section*{Author contributions}
 Utshab Kumar Ghosh designed and ran the experiments, wrote the code, and wrote the methods, design,
 results and discussion. Laraib Khan wrote the introduction and related work and checked that the discussion
-follows from the results. Rhea Eckman checked every number against the saved results and kept the
-provenance and seed records.
+follows from the results. Rhea Eckman checked every number in the November draft against the saved results and kept
+the provenance and seed records.
 
 \section*{Code and data}
 The code, the saved results of every run, the tagged protocol and the scripts that rebuild every table and
-figure are at \url{https://github.com/utshabkg/scminer-clustering} (Appendix~\ref{app:repro}). The ten
+figure are at \url{https://github.com/utshabkg/scminer-clustering}, tag \texttt{final-submitted}
+(Appendix~\ref{app:repro}). The README's section ``Reproduce the main results'' lists the commands, seeds,
+run times and hardware. The ten
 benchmark inputs are the scMINER authors' release, \url{https://doi.org/10.5281/zenodo.15040179}, and the
 Allen atlas is public \cite{yao2023allen}.
+
+\section*{Acknowledgment}
+We thank Dr.~Jian Liu for feedback on this project throughout the course. We used AI assistants (Claude,
+Anthropic) to write and run code, search the literature, draft and edit the text, and check numbers against
+the saved results. The authors reviewed this work and are responsible for the paper.

@@ -35,6 +35,13 @@ this list when that happens.
   `docs/r7_number_check_paper.md` says which of them moved into `\V{}` by Nov 26 and which are still typed. The
   Assignment 3 column of Table II is no longer typed. `scripts/a4_protocol_v1.py` writes it from
   `results/a3_matched_numbers.json`, and the text quotes the same values through the `A3.*` keys.
+- The loss figures in the Discussion's "Spotting an undetermined choice" paragraph (0.183, 0.184, 0.620,
+  0.248, 0.293, 0.145, 0.381, 0.208, 0.103, 0.085, 0.29, 0.41, and "12 on Pollen") are typed by hand from
+  `results/publication/warning_signs_v1.json`, written by `scripts/publication/pilot_warning_signs.py`.
+  In "Scope and fairness" the time equivalence comes from `results/publication/budget_times.csv`, the cost of about
+  a second from the `cost.small.*` keys, and the PBMC14K medians that do not move from the `pbmc.S0` and
+  `pbmc.S1` keys. Both were
+  measured after the protocol and are listed in `docs/r7_number_check_paper.md`.
 - A few files in `tables/` and `figures/` are written by scripts but no longer used by the paper:
   `a2_selection.tex`, `a3_matched.tex`, `a3_summary.tex`, `r2_*.tex` (from
   `scripts/tools/make_paper_tables.py`), `a2_neighbor_recall.pdf`, `a3_stability_curve.pdf` (the old

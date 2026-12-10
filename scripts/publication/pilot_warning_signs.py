@@ -18,7 +18,8 @@ It also reports how the disagreements spread over methods and datasets, and the 
 curve of each sign for a loss of 0.2 or more, with a 95 percent interval from resampling whole datasets
 (the picks of one dataset move together). From the same resampling it estimates how many independent
 datasets a domain would need for the interval to clear 0.5 with 80 percent power, if the true area were
-the one seen here. Last, it shows why a ranking test built on the same variant as a sign is circular:
+the one seen here. It also recomputes each sign's gap in loss with one dataset left out at a time, to show whether a pooled
+gap rests on single datasets. Last, it shows why a ranking test built on the same variant as a sign is circular:
 for every pair of methods on one dataset and seed, it counts how often the winner differs between the
 two readings when one of the pair's readings disagree, against the other pairs. Everything here was looked at after the course paper's
 results, so it is exploratory. It only informs the test that protocol v2 fixes in advance.
@@ -129,6 +130,20 @@ def power_table(d, sign, rng):
     return rows
 
 
+def leave_one_out(d, sign):
+    """Gap in mean loss (sign on minus sign off), pooled and with each dataset left out in turn."""
+    def gap(g):
+        on, off = g[g[sign]], g[~g[sign]]
+        return float(on.loss.mean() - off.loss.mean()) if len(on) and len(off) else None
+    out = {"all": round(gap(d), 3)}
+    for ds in sorted(d.ds.unique()):
+        v = gap(d[d.ds != ds])
+        out[f"without_{ds}"] = round(v, 3) if v is not None else None
+    vals = [v for k, v in out.items() if k != "all" and v is not None]
+    out["min"], out["max"] = min(vals), max(vals)
+    return out
+
+
 def ranking_circularity(R):
     """Pairs of methods within one dataset and seed: does the winner differ between the two readings,
     for pairs that include a method whose readings disagree, against the rest?"""
@@ -185,6 +200,8 @@ def main():
                 "auc": round(float(auc_or_none(g.bad.to_numpy(), g[s].to_numpy())), 3),
                 "ci95": [round(float(np.quantile(b, 0.025)), 3), round(float(np.quantile(b, 0.975)), 3)]}
         res["dataset_bootstrap"][reading]["power_any"] = power_table(g, "any", rng)
+    res["leave_one_dataset_out"] = {reading: {s: leave_one_out(g, s) for s in ("flat", "disagree", "floor", "any")}
+                                    for reading, g in d.groupby("reading")}
     res["ranking_circularity"] = ranking_circularity(R)
     OUT.mkdir(parents=True, exist_ok=True)
     d.to_csv(OUT / "warning_signs_v1.csv", index=False)
@@ -199,6 +216,10 @@ def main():
     for reading, r in res["dataset_bootstrap"].items():
         print(f"  {reading}: " + ", ".join(f"{s} {v['auc']} {v['ci95']}" for s, v in r.items() if s != "power_any"))
         print(f"    power_any: {r['power_any']}")
+    print("leave one dataset out (gap in loss, sign on minus off):")
+    for reading, r in res["leave_one_dataset_out"].items():
+        for s_, v in r.items():
+            print(f"  {reading} {s_}: all {v['all']}, range {v['min']} to {v['max']}")
     print("ranking circularity:", res["ranking_circularity"])
 
 

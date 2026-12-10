@@ -24,6 +24,7 @@ case "${1:-}" in
     # pip must be inside the env: MICA's setup.py shells out to `python -m pip`
     # during the build, which fails otherwise.
     [[ -d "$ROOT/external/MICA" ]] || git clone https://github.com/jyyulab/MICA.git "$ROOT/external/MICA"
+    git -C "$ROOT/external/MICA" checkout --quiet 54fae81  # the commit the paper cites
     conda env list | grep -q "^mica-legacy " || conda create -y -n mica-legacy python=3.9.2 pip
     conda activate mica-legacy
     cd "$ROOT/external/MICA"

@@ -46,9 +46,42 @@ benchmark's ranking of methods holds up.
 | Learn the background, with no prior knowledge | [`docs/primer.md`](docs/primer.md) |
 | See what was done, when and by whom | [`PROGRESS.md`](PROGRESS.md) (newest first) and [`WORKPLAN.md`](WORKPLAN.md) |
 
+## Reproduce the main results
+
+The final paper is at the tag `final-submitted`. There are two levels. Rebuilding every table, figure and
+number from the saved results takes a few minutes on a laptop. Rerunning the experiments takes hours to
+days on a workstation.
+
+**Hardware used.** One shared workstation with 60 CPU cores (120 threads) and 754 GB of memory. No job
+used a GPU, and run times can vary because the machine is shared. Each stability job used 8 threads. On
+the Allen atlas the full-data runs and the assignment used 16 threads per process, and MICA's run on the
+sample used 8 workers.
+
+**Environments.** `envs/scminer.yml` (Python 3.11, the analysis), `mica-legacy` built by
+`scripts/setup/setup_envs.sh mica` (the authors' MICA 1.0.0 at commit 54fae81, Python 3.9.2), and
+`envs/chooser-r.yml` (R 4.4, for chooseR's own code at commit 410bdbf, fetched by
+`scripts/fetch_chooser.sh`). Exact versions are in `envs/*.lock.yml`.
+
+**Data.** The ten benchmark inputs are the scMINER authors' release,
+[Zenodo 15040179](https://doi.org/10.5281/zenodo.15040179) (see [Data](#data)). The Allen atlas comes
+from its public bucket through `scripts/setup/download_allen.sh` (about 95 GB). The protocol v1 subsample
+partitions (11 GB) are shared on request.
+
+**Seeds and settings.** The protocol is `docs/protocol_matched_v1.md`, tagged `matched-protocol-v1`. The
+grids are in `src/scminer_clust/grids.py`, and every run writes its settings to a `params.json`.
+
+| Paper item | Command | Seeds | Time |
+|---|---|---|---|
+| Tables II to VI, Figures 1 and 2 (protocol v1) | `scripts/run_protocol_v1.sh small`, `pbmc`, `chooser` and `chooser-pbmc` per seed, then `python scripts/a4_protocol_v1.py --tables` | nine small datasets 0 to 9 (3 to 9 confirmatory), PBMC14K 0 to 4 | about 2 h per seed for the small datasets. PBMC14K per seed: MICA 8 to 10 h, PCA 2 to 2.5 h |
+| Table VII (Allen atlas) | `scripts/setup/download_allen.sh`, then `scripts/assignment2/run_allen_pilot.sh` (makes the 100,000-cell sample and runs MICA and the baselines on it), then `scripts/large_scale/run.sh all sample100k` and `python scripts/large_scale/validate_100k.py` (checks the pipeline on the sample and times the first read from disk), then `scripts/large_scale/run.sh all full`, then `python scripts/large_scale/make_tables.py` | k-means 0 to 2, Leiden 0 to 2, MICA one 100,000-cell sample | 19 min with the files cached, 29 from disk. MICA on the sample 7.1 h |
+| Appendix tables (Assignments 2 and 3) | Assignment 3: the `scripts/run_rules_*.sh` drivers and `scripts/run_rule_mode_size.py`. Assignment 2 reproduction: `scripts/assignment2/run_baselines.py`, `run_mica_job.sh` and `score_all_mica.sh`. Graph comparison: `scripts/graph/`. `scripts/README.md` lists each one. Then the report scripts below | 0 to 2, and as each script's first lines say | as each script's first lines say |
+| Discussion: loss of each pick, equal-time budgets | `python scripts/publication/pilot_warning_signs.py` and `python scripts/publication/pilot_budget.py` | seeds 3 to 9 on the nine small datasets, PBMC14K 0 to 4 | about a minute, from saved results |
+
+The commands for both levels follow.
+
 ## Rebuild every table, figure and number
 
-This takes about a minute and reruns no experiment. The scripts read only the committed files in
+This takes a few minutes and reruns no experiment. The scripts read only the committed files in
 `results/` and `docs/`.
 
 ```bash
@@ -59,6 +92,9 @@ python scripts/a4_protocol_v1.py --tables # protocol v1: Tables II to VI, Figure
 python scripts/a3_report.py               # the Assignment 3 tables in the appendix
 python scripts/a3_matched.py              # the transfer table and the matched-run numbers
 python scripts/assignment2/a2_report.py   # the reproduction table
+python scripts/large_scale/make_tables.py # the Allen table (Table VII) and latex/numbers_large.tex
+python scripts/publication/pilot_warning_signs.py  # the Discussion's loss figures (about a minute)
+python scripts/publication/pilot_budget.py         # the equal-time budget pairing
 pytest -q tests                           # 23 tests, about 10 seconds
 git status                                # nothing should have changed
 ```
@@ -90,7 +126,7 @@ bash scripts/fetch_chooser.sh                # chooseR's R code at commit 410bdb
 conda env create -f envs/chooser-r.yml
 bash scripts/run_protocol_v1.sh small 3      # nine small datasets, one seed (about 2 h)
 bash scripts/run_protocol_v1.sh pbmc 3 full  # PBMC14K, one seed, in four stages: full, then
-bash scripts/run_protocol_v1.sh pbmc 3 mica  #   mica (8 to 10 h) and pca (about 2.5 h),
+bash scripts/run_protocol_v1.sh pbmc 3 mica  #   mica (8 to 10 h) and pca (2 to 2.5 h),
 bash scripts/run_protocol_v1.sh pbmc 3 pca   #   which can run side by side,
 bash scripts/run_protocol_v1.sh pbmc 3 score #   then score
 bash scripts/run_protocol_v1.sh chooser 3    # chooseR's own code on the nine small datasets
@@ -128,3 +164,4 @@ converts them without changing a value. The protocol v1 subsample partitions (11
 | `a3-submitted` | The Assignment 3 submission |
 | `matched-protocol-v1` | Protocol v1, fixed before the confirmatory runs |
 | `a4-submitted` | The Assignment 4 submission |
+| `final-submitted` | The final course submission (Dec 13, 2026) |

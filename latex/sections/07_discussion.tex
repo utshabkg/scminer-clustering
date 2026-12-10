@@ -72,32 +72,61 @@ these datasets, not as evidence that mutual information clusters better in gener
 report the chosen number of clusters beside any score, because a reasonable ARI can come with a count
 far from the number of annotated cell types.
 
-\textbf{Spotting an unreliable choice without labels.} Take MICA on Pollen in the confirmatory runs on
+\textbf{Spotting an undetermined choice without labels.} Take MICA on Pollen in the confirmatory runs on
 matched candidates and suppose the labels were unknown. Two signs are visible before any comparison with labels. The stability
 scores are flat at the top: across the seven runs, a median of \V{L.pollen.mica.share} percent of the settings
 lie within 0.01 of the best, and the tied settings run from \V{L.pollen.mica.tiedlo} to a median of \V{L.pollen.mica.tiedhi} clusters
 (Figure~\ref{fig:curve}, middle). And the two
 readings disagree: chooseR's reading picks \V{L.pollen.mica.kF} clusters and the plain maximum picks
 \V{L.pollen.mica.kM}, the smallest count offered (checks 2, 3 and 4). Either sign says that the data do not determine the count, so the
-tie-break does. The labels confirm the warning. Pollen has \V{L.pollen.mica.truek} cell types, and the two
-picks score a median ARI of \V{L.pollen.mica.ariF} and \V{L.pollen.mica.ariM}. The same signs fire for MICA on
+tie-break does. Neither says which pick is poor. Pollen has \V{L.pollen.mica.truek} cell types, and the two
+picks score a median ARI of \V{L.pollen.mica.ariF} and \V{L.pollen.mica.ariM}. One pick is good and one is
+poor, and only the plain-maximum pick sits at the smallest count offered. The same signs fire for MICA on
 Yan and on Chung, where both picks have a median ARI below 0.5. Across all \V{L.runs} confirmatory runs on matched candidates on the small
-datasets, the readings picked counts \V{L.gap} or more apart in \V{L.disagree.n} runs, and in those runs the
-two picks differed in ARI by \V{L.disagree.arigap} on average, against \V{L.agree.arigap} in the other
-runs. A pick at the smallest count offered is another sign (check 4). Such picks averaged an ARI of
-\V{L.floor.F.ari} under chooseR's reading, against \V{L.interior.F.ari} for picks inside the range. The
+datasets, the readings picked counts \V{L.gap} or more apart in \V{L.disagree.n} runs, \V{L.disagree.mica} of
+them MICA's and 12 on Pollen, and in those runs the two picks differed in ARI by \V{L.disagree.arigap} on
+average, against \V{L.agree.arigap} in the other runs. A gap between two picks does not show that either is
+poor, so after the protocol we measured each pick's loss, the ARI of the best candidate offered minus that
+of the pick. Under chooseR's reading, picks lost 0.183 on average where the readings disagreed and 0.184
+elsewhere, so disagreement did not flag a poor finest-stable pick. That result turns on single datasets.
+Without Pollen the disagreeing picks lost 0.103 more than the rest, and without Yan 0.085 less. Under the
+plain maximum they lost 0.620 against 0.248, and the gap stayed between 0.29 and 0.41 with any one dataset
+left out. A pick at the smallest count offered (check 4) went with a larger loss under both readings,
+0.293 against 0.145 under chooseR's reading and 0.381 against 0.208 under the plain maximum. With nine
+datasets, these comparisons are exploratory. The
 signs are warnings, not guarantees. Leiden on Buettner shows no flat top and its readings agree, yet its
 picks score a median ARI of only \V{L.buettner.leiden.ariF} and \V{L.buettner.leiden.ariM}. Other checks do hint at
 trouble there. Its plain-maximum pick sits at the floor in \V{L.buettner.leiden.floorM} runs (check 4), and
 chooseR's code picks a different count from ours in \V{L.buettner.leiden.impl} (check 6). Passing checks 2
 and 3 is not enough.
 
+\textbf{Scope and fairness.} Kleinberg proved that no clustering function has all three of
+scale-invariance, richness and consistency \cite{kleinberg2002impossibility}. Every method gives up at
+least one, and he suggests telling methods apart by how they resolve this trade-off, not only by how they
+operate. We take from this that a comparison means something only for a stated objective and criterion.
+He also distinguishes methods that fix the number of clusters in advance from those that do not, as MICA's
+$k$ does and Leiden's resolution does not. In his terms, fixing $k$ limits a method's range, the set of partitions it can return over all
+inputs, to partitions into $k$ clusters. On one dataset, the settings offered likewise limit the counts a
+method can reach (check 1). Our objective is recovery of the given reference
+labels, scored by ARI with AMI as a check, with each setting chosen by one family of label-free rules.
+Another objective, such as respecting the hierarchy of cell types \cite{wu2020accounting}, could order the
+methods differently, and we make no claim that one method is better in general. Within this scope,
+matching the counts is needed but not enough. The settings offered for each count move Leiden's mean
+under the plain maximum between \V{variants.M.leiden.min} and \V{variants.M.leiden.max}, on both sides of
+MICA's \V{S0.mid.M.mica} (Section~\ref{sec:variants}). Equal numbers of subsamples need not mean equal
+compute either. On the small datasets a subsample costs MICA and Leiden a median of about a second each,
+not counting MICA's distance matrix, which is computed once per dataset. On PBMC14K, 25 MICA subsamples
+take about as long as 100 for Leiden and $k$-means together (Section~\ref{sec:cost}). Measured from the
+saved runs after the protocol, that pairing leaves the matched comparison a tie, \V{pbmc.S0.mid.M.mica}
+against \V{pbmc.S1.mid.M.leiden} under the plain maximum. On PBMC14K the medians do not move between 25 and
+100 subsamples under either reading, so no pairing of the two budgets changes it.
+
 \textbf{Limitations.} The main rule and its two readings come from one family, subsampling stability, and
 the benchmark datasets from one source, nine of them small. Other label-free rules, such as significance tests, may rank the
 methods differently. The matched design was introduced after we had seen the exploratory results. Its
 conclusions are now tested at new seeds under a protocol tagged in advance, but the criteria were written
-knowing the results at seeds 0 to 2, and the per-dataset analysis and the label-free signs above were
-added afterwards. The protocol also left exploratory the effects of the number of subsamples, the interval
+knowing the results at seeds 0 to 2, and the per-dataset analysis, the label-free signs above, the loss
+of each pick and the budget pairing were added afterwards. The protocol also left exploratory the effects of the number of subsamples, the interval
 and the setting per count, so these still need runs of their own. C4 counts PBMC14K seeds 0 to 2 as well,
 which we had seen before the protocol, and their three ties alone would satisfy it. Of the two new seeds,
 one ties and one gives MICA the lead. MICA's graph mode never gives fewer than 4 clusters on PBMC14K, so
