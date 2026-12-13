@@ -4,19 +4,17 @@ users lack. We ask how the candidate settings and the label-free rule that choos
 reliability of such comparisons. On scMINER's ten benchmark datasets, we compare its mutual information
 clustering (MICA) with principal component analysis (PCA) followed by Leiden or $k$-means, choosing
 settings by chooseR-style subsampling stability. After exploratory runs, we fixed a protocol in advance
-and ran new seeds. The ranking depends on the candidates offered and on how scores are read. On nine
+and tested their findings at new seeds. Whether MICA or Leiden ranks first depends more on the candidate settings and on how the rule
+reads its scores than on the methods. On nine
 small datasets, with each method on its own grid, Leiden leads MICA under the plain maximum,
 \V{S0.original.M.leiden} against \V{S0.original.M.mica} in mean adjusted Rand index (ARI). Offered the
 same cluster counts, the two are within 0.02. Under chooseR's finest-stable reading of these matched
 candidates, MICA leads, but with 25 subsamples the lead rests on one dataset. Both leads met criteria
-fixed in advance. The number of subsamples also moves the ranking, and chooseR's own code makes no choice
-in \V{S3.nochoice.mica} MICA runs, but neither had a criterion set beforehand. We propose checks to run
-before trusting a comparison: six need no labels and five do. On Pollen, flat stability scores and
-disagreeing readings show without labels that the data do not determine MICA's count, though not which pick is poor. With labels, the
-finest-stable and plain-maximum picks score \V{L.pollen.mica.ariF} and \V{L.pollen.mica.ariM} in median
-ARI. On \V{large.n_cells} cells of the Allen mouse brain atlas, with settings chosen using its labels, both
-PCA pipelines together ran in \V{large.full.minutes_cached} minutes with the files cached, while MICA, which would
-need about \V{large.mica.extrap_tb}~TB for all cells, ran on a 100,000-cell sample.
+fixed in advance. The number of subsamples also moves the ranking, and chooseR's own code makes no choice in most MICA runs, though neither had a criterion set beforehand. We propose checks to run
+before trusting a comparison: six need no labels and five do. On Pollen, flat stability scores and disagreeing readings show without labels that the tie-break, not the data,
+sets MICA's count, though not which pick is poor. The finest-stable and plain-maximum picks score
+\V{L.pollen.mica.ariF} and \V{L.pollen.mica.ariM} in median ARI. On \V{large.n_cells} cells of the Allen mouse brain atlas, with settings fixed by its labels, both PCA pipelines
+ran in minutes, while MICA needed a 100,000-cell sample.
 \end{abstract}
 
 \begin{IEEEkeywords}

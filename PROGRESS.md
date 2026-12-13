@@ -5,7 +5,7 @@ Utshab adds an entry at the end of each working session. Laraib and Rhea add a l
 
 ## Where we stand
 
-Updated: 2026-12-09 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
+Updated: 2026-12-12 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
 
 | Milestone | Due | Tasks done | Percent | State |
 |-----------|-----|------------|---------|-------|
@@ -19,7 +19,7 @@ Updated: 2026-12-09 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 | M8 full research paper draft | Nov 30 | 6 of 8 | 75% | Submitted Nov 30 at `1b66831`, title "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings". The Allen run (U-46) and the checks split (U-47) done Nov 19. Rhea's number check (R-7), provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) done. Left: U-24's last hand-typed numbers, and Laraib's proofread (L-8), which never arrived |
 | M9 final presentations | Dec 2 and Dec 9 | 1 of 2 | 50% | Talk given Dec 2 from the team's PowerPoint (U-49), 24 slides, Laraib and Rhea 1 to 15, Utshab 16 to 23. The deck is in Utshab's cloud storage. The instructor's three questions for the talk were not discussed there, so the Dec 4 reply answers them in writing. Left: the slide outline (R-6), to be dropped or closed at the next meeting |
 | M10 toward a publication (after the course) | 2027 | 3 of 13 | 23% | Added Dec 4 (P-1 to P-13 in `WORKPLAN.md`, not in the totals below). The first reply went out Dec 4 and Dr. Liu answered the same evening: one strong paper first, the question before more experiments, and check whether KDD in February is realistic. Plan revised and reviewed (`docs/publication_plan.md`), not sent yet. Plan of record NeurIPS in May, KDD only if the Jan 8 check passes. Budget pilot (P-3) and warning-sign recheck (P-13) done, neighbor-list reuse pilot done (P-4 in part), label levels waiting for Rhea (P-9) |
-| M11 final course submission | Dec 13 | 0 of 3 | 0% | Added Dec 9 (U-50, L-10, R-11). Paper edits made and reviewed Dec 9, numbers rebuild unchanged, tectonic build clean (24 pages). Left: commit and tag `final-submitted`, Overleaf upload and compile, Laraib's and Rhea's checks by Dec 12, Canvas |
+| M11 final course submission | Dec 13 | 0 of 3 | 0% | Added Dec 9 (U-50, L-10, R-11). Paper final edits made and reviewed Dec 9 and Dec 12. Rhea checked the December numbers and rebuilt the six main results by hand (R-11 in part), Rhea and Laraib sent framing suggestions (L-10 in part). Left: Overleaf upload and compile, tag `final-submitted`, Canvas |
 | Every week: notes, plan and progress updates | weekly | | | L-7, R-3 and R-8. No minutes are in `docs/minutes/` yet |
 
 Overall: 49 of 68 tasks finished, not counting the three that repeat every week (71 in all). The counts above are read off the status markers in `WORKPLAN.md`.
@@ -29,6 +29,50 @@ Overleaf: holds `1b66831`. Utshab confirmed on Dec 5 that the submitted title is
 Next three things (Dec 9): Utshab uploads the 8 changed files to Overleaf and compiles. Laraib and Rhea run the rebuild and read the PDF by Dec 12 (L-10, R-11). Utshab submits on Canvas by Dec 13, 11:59 PM CT, then sends Dr. Liu the final PDF as the arXiv candidate (P-10). The Dec 18 summary (P-14) and Rhea's PR #7 come after.
 
 ---
+
+## 2026-12-12, Utshab (teammates' checks and suggestions, applied after review)
+
+- **Rhea's number check (R-11, in part).** The two December rows of `docs/r7_number_check_paper.md` match
+  their sources (`warning_signs_v1.json`, `budget_times.csv`, the `\V` keys). She checked them with Claude's
+  help and spot-checked the results against the files herself. She also rebuilt the six main results by
+  hand from the saved picks in a spreadsheet, without the generator scripts: 0.650 against 0.452 (own
+  grids), 0.452 against 0.454 (matched), 0.647 against 0.591 (chooseR's reading), -0.028 without
+  Buettner, Pollen 0.906 against 0.087, and chooseR's code making no choice in 106 of 190 MICA runs and
+  38 of 63 in the matched confirmatory runs. All six match. Running the scripted rebuild was not
+  reported. Her suggested contributions line is now in the paper.
+- **Suggestions from Rhea and Laraib (L-10 in part), judged one by one.**
+  - Take-home sentence: done in the abstract, a new "Main finding" paragraph in the introduction, and
+    the conclusion. Their wording ("not by the methods") was too strong, since PCA plus k-means scored
+    lowest in every design. The paper says the ranking of MICA and Leiden "depends more on the candidate
+    settings and on how the rule reads its scores than on the methods", scoped to this benchmark.
+  - Less process detail in the main text: done. The pre-tag code tests (Yan seed 0, Kolodziejczyk seed
+    1, the PBMC14K seed-90 rerun) moved to Appendix M, and the Allen cache and disk timings were condensed
+    to one sentence. The abstract dropped the Allen time and memory figures and the "106 of 190" count,
+    which became "most MICA runs".
+  - Shrink or move the Allen section: not done. The course requires a dataset of at least 2 million
+    observations, and the instructor's Assignment 4 feedback asked us to complete the Allen experiment.
+    It got one framing sentence instead: the atlas tests what scale costs, not the selection rule.
+  - Counterintuitive results: done, as a Discussion paragraph naming three results and pointing each to
+    its mechanism. More counts lowered Leiden's plain-maximum mean, 0.630 to 0.454 (`E3.midoldcounts.M`,
+    `E3.mid.M`). A perfectly reproducing partition stops chooseR's code for MICA (`S3.nochoice.mica`). 100
+    instead of 25 subsamples turned a level comparison into a MICA lead, 0.486 against 0.428
+    (`S1.mid.M.*`), which we measured but have not explained.
+- **Review** (`wf_098fd537-885`, 2 lenses with skeptics). 13 confirmed findings applied, 1 refuted.
+  - My first abstract trim had dropped "After exploratory runs", the Pollen caveat and which reading
+    scored which. All three are restored.
+  - The perfect-partition claim is now scoped to MICA.
+  - The conclusion's take-home is scoped to the scMINER benchmark.
+  - The design paragraph keeps the reason the history cannot show the order, and it now points to the
+    appendix for the pre-tag tests.
+  - Appendix text that duplicated Appendix K and Table XVIII was cut.
+  - The Allen framing no longer says MICA could not be subsampled (it ran on a sample), and it mentions
+    Leiden at the default resolution.
+- **Checks.** Tectonic build of 24 pages, no undefined references or `??`, and the two old overfull boxes.
+  The abstract is 274 words (273 on Nov 30). Lint clean, 23 tests pass, `code_matches_tag` True. No
+  number or generator changed.
+- WORKPLAN: R-11 and L-10 set to `[~]`.
+- Pending: Overleaf upload (files since `1b66831`), the tag `final-submitted` on the submitted commit,
+  Canvas by Dec 13, 11:59 PM CT, then the note to Dr. Liu, P-14 by Dec 18 and PR #7.
 
 ## 2026-12-09, Utshab (final course version: edits, two reviews, Dr. Liu's Dec 9 letter)
 

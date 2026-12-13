@@ -290,7 +290,11 @@ modes.
 
 \section{When each design was fixed}\label{app:provenance}
 Table~\ref{tab:provenance} lists each design in this paper, when it was written down, when its first results
-reached our repository, and whether the repository history shows that the design came first.
+reached our repository, and whether the repository history shows that the design came first. Protocol v1 was tagged on November 12, and Appendix~\ref{app:repro} gives its file and commit. Before the tag we tested the code
+at exploratory seeds, Yan at seed 0 and Kolodziejczyk at seed 1, and ran chooseR's code on the Yan
+partitions. These tests printed or saved each method's choices and their ARI. A first PBMC14K test at seed
+0 was stopped before it reached any choice. Its rerun, with 3 subsamples at seed 90, which no confirmatory
+run uses, started six minutes before the tag and finished after it.
 \begin{table*}[!tp]
 \centering
 \caption{When each design was fixed. Dates are commits in our repository. ``Same commit'' means the design

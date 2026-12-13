@@ -197,13 +197,13 @@ So on the original grids MICA leads Leiden on PBMC14K under every scorer and at 
 \input{tables/large_scale}
 
 \subsection{2.3 million cells from the Allen atlas}\label{sec:large}
-After preprocessing, the atlas's 10x~v3 data have \V{large.n_cells} cells by \V{large.n_genes} genes, and the PCA pipelines
+The atlas tests what scale costs, not the selection rule. The rule would rerun MICA on many subsamples of
+the atlas, which is out of reach at this size. So, as in scMINER's benchmark, the labels set each method near
+the atlas's 34 classes, and Leiden is also shown at Scanpy's default resolution. After preprocessing, the atlas's 10x~v3 data have \V{large.n_cells} cells by \V{large.n_genes} genes, and the PCA pipelines
 use \V{large.n_hvg} of those genes, reduced to \V{large.n_pcs} components (Table~\ref{tab:large}). Both
 pipelines ran on every cell, with \V{large.kmeans.n_seeds} $k$-means seeds and
-\V{large.leiden.n_runs} Leiden runs. From listing the cells to the last Leiden run, they took \V{large.full.minutes_cached} minutes. The raw files were already
-cached, because the check on the 100,000-cell sample had just read them. Reading the 13 files from disk took
-\V{large.read.minutes_cold} minutes in that check, so the same run from disk would take about
-\V{large.full.minutes_disk}. No single process used more than \V{large.max_process_gb}~GB, though the
+\V{large.leiden.n_runs} Leiden runs. From listing the cells to the last Leiden run, they took \V{large.full.minutes_cached} minutes with the
+raw files already cached, and would take about \V{large.full.minutes_disk} from disk. No single process used more than \V{large.max_process_gb}~GB, though the
 processes running side by side held up to \V{large.full.max_gb}~GB together. Set to the 34 classes, $k$-means reaches an ARI of \V{large.kmeans.ari} on
 all cells at seed 0, and \V{large.kmeans.ari_seeds} over three seeds. Leiden, at the resolution whose count
 is closest to 34, reaches \V{large.leiden.ari} with \V{large.leiden.k} clusters at seed 0, and

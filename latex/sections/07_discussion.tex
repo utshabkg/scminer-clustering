@@ -53,6 +53,16 @@ chooseR's reading, and it turned two level comparisons into MICA leads: on match
 plain maximum, and on the original grids under chooseR's reading, where the lead is narrow and rests on
 Buettner. We measured this effect but did not test why it arises.
 
+\textbf{Three results that run against intuition.} Giving Leiden more counts to choose from lowered its
+score. Adding the counts its original grid never produced moved its mean under the plain maximum from
+\V{E3.midoldcounts.M} to \V{E3.mid.M}, because the plain maximum often takes the new coarse partitions, which
+reproduce best (the menu). For MICA, a partition that reproduces perfectly is what stops chooseR's
+own code. Its bootstrap interval cannot be formed when every cluster scores the same, so the code makes no
+choice in \V{S3.nochoice.mica} MICA runs, counting every seed and dataset on the original and matched
+designs (the interval). And scoring the same partitions on more subsamples changed the ranking. With 100
+subsamples instead of 25, the level comparison on matched candidates under the plain maximum became a MICA
+lead, \V{S1.mid.M.mica} against \V{S1.mid.M.leiden}, which we measured but have not explained.
+
 \input{tables/checks}
 
 \textbf{What to check before trusting a comparison.} The mechanisms suggest checks, and they come in two
