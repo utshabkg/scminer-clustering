@@ -5,7 +5,7 @@ Utshab adds an entry at the end of each working session. Laraib and Rhea add a l
 
 ## Where we stand
 
-Updated: 2026-12-12 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
+Updated: 2026-12-14 (Utshab). Counts follow the Milestone column in `WORKPLAN.md`.
 
 | Milestone | Due | Tasks done | Percent | State |
 |-----------|-----|------------|---------|-------|
@@ -19,16 +19,24 @@ Updated: 2026-12-12 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 | M8 full research paper draft | Nov 30 | 6 of 8 | 75% | Submitted Nov 30 at `1b66831`, title "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings". The Allen run (U-46) and the checks split (U-47) done Nov 19. Rhea's number check (R-7), provenance and seed tables (R-9, R-10) done Nov 27. Paper rewrite (U-48) done. Left: U-24's last hand-typed numbers, and Laraib's proofread (L-8), which never arrived |
 | M9 final presentations | Dec 2 and Dec 9 | 1 of 2 | 50% | Talk given Dec 2 from the team's PowerPoint (U-49), 24 slides, Laraib and Rhea 1 to 15, Utshab 16 to 23. The deck is in Utshab's cloud storage. The instructor's three questions for the talk were not discussed there, so the Dec 4 reply answers them in writing. Left: the slide outline (R-6), to be dropped or closed at the next meeting |
 | M10 toward a publication (after the course) | 2027 | 3 of 13 | 23% | Added Dec 4 (P-1 to P-13 in `WORKPLAN.md`, not in the totals below). The first reply went out Dec 4 and Dr. Liu answered the same evening: one strong paper first, the question before more experiments, and check whether KDD in February is realistic. Plan revised and reviewed (`docs/publication_plan.md`), not sent yet. Plan of record NeurIPS in May, KDD only if the Jan 8 check passes. Budget pilot (P-3) and warning-sign recheck (P-13) done, neighbor-list reuse pilot done (P-4 in part), label levels waiting for Rhea (P-9) |
-| M11 final course submission | Dec 13 | 0 of 3 | 0% | Added Dec 9 (U-50, L-10, R-11). Paper final edits made and reviewed Dec 9 and Dec 12. Rhea checked the December numbers and rebuilt the six main results by hand (R-11 in part), Rhea and Laraib sent framing suggestions (L-10 in part). Left: Overleaf upload and compile, tag `final-submitted`, Canvas |
+| M11 final course submission | Dec 13 | 1 of 3 | 33% | Submitted on Canvas Dec 13 (U-50), tag `final-submitted` at `e3cc118`. Rhea checked the December numbers and rebuilt the six main results by hand, and Rhea and Laraib sent framing suggestions, but neither reported running the scripted rebuild (L-10, R-11 in part) |
 | Every week: notes, plan and progress updates | weekly | | | L-7, R-3 and R-8. No minutes are in `docs/minutes/` yet |
 
-Overall: 49 of 68 tasks finished, not counting the three that repeat every week (71 in all). The counts above are read off the status markers in `WORKPLAN.md`.
+Overall: 50 of 68 tasks finished, not counting the three that repeat every week (71 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
 Overleaf: holds `38ef4fa`, uploaded by Utshab on Dec 12 or 13. Still to upload: `latex/sections/08_conclusion.tex` from `e3cc118` (Rhea's contributions sentence). The title is "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings", unchanged since `1b66831`. After each upload, put the commit uploaded here.
 
-Next three things (Dec 9): Utshab uploads the 8 changed files to Overleaf and compiles. Laraib and Rhea run the rebuild and read the PDF by Dec 12 (L-10, R-11). Utshab submits on Canvas by Dec 13, 11:59 PM CT, then sends Dr. Liu the final PDF as the arXiv candidate (P-10). The Dec 18 summary (P-14) and Rhea's PR #7 come after.
+Next three things (Dec 14): send Dr. Liu the final PDF with the drafted note (P-10). The three of us write the Dec 18 summary on his four points (P-14), from a facts briefing in `docs/briefing_dec18.md`. Laraib and Rhea run the scripted rebuild (L-10, R-11), which also answers his request that both reproduce the key results.
 
 ---
+
+## 2026-12-14, Utshab (course submitted)
+
+- **Final course submission** on Canvas, Dec 13 (U-50). The paper is `e3cc118`, with Rhea's own
+  contributions sentence. Tag `final-submitted` (annotated) is at `e3cc118` and pushed, as the paper's Code
+  and data section and the README say. The course part of the project is done.
+- Next: the final PDF to Dr. Liu as the arXiv candidate (P-10), the Dec 18 summary (P-14), the rebuild
+  by Laraib and Rhea (L-10, R-11), and review comments on Rhea's PR #7.
 
 ## 2026-12-12, Utshab (teammates' checks and suggestions, applied after review)
 
