@@ -35,6 +35,23 @@ Next three things (Dec 14): send Dr. Liu the final PDF with the drafted note (P-
 - **Final course submission** on Canvas, Dec 13 (U-50). The paper is `e3cc118`, with Rhea's own
   contributions sentence. Tag `final-submitted` (annotated) is at `e3cc118` and pushed, as the paper's Code
   and data section and the README say. The course part of the project is done.
+- **Facts briefing for the Dec 18 summary (P-14)**, `docs/briefing_dec18.md`. An AI workflow (eight
+  agents) read the paper at the tag, the repo, Dr. Liu's letters, Kleinberg 2002 and about 30 papers and
+  software pages, compared our findings with prior findings (13 rows, each marked known, extension or not
+  found), drafted four candidate scopes (A to D, none chosen), and wrote a reproduction path for the six
+  main results. A second agent checked the draft against the sources: it reran the six-result snippet and
+  a toy run (both printed the stated values: 0.650 against 0.452, 0.452 against 0.454, 0.647 against
+  0.591, -0.028 without Buettner, Pollen 0.906 against 0.087, 106 of 190) and flagged 33 problems. All 33
+  were applied after checking the main ones against their sources, among them: a sentence too close to
+  the private letter, a run without `--tables` that changes the committed JSON, an unsourced claim that
+  most users never compare methods, Visser and Datta missing from the label-free selectors, and the
+  paper's "in the same way" (07:29-30) being about the candidate range, not the direction of the error.
+  The briefing takes no position. The three of us write the summary.
+- **README data step.** A fresh clone has no `data/` folders, so `prepare_paper_inputs.py` fails. The
+  Data section now says to create them, and that the benchmark uses files 01 to 10 of the 13 in Zenodo
+  15040179 (131.6 MB, checked against the Zenodo API Dec 14). Files 11 to 13 add 4.1 GB.
+- **P-9 on hold.** No rescoring script until the question is agreed with Dr. Liu, after the Dec 18
+  summary, as planned Dec 9. Rhea's label levels stay in PR #7.
 - Next: the final PDF to Dr. Liu as the arXiv candidate (P-10), the Dec 18 summary (P-14), the rebuild
   by Laraib and Rhea (L-10, R-11), and review comments on Rhea's PR #7.
 

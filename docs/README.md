@@ -14,6 +14,7 @@
 | File | What it is |
 |---|---|
 | `publication_plan.md` | The research plan for Dr. Liu (revised Dec 4 after his reply): one paper first, the question, what is known, the test of label-free warning signs, datasets, and whether KDD in February is realistic, with the pilot results |
+| `briefing_dec18.md` | Facts and options for the team's Dec 18 summary to Dr. Liu (P-14): what is known, our findings against prior findings, scopes after Kleinberg, and a path to reproduce the six main results. AI-drafted and AI-checked, takes no position |
 | `label_levels.md` | The label levels for the granularity analysis, fixed before any rescoring. Rhea confirms or amends it |
 
 ## Team trackers and checks

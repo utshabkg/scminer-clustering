@@ -154,7 +154,9 @@ ln -s /media/20TB/shared/sides_data/43.scMINER-Clustering data
 The ten benchmark inputs are the scMINER authors' processed release
 ([Zenodo 15040179](https://doi.org/10.5281/zenodo.15040179)). No script downloads them. Their
 `*.Processed_eset.rds` files go in `data/raw/paper_inputs/`, and `scripts/setup/prepare_paper_inputs.py`
-converts them without changing a value. The protocol v1 subsample partitions (11 GB) are in
+converts them without changing a value. The record holds 13 such files. The benchmark uses `01_Yan` to
+`10_PBMC14K` (about 132 MB), and files 11 to 13 add 4.1 GB. On a fresh clone without the symlink, create
+the folders first with `mkdir -p data/raw/paper_inputs data/processed`. The protocol v1 subsample partitions (11 GB) are in
 `data/runs/protocol_v1/` on the same disk and are shared on request.
 
 ## Versions
