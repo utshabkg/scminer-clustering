@@ -24,7 +24,7 @@ Updated: 2026-12-12 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 
 Overall: 49 of 68 tasks finished, not counting the three that repeat every week (71 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
-Overleaf: holds `38ef4fa` (uploaded by Utshab Dec 12 or 13), then `08_conclusion.tex` from the Dec 13 commit. Utshab confirmed on Dec 5 that the submitted title is "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings", the title change in `1b66831`. After each upload, put the commit uploaded here.
+Overleaf: holds `38ef4fa`, uploaded by Utshab on Dec 12 or 13. Still to upload: `latex/sections/08_conclusion.tex` from `e3cc118` (Rhea's contributions sentence). The title is "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings", unchanged since `1b66831`. After each upload, put the commit uploaded here.
 
 Next three things (Dec 9): Utshab uploads the 8 changed files to Overleaf and compiles. Laraib and Rhea run the rebuild and read the PDF by Dec 12 (L-10, R-11). Utshab submits on Canvas by Dec 13, 11:59 PM CT, then sends Dr. Liu the final PDF as the arXiv candidate (P-10). The Dec 18 summary (P-14) and Rhea's PR #7 come after.
 
