@@ -24,7 +24,7 @@ Updated: 2026-12-12 (Utshab). Counts follow the Milestone column in `WORKPLAN.md
 
 Overall: 49 of 68 tasks finished, not counting the three that repeat every week (71 in all). The counts above are read off the status markers in `WORKPLAN.md`.
 
-Overleaf: holds `1b66831`. Utshab confirmed on Dec 5 that the submitted title is "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings", the title change in `1b66831`. After each upload, put the commit uploaded here.
+Overleaf: holds `38ef4fa` (uploaded by Utshab Dec 12 or 13), then `08_conclusion.tex` from the Dec 13 commit. Utshab confirmed on Dec 5 that the submitted title is "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings", the title change in `1b66831`. After each upload, put the commit uploaded here.
 
 Next three things (Dec 9): Utshab uploads the 8 changed files to Overleaf and compiles. Laraib and Rhea run the rebuild and read the PDF by Dec 12 (L-10, R-11). Utshab submits on Canvas by Dec 13, 11:59 PM CT, then sends Dr. Liu the final PDF as the arXiv candidate (P-10). The Dec 18 summary (P-14) and Rhea's PR #7 come after.
 
@@ -71,7 +71,10 @@ Next three things (Dec 9): Utshab uploads the 8 changed files to Overleaf and co
   The abstract is 274 words (273 on Nov 30). Lint clean, 23 tests pass, `code_matches_tag` True. No
   number or generator changed.
 - WORKPLAN: R-11 and L-10 set to `[~]`.
-- Pending: Overleaf upload (files since `1b66831`), the tag `final-submitted` on the submitted commit,
+- Dec 13: Rhea asked for her own fuller contributions sentence (editing rounds from the abstract to the
+  discussion, the number checks, the hand tracing, the provenance and seed records). It is in the paper.
+  Utshab uploaded the Dec 12 version to Overleaf.
+- Pending: upload `08_conclusion.tex` again, the tag `final-submitted` on the submitted commit,
   Canvas by Dec 13, 11:59 PM CT, then the note to Dr. Liu, P-14 by Dec 18 and PR #7.
 
 ## 2026-12-09, Utshab (final course version: edits, two reviews, Dr. Liu's Dec 9 letter)
