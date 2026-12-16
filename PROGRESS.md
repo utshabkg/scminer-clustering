@@ -26,9 +26,27 @@ Overall: 50 of 68 tasks finished, not counting the three that repeat every week 
 
 Overleaf: holds `38ef4fa`, uploaded by Utshab on Dec 12 or 13. Still to upload: `latex/sections/08_conclusion.tex` from `e3cc118` (Rhea's contributions sentence). The title is "Label-Free Selection and the Fragility of Single-Cell Clustering Rankings", unchanged since `1b66831`. After each upload, put the commit uploaded here.
 
-Next three things (Dec 14): send Dr. Liu the final PDF with the drafted note (P-10). The three of us write the Dec 18 summary on his four points (P-14), from a facts briefing in `docs/briefing_dec18.md`. Laraib and Rhea run the scripted rebuild (L-10, R-11), which also answers his request that both reproduce the key results.
+Next three things (Dec 16): all three of us settle our answers and write the Dec 18 summary (P-14), from the facts in `docs/briefing_dec18.md`. Laraib and Rhea run the scripted rebuild (L-10, R-11). Utshab posts the review comments on Rhea's PR #7. Waiting on Dr. Liu's review of the final PDF before arXiv (P-10).
 
 ---
+
+## 2026-12-16, Utshab (final PDF sent to Dr. Liu)
+
+- **P-10:** the final PDF went to Dr. Liu with the note that offers it as the arXiv version. Waiting for
+  his review.
+- **Rebuild tested on a fresh clone** of `final-submitted`, with no data folder, on the workstation in the
+  existing `scminer` environment. The seven scripts in the README's rebuild block and
+  `scripts/tools/r7_recompute.py` all exited 0, in about 70 seconds together (53 of them
+  `pilot_warning_signs.py`). `git status` was clean, figures included. Tests: 19 passed, 4 skipped, since
+  4 of the 23 need the datasets. Creating the environment from scratch was not tested. This does not
+  replace the rebuild by Laraib and Rhea (L-10, R-11).
+- **Briefing, row 9 reworded.** It said our 25 against 100 subsamples result goes against chooseR's own
+  report. Their report (Fig. S3) is about the resolution chosen on their data, and ours is about a ranking
+  of methods, so it is a contrast, not a contradiction.
+- **To confirm:** whether `latex/sections/08_conclusion.tex` from `e3cc118` (Rhea's contributions
+  sentence) was uploaded to Overleaf before the Canvas submission. The Overleaf line above still lists it
+  as to upload, and no later upload is recorded.
+- **PR #7:** still open with no comments on GitHub. The review comments are drafted, not posted.
 
 ## 2026-12-14, Utshab (course submitted)
 

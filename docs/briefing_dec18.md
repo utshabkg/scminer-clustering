@@ -108,7 +108,7 @@ in those sources, not proven absent.
 | 6 | A label-fixed lead near 0.2 falls to 0.056 under F and to nothing under M. The F lead is -0.028 without Buettner (06:42-46), whose labels are cell-cycle phases (docs/dataset_facts.csv:5) | The best of 273 method and setting combinations per dataset scores ARI 48.65. A selector learned from other datasets' scores reaches 28.76 (CLUBench 2026, Table 8) | Drop known. Its dependence on method and reading: not found |
 | 7 | Representation alone: MICA minus k-means is 0.198 under F and 0.082 under M, but 0.001 under M without Usoskin (06:73-80) | Normalization and dimensions dominate (Germain 2020) | Extension to a label-free rule |
 | 8 | The setting chosen per count moves Leiden's M mean from 0.420 to 0.481, around MICA's 0.452 (07:123-126) | Comparing at the true count makes results comparable (Germain 2020) | Qualifies count matching. Not found |
-| 9 | 100 subsamples instead of 25 turn the M tie into a MICA lead, 0.486 against 0.428 (07:62-64) | chooseR uses 100 and reports that 20 or 50 gave the same resolution as 100 on its data (Patterson-Cross 2021, Fig. S3) | New, and against chooseR's own report. Unexplained (07:51-54) |
+| 9 | 100 subsamples instead of 25 turn the M tie into a MICA lead, 0.486 against 0.428 (07:62-64) | chooseR uses 100 and reports that 20 or 50 gave the same resolution as 100 on its data (Patterson-Cross 2021, Fig. S3) | New. A contrast with chooseR's report, not a contradiction: theirs is about the resolution chosen on their own data, ours is about a ranking of methods. Unexplained (07:51-54) |
 | 10 | chooseR's code as written makes no choice in 106 of 190 MICA runs (06:100-104) | scBOA reimplemented chooseR with a one-standard-error rule (Su 2026) | Not found. chooseR's GitHub tracker has 8 issues (Dec 14), none about a failed interval or no choice |
 | 11 | On the original grids MICA's F picks are 19 clusters on Yan (8 types) and 17 on Pollen (11) (09:30-32) | chooseR's authors expect "minor over-clustering" (Patterson-Cross 2021) | Qualifies "minor" on flat curves. Exploratory seeds |
 | 12 | Picks where the readings disagree lose 0.620 against 0.248 under M, but 0.183 against 0.184 under F (07:98-105) | Yousef flags a pick at the top of the sweep without testing the flags (03:35-36) | New test, mixed answer, post hoc |
@@ -463,5 +463,9 @@ new experiments before the Dec 18 summary.
 - Read as preprints only: Visser and Datta, Haslbeck and Wulff, and Hennig.
 - Rich et al. v2 gives the Seurat and Scanpy defaults the other way round from the official docs. Cite
   the docs for the defaults.
-- Not tested: an install on macOS or Windows, pytest, `a4_protocol_v1.py` itself, and the one-dataset
-  rerun.
+- On Dec 16 the full rebuild block of the README, plus `r7_recompute.py`, ran on a fresh clone of
+  `final-submitted` with no data folder, on the workstation in the existing conda environment. Every
+  script finished without error, in about 70 seconds together, and `git status` was clean. The tests gave
+  19 passed and 4 skipped, because 4 of the 23 need the datasets.
+- Not tested: creating the conda environment from scratch, an install on macOS or Windows, and the
+  one-dataset rerun.
